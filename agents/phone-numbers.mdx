@@ -53,24 +53,34 @@ In the Meetzy interface, you can distinguish between phone number types:
 
 ## Outbound Numbers Panel
 
-Every agent in the Advanced Editor now includes an **Outbound numbers** panel in the left sidebar. This panel shows, in one place, exactly which numbers the agent calls from and lets you manage them without leaving the editor.
+Every agent in the Advanced Editor now includes an **Outbound numbers** panel in the left sidebar. This panel shows, in one place, exactly which numbers the agent calls from, and lets you add, verify, or share numbers without leaving the editor.
+
+<Info>
+  Outbound numbers are not a saved field of the agent — they apply instantly, because they decide which real number is used the next time the agent places a call.
+</Info>
 
 ### The Rotation List
 
-The panel displays the numbers currently **in rotation** for the agent — the ones it actually uses to place outbound calls:
+The panel displays the numbers currently **in rotation** for the agent — the ones it actually uses to place outbound calls. For each number you'll see:
 
-- Each number shows its **E.164 format** and a **type badge** describing what kind of number it is.
-- If the number is a purchased line (not a caller ID), it also shows a **"Line"** tag.
-- Numbers marked **Temporary use** come from Meetzy's shared 400 pool and may be rotated out automatically.
-- If a number is also used by other agents in the same account, you'll see a note like *"Also used by 2 other agents"*.
-- A single status banner at the top summarizes the agent's calling behavior in plain language, for example:
-  - 🟢 *"Calls only from 400 numbers"*
-  - ⚪ *"Calls from the numbers below. When you add a 400 number, it calls only from 400 numbers."*
-  - 🔴 *"This agent can't make calls yet. Add at least one 400 number."*
-  - 🟡 *"Meetzy set this agent up for customer service calls, so it calls from landline numbers. Contact us to change it."*
+- Its **E.164 format** (e.g. `+34910000000`) and, if set, a friendly name underneath (e.g. "Main office").
+- A **type badge** describing the kind of number (see table below).
+- A **"Line"** tag if it's a purchased Twilio number rather than a caller ID.
+- A **"Temporary use"** tag for 400 numbers coming from Meetzy's shared pool, which may be rotated out automatically.
+- A note like *"Also used by 2 other agents"* when the same caller ID is also in rotation for other agents in your account.
+
+A single status banner at the top summarizes the agent's calling behavior in plain language:
+
+| Tone | Example message | When it appears |
+|------|------------------|------------------|
+| 🟢 Good | "Calls only from 400 numbers" | The agent is in "only 400" mode and has at least one 400 number in rotation |
+| 🔴 Blocking | "This agent can't make calls yet. Add at least one 400 number." | The agent is in "only 400" mode but has no 400 number yet |
+| ⚪ Neutral | "Calls from the numbers below. When you add a 400 number, it calls only from 400 numbers." | The agent has numbers in rotation and no 400-only restriction yet |
+| ⚪ Neutral | "No numbers yet." | The agent has no numbers in rotation at all |
+| 🟡 Locked | "Meetzy set this agent up for customer service calls, so it calls from landline numbers. Contact us to change it." | The agent's purpose is locked to customer service by the Meetzy team and can't take 400 numbers |
 
 <Info>
-  You don't choose the call type manually anymore — it's inferred from the list. As soon as the agent has at least one 400 number in rotation, it automatically switches to calling only from 400 numbers.
+  You don't choose the call type manually — it's inferred from the list. As soon as the agent has at least one 400 number in rotation, it automatically switches to calling only from 400 numbers.
 </Info>
 
 #### Number Type Badges
@@ -91,28 +101,43 @@ Every number in the panel is labeled with its type, so you can tell at a glance 
 
 ### Adding Numbers from Your Account
 
-The **Add numbers** button opens a picker with the verified Caller IDs available in the agent's account — including numbers already in use by other agents:
+The **Add numbers** button opens a picker with the verified Caller IDs available in the agent's account — including numbers already in use by other agents. Only Caller IDs appear here; purchased lines (Twilio numbers) are managed from the agent's phone number configuration described further down this page.
 
 <Steps>
   <Step title="Click Add numbers">
     Open the picker from the Outbound numbers panel.
   </Step>
   <Step title="Browse available numbers">
-    By default, the list hides numbers already assigned to other agents to keep things simple. If you need one of those, toggle **Show numbers already in use** to reveal them, each marked with a note like *"Already used by 2 of your agents"*.
+    By default, the list hides caller IDs already assigned to other agents in your account, to keep things simple.
+  </Step>
+  <Step title="Reveal numbers already in use (optional)">
+    Toggle **Show numbers already in use** to bring those numbers back into the list. Each one is labeled with who else is using it — for example *"Already used by Sales Agent, Support Agent"* if names are available, or *"Already used by 2 of your agents"* otherwise.
   </Step>
   <Step title="Select multiple numbers">
     Check as many numbers as you need. Numbers that can't be added yet appear in a separate section with the reason why (for example, pending verification).
   </Step>
   <Step title="Use Select all 400 as a shortcut">
-    If you just want to load up on compliant 400 numbers, click **Select all 400** to check every available 400 number in one click (numbers already shared with other agents are excluded from this shortcut to avoid accidental overlaps).
+    Click **Select all 400** to check every available 400 number in one click. This shortcut only selects 400 numbers that aren't already shared with another agent, to avoid accidental overlaps — if you specifically want a shared 400 number, select it manually after revealing shared numbers.
   </Step>
   <Step title="Confirm">
     The selected numbers are added to the rotation immediately. The panel reports how many were added and refreshes the status banner — if this introduces the agent's first 400 number, you'll see a note that the agent now calls only from 400 numbers.
   </Step>
 </Steps>
 
+<Warning>
+  Every number shown in the picker already belongs to your own account. There's no way to request or browse numbers from another customer's account.
+</Warning>
+
+### Shared Numbers: Visibility Across Agents
+
+Meetzy avoids silently reusing a caller ID across agents without you knowing. Whenever a number is shared:
+
+- In the **rotation list**, a shared number shows *"Also used by N other agents"*.
+- In the **Add numbers** picker, shared numbers are hidden by default and only appear when you enable **Show numbers already in use**, each labeled with the agents currently using it.
+- In the **Copy to other agents** flow, the target agent list shows whether each agent already has a 400 number, so you can anticipate behavior changes before confirming.
+
 <Info>
-  Only Caller IDs appear in this picker. Purchased lines (Twilio numbers) are managed from the agent's phone number configuration, not from this panel.
+  Sharing a caller ID between agents is allowed, but Meetzy always surfaces it explicitly so you don't end up with unexpected overlaps between campaigns.
 </Info>
 
 ### Copying Numbers to Other Agents
@@ -146,7 +171,7 @@ Each target agent gets one of these outcomes:
 
 ### Verifying Your Own Number
 
-If you want to use a number you already own (such as your office line) as a caller ID, use **Add your own number**. Meetzy verifies ownership with a short phone call:
+If you want to use a number you already own (such as your office line) as a caller ID, use **Add your own number**. Meetzy verifies ownership with a short phone call and a 6-digit code:
 
 <Steps>
   <Step title="Open the verification form">
@@ -156,15 +181,24 @@ If you want to use a number you already own (such as your office line) as a call
     Type the number you own, in international format (e.g. `+34910000000`), and optionally give it a friendly name (e.g. "Main office") so it's easy to recognize later in the rotation list.
   </Step>
   <Step title="Request the call">
-    Click **Call me with the code**. Meetzy places a call to that number.
+    Click **Call me with the code**. Meetzy places a call to that number and generates a one-time 6-digit code.
   </Step>
   <Step title="Answer and enter the code">
-    Answer the call and type the **6-digit code** shown on screen using your keypad.
+    Answer the call and type the **6-digit code** shown on screen using your phone's keypad.
   </Step>
   <Step title="Confirm verification">
     Once the code is entered correctly, the number is verified and, if possible, assigned to the agent automatically.
   </Step>
 </Steps>
+
+While the call is in progress, Meetzy checks its status automatically and lets you know if something goes wrong:
+
+| State | What happened | What to do |
+|-------|----------------|-------------|
+| **Calling** | The verification call is in progress | Answer and enter the code on your keypad |
+| **Verified** | The code was entered correctly | The number is verified — no action needed |
+| **Call failed** | The call wasn't picked up, the line was busy, or the carrier rejected it | Click **Call me with the code** again to retry |
+| **Call ended** | You answered but hung up before entering the code | Click **Call me with the code** again to retry |
 
 <Warning>
   400 numbers can't receive this verification call. If you need a 400 number added, open a request to the Meetzy team instead of using self-verification.
@@ -581,7 +615,7 @@ For verified Caller IDs:
     Assignment states provide clear visibility into number utilization and help identify numbers that need attention or can be reset/returned.
   </Accordion>
   <Accordion title="Are numbers exclusive or shared?">
-    Each number is exclusive to your account. It's not shared between different Meetzy customers.
+    Each number is exclusive to your account. It's not shared between different Meetzy customers. Within your own account, however, the same verified Caller ID can be shared across several of your agents — the Outbound numbers panel always makes this visible.
   </Accordion>
   <Accordion title="Can I have numbers from different countries on one agent?">
     Yes, you can assign numbers from multiple countries to the same agent.
@@ -599,7 +633,7 @@ For verified Caller IDs:
     No. 400 numbers cannot receive the verification call used for self-service numbers. To add a 400 number, open a request to the Meetzy team.
   </Accordion>
   <Accordion title="What happens if the verification code call fails or I miss it?">
-    You can simply click **Call me with the code** again from the Outbound numbers panel to request a new call and code.
+    The panel shows the call state (calling, call failed, or call ended) as it happens. If the call fails, isn't picked up, or you hang up before entering the code, simply click **Call me with the code** again to request a new call and code.
   </Accordion>
   <Accordion title="Who can enable the 'only 400 numbers' account toggle?">
     This setting is managed exclusively by the Meetzy team at the account level. It is not available as a self-service option in the client dashboard.
@@ -611,7 +645,7 @@ For verified Caller IDs:
     By default, numbers already assigned to other agents in your account are hidden to keep the list simple. Toggle **Show numbers already in use** in the picker to reveal them along with which agents are using them.
   </Accordion>
   <Accordion title="What does Select all 400 do exactly?">
-    It checks every available 400 number that isn't already shared with another agent, so you can add a full batch of compliant numbers in one click without manually reviewing each one.
+    It checks every available 400 number that isn't already shared with another agent, so you can add a full batch of compliant numbers in one click without manually reviewing each one. Numbers already shared with other agents must be selected manually.
   </Accordion>
   <Accordion title="Can I give my own verified number a custom name?">
     Yes, when verifying your own number you can optionally set a friendly name (e.g. "Main office") so it's easier to recognize later in the rotation list.

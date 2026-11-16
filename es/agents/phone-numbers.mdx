@@ -200,6 +200,10 @@ Dentro del Editor Avanzado, en el panel lateral izquierdo encontrarás la secci�
   Este panel no es un campo más de la configuración del agente que se guarda y publica como una versión: los cambios se aplican **al instante**, porque determinan con qué número sale la próxima llamada real.
 </Info>
 
+<Info>
+  Ya no existe un selector manual de "tipo de llamada". El comportamiento se deduce automáticamente de la lista de números: si el agente tiene al menos un número 400 en rotación, llamará solo desde números 400. El equipo de Meetzy también puede forzar este comportamiento a nivel de cuenta completa.
+</Info>
+
 ### Lista en Rotación
 
 La lista principal muestra los números que el agente está usando **ahora mismo** para llamar. Para cada número verás:
@@ -229,11 +233,27 @@ Justo encima de la lista aparece una frase que resume, en una sola línea, cómo
 | Situación | Mensaje |
 |-----------|---------|
 | Cuenta mal configurada | "Este agente aún no tiene cuenta de teléfono configurada. Contacta con el equipo de Meetzy." |
-| Agente de atención al cliente | "Meetzy configuró este agente para llamadas de atención al cliente, así que llama desde números fijos. Contacta con nosotros para cambiarlo." |
-| Modo "solo 400" activo y con número 400 | "Llamadas solo desde números 400" |
-| Modo "solo 400" activo pero sin número 400 | "Este agente todavía no puede hacer llamadas. Añade al menos un número 400." |
-| Hay números en rotación | "Llama desde los números de abajo. Si añades un número 400, llamará solo desde números 400." |
+| Agente de atención al cliente (bloqueado por Meetzy) | "Meetzy configuró este agente para llamadas de atención al cliente, así que llama desde números fijos. Contacta con nosotros para cambiarlo." |
+| Modo "solo 400" activo y con número 400 en rotación | "Llamadas solo desde números 400" |
+| Modo "solo 400" activo pero sin número 400 en rotación | "Este agente todavía no puede hacer llamadas. Añade al menos un número 400." |
+| Hay números en rotación (modo normal) | "Llama desde los números de abajo. Si añades un número 400, llamará solo desde números 400." |
 | Sin números | "Todavía no hay números." |
+
+<Info>
+  El modo "solo 400" puede venir de dos sitios: de una política general de la cuenta, o de que este agente concreto esté marcado como agente comercial con esa restricción. En ambos casos el efecto en el panel es el mismo.
+</Info>
+
+### Visualización como Equipo Meetzy
+
+Si accedes a este panel como miembro del equipo de Meetzy (por ejemplo, para dar soporte a un cliente), verás un aviso adicional encima del banner de estado:
+
+```
+Viewing as the Meetzy team — account: Acme Corp
+```
+
+<Info>
+  Este aviso solo es visible internamente para el equipo de Meetzy y confirma sobre qué cuenta del cliente se están consultando o modificando los números. Los clientes no ven este mensaje en su propio panel.
+</Info>
 
 ### Añadir Números
 
@@ -258,14 +278,19 @@ Justo encima de la lista aparece una frase que resume, en una sola línea, cómo
 Para evitar duplicar accidentalmente el mismo caller ID en varios agentes, el selector **oculta por defecto** los números que ya están en uso por otro agente de tu cuenta.
 
 - Si quieres verlos igualmente, activa la opción **"Show numbers already in use"** en el propio selector.
-- Cada número compartido muestra una etiqueta del tipo **"Already used by [nombre del agente]"** (o "Already used by N of your agents" si son varios), para que sepas exactamente dónde más está asignado antes de añadirlo.
+- Cada número compartido muestra una etiqueta descriptiva:
+  - **"Already used by [nombre del agente]"** si solo lo usa un agente
+  - **"Already used by [nombre A], [nombre B]"** si lo usan varios, citando sus nombres
+  - **"Already used by N of your agents"** como alternativa cuando no hay nombres disponibles
+
+Esto te permite decidir con información completa si quieres reutilizar ese caller ID en este agente también, o preferir uno distinto.
 
 #### Selección Rápida de Números 400
 
 Cuando tienes varios números 400 disponibles para añadir, puedes usar el botón **"Select all 400"** para marcarlos todos de una vez en lugar de seleccionarlos uno por uno.
 
 <Info>
-  Esta selección rápida solo marca números 400 que **no** estén ya en uso por otro agente, para evitar añadir accidentalmente un número compartido.
+  Esta selección rápida solo marca números 400 que **no** estén ya en uso por otro agente, para evitar añadir accidentalmente un número compartido. Si quieres incluir también los compartidos, actívalos manualmente tras marcar "Show numbers already in use".
 </Info>
 
 ### Eliminar un Número
@@ -301,6 +326,10 @@ Puedes replicar rápidamente la configuración de números de un agente hacia ot
 | `no_permitido` | La política de la cuenta o del agente impide añadir alguno de los números |
 | `error` | Ocurrió un problema al aplicar el cambio |
 
+<Info>
+  La copia solo incluye caller IDs y líneas visibles en la rotación del agente de origen. Si alguno de los números copiados hace que el agente de destino pase a llamar solo desde 400 (por tener ya o recibir ahora un número 400), el resultado te lo indicará.
+</Info>
+
 ### Verificar tu Propio Número (Add Your Own Number)
 
 Si quieres llamar desde un número que ya posees (por ejemplo, tu línea de oficina), puedes verificarlo directamente desde este panel:
@@ -324,6 +353,21 @@ Si quieres llamar desde un número que ya posees (por ejemplo, tu línea de ofic
   Los números **400 no pueden verificarse** mediante este proceso de llamada, ya que no pueden recibir llamadas de verificación. El propio formulario te lo recuerda e incluye un enlace para [abrir una solicitud](/es/dashboard/tickets); el equipo de Meetzy lo añadirá manualmente.
 </Warning>
 
+#### Estados de la Llamada de Verificación
+
+Mientras esperas el código, el panel consulta periódicamente el estado de la llamada:
+
+| Estado | Qué significa |
+|--------|----------------|
+| **Calling** | La llamada está en curso; espera a que suene tu teléfono |
+| **Call failed** | La llamada no llegó (número ocupado, rechazada por el operador o nadie contestó) |
+| **Call ended** | Contestaste pero colgaste antes de introducir el código |
+| **Verified** | El código se introdujo correctamente y el número queda verificado |
+
+<Info>
+  Si la llamada falla o cuelgas sin introducir el código, puedes simplemente volver a solicitarla con **"Call me with the code"**.
+</Info>
+
 <Info>
   Si el número se verifica correctamente pero no puede asignarse a este agente en concreto (por ejemplo, por una incompatibilidad de política), el panel te indicará el motivo. El número seguirá disponible para asignarlo a tus otros agentes.
 </Info>
@@ -336,8 +380,13 @@ Algunas cuentas tienen activado un modo especial, gestionado por el equipo de Me
 - Los caller IDs que dejan de usarse por esta razón **no se eliminan**: siguen apareciendo en la vista de números antiguos, por si el modo cambia en el futuro.
 - Si el agente aún no tiene ningún número 400, el panel te avisará de que el agente no podrá realizar llamadas salientes hasta que se añada uno.
 
+Este modo puede proceder de dos orígenes distintos, aunque el efecto visible es idéntico:
+
+- **A nivel de cuenta**: afecta a todos los agentes de esa cuenta
+- **A nivel de agente**: Meetzy marca un agente concreto como comercial con esta restricción, sin tocar el resto de la cuenta
+
 <Info>
-  El modo "solo 400" se activa a nivel de cuenta o se marca directamente en un agente concreto. No es algo que puedas activar tú mismo desde la interfaz: contacta con el equipo de Meetzy si necesitas cambiarlo.
+  El modo "solo 400" no es algo que puedas activar tú mismo desde la interfaz: contacta con el equipo de Meetzy si necesitas cambiarlo.
 </Info>
 
 #### Agentes de Atención al Cliente
@@ -713,16 +762,17 @@ Si el panel muestra el aviso de cuenta mal configurada:
 Si falla la verificación:
 
 1. **Número incorrecto**: Verifica que el número esté en formato internacional correcto
-2. **Número ocupado**: Asegúrate de estar disponible para recibir la llamada de verificación
-3. **Código incorrecto**: Anota cuidadosamente el código de 6 dígitos
-4. **Número 400**: Los números 400 no pueden verificarse por llamada; el propio formulario incluye un enlace para abrir un ticket y que el equipo de Meetzy lo añada manualmente
-5. **Número no válido**: Algunos tipos de números no son elegibles para verificación
+2. **Número ocupado o rechazado**: El estado aparecerá como "Call failed"; vuelve a solicitar la llamada con "Call me with the code"
+3. **Colgaste antes de tiempo**: El estado aparecerá como "Call ended"; solicita una nueva llamada e introduce el código antes de colgar
+4. **Código incorrecto**: Anota cuidadosamente el código de 6 dígitos
+5. **Número 400**: Los números 400 no pueden verificarse por llamada; el propio formulario incluye un enlace para abrir un ticket y que el equipo de Meetzy lo añada manualmente
+6. **Número no válido**: Algunos tipos de números no son elegibles para verificación
 
 ### Problemas al Copiar Números a Otros Agentes
 
 Si la copia falla para algún agente de destino:
 
-- **`no_permitido`**: La política de ese agente (por ejemplo, ser un agente de atención al cliente bloqueado) impide añadir ese número
+- **`no_permitido`**: La política de ese agente (por ejemplo, ser un agente de atención al cliente bloqueado, o tener restricciones de "solo 400" incompatibles) impide añadir ese número
 - **`sin_cambios`**: El agente de destino ya tenía ese número asignado
 - **`error`**: Hubo un problema temporal; reintenta la copia
 
@@ -755,11 +805,11 @@ Si falla la asignación:
   </Accordion>
   
   <Accordion title="¿Puedo mezclar números Twilio y Caller IDs en un mismo agente?">
-    Sí, puedes asignar ambos tipos al mismo agente. El sistema priorizará los Caller IDs verificados para llamadas salientes por su mayor confianza, salvo que la cuenta tenga activado el modo "solo 400".
+    Sí, puedes asignar ambos tipos al mismo agente. El sistema priorizará los Caller IDs verificados para llamadas salientes por su mayor confianza, salvo que el agente esté en modo "solo 400".
   </Accordion>
   
   <Accordion title="¿Qué significa el modo 'solo 400'?">
-    Es una política de cuenta, activada por el equipo de Meetzy, que hace que un agente llame exclusivamente desde números 400 cuando tiene al menos uno en su rotación. Los demás caller IDs quedan guardados pero sin usarse mientras dure esta política.
+    Es una política, activada por el equipo de Meetzy, que hace que un agente llame exclusivamente desde números 400 cuando tiene al menos uno en su rotación. Puede proceder de la cuenta completa o estar marcada solo en un agente concreto. Los demás caller IDs quedan guardados pero sin usarse mientras dure esta política.
   </Accordion>
   
   <Accordion title="¿Por qué no puedo verificar un número 400 como propio?">
@@ -767,7 +817,7 @@ Si falla la asignación:
   </Accordion>
   
   <Accordion title="¿Por qué algunos caller IDs no aparecen en el selector de añadir números?">
-    Por defecto se ocultan los caller IDs que ya están en uso por otro agente de tu cuenta, para evitar duplicados accidentales. Puedes activar "Show numbers already in use" en el propio selector para verlos y añadirlos de todas formas.
+    Por defecto se ocultan los caller IDs que ya están en uso por otro agente de tu cuenta, para evitar duplicados accidentales. Puedes activar "Show numbers already in use" en el propio selector para verlos (incluyendo los nombres de los agentes que ya los usan) y añadirlos de todas formas.
   </Accordion>
   
   <Accordion title="¿Por qué no puedo hacer swap de un Caller ID verificado?">
@@ -788,6 +838,10 @@ Si falla la asignación:
   
   <Accordion title="¿Puedo verificar números internacionales?">
     Sí, puedes verificar números de cualquier país soportado por Twilio. El proceso de verificación funciona globalmente.
+  </Accordion>
+  
+  <Accordion title="¿Qué significan los estados 'Call failed' y 'Call ended' durante la verificación?">
+    "Call failed" significa que la llamada no llegó a completarse (ocupado, rechazada o sin respuesta). "Call ended" significa que contestaste pero colgaste antes de introducir el código. En ambos casos puedes simplemente volver a pedir la llamada.
   </Accordion>
   
   <Accordion title="¿Cómo mantengo la salud de mis números?">
