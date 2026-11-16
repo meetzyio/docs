@@ -112,6 +112,10 @@ Members with this permission can:
 - See billable minutes consumption
 - Access usage reports
 
+<Note>
+This permission is automatically enabled whenever **Can view account balance** is turned on, since the account balance is calculated using billable minutes data. See below for details.
+</Note>
+
 ### Can View Account Balance
 
 | Status | Access Level |
@@ -123,8 +127,16 @@ Members with this permission can:
 - View the account's remaining credit/balance
 - Understand how much budget is available before topping up
 
+<Info>
+**Can view account balance** has a direct dependency on **Can view billable minutes**:
+
+- Enabling **Can view account balance** automatically enables **Can view billable minutes** as well, since the balance calculation includes billable minutes data.
+- While **Can view account balance** remains enabled, **Can view billable minutes** cannot be disabled on its own — the two are linked for as long as balance visibility is active.
+- To disable **Can view billable minutes**, you must first disable **Can view account balance**.
+</Info>
+
 <Note>
-**Can view account balance** is a companion toggle to **Can view billable minutes**: it becomes available (and is typically enabled) together with that permission, since balance visibility only makes sense alongside usage data. Enable both together when a member needs the full financial picture, or leave both disabled to fully hide billing-related information from a member.
+In short: billable minutes visibility is a prerequisite for balance visibility. Enable both together when a member needs the full financial picture, or leave both disabled to fully hide billing-related information from a member.
 </Note>
 
 ### Can View Recordings
@@ -272,10 +284,14 @@ This updates the member's authentication tokens with the latest permissions from
     The CRM permission toggle is only visible if you (as the administrator) have CRM access enabled on your own account.
   </Accordion>
 
-  <Accordion title="Why does 'Can view account balance' appear next to billable minutes?">
-    The balance permission is designed as a companion to **Can view billable minutes**, since seeing the account balance only makes sense together with usage data. Toggle them together depending on how much financial visibility you want to grant a member.
+  <Accordion title="Why does enabling 'Can view account balance' also enable 'Can view billable minutes'?">
+    The account balance is calculated using billable minutes data, so a member can't see the balance without also being able to see billable minutes. For this reason, turning on **Can view account balance** automatically turns on **Can view billable minutes** as well.
   </Accordion>
-  
+
+  <Accordion title="Why can't I disable 'Can view billable minutes' for this member?">
+    If **Can view account balance** is still enabled for that member, **Can view billable minutes** stays locked on, since the balance figure includes billable minutes data. Disable **Can view account balance** first, and you'll then be able to disable **Can view billable minutes** as well.
+  </Accordion>
+
   <Accordion title="Do permissions apply immediately?">
     Yes, permission changes take effect immediately. Members may need to refresh their browser to see updated access.
   </Accordion>

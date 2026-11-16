@@ -101,6 +101,10 @@ Los miembros con este permiso pueden:
 - Ver consumo de minutos facturables
 - Acceder a reportes de uso
 
+<Info>
+Este permiso funciona como requisito previo para **Can view account balance**. Si lo desactivas, el permiso de saldo de cuenta también se desactiva automáticamente para ese miembro.
+</Info>
+
 ### Can View Account Balance
 
 | Estado | Nivel de Acceso |
@@ -112,8 +116,12 @@ Los miembros con este permiso pueden:
 - Ver el saldo actual disponible en la cuenta
 - Consultar el histórico de consumo relacionado con el saldo
 
+<Warning>
+**Can view account balance** depende directamente de **Can view billable minutes**. No puedes activar el saldo de cuenta para un miembro si antes no tiene activado el permiso de minutos facturables. Si desactivas "Can view billable minutes" para un miembro que ya tenía acceso al saldo, este último se desactivará automáticamente.
+</Warning>
+
 <Info>
-Este permiso está pensado para acompañar a **Can view billable minutes**: normalmente se activan juntos, ya que el saldo de la cuenta se consume directamente a partir de los minutos facturables generados por las llamadas. Puedes activar uno sin el otro si solo quieres que un miembro vea el uso en minutos sin revelar el saldo económico disponible, o viceversa.
+Estos dos permisos se suelen activar juntos, ya que el saldo de la cuenta se consume directamente a partir de los minutos facturables generados por las llamadas. Si solo quieres que un miembro vea el uso en minutos sin revelar el saldo económico disponible, puedes dejar activado únicamente "Can view billable minutes" y mantener desactivado "Can view account balance".
 </Info>
 
 ### Can View Recordings
@@ -219,6 +227,10 @@ Ideal para: Miembros de marketing o ventas que gestionan campañas salientes.
 
 Ideal para: Miembros responsables de controlar el gasto y el saldo disponible de la cuenta.
 
+<Info>
+Nota que **Can view billable minutes** debe estar activado para poder activar **Can view account balance** en este rol.
+</Info>
+
 ### Acceso Completo
 - ✅ Can edit agents
 - ✅ Can use advanced editor
@@ -261,6 +273,10 @@ Esto actualiza los tokens de autenticación del miembro con los permisos más re
 
   <Accordion title="¿Qué diferencia hay entre 'Can view billable minutes' y 'Can view account balance'?">
     "Can view billable minutes" controla el acceso a las estadísticas de uso (duración de llamadas, minutos consumidos, reportes). "Can view account balance" controla específicamente el acceso al saldo económico disponible en la cuenta. Ambos permisos suelen activarse juntos porque el saldo se consume en función de los minutos facturables, pero puedes activarlos de forma independiente si quieres separar quién ve el uso técnico de quién ve el impacto económico.
+  </Accordion>
+
+  <Accordion title="¿Por qué no puedo activar 'Can view account balance' para un miembro?">
+    "Can view account balance" depende de "Can view billable minutes". Debes activar primero el permiso de minutos facturables para ese miembro antes de poder otorgarle acceso al saldo de la cuenta. Si más adelante desactivas "Can view billable minutes", el acceso al saldo también se desactivará automáticamente.
   </Accordion>
 
   <Accordion title="¿Por qué no puedo ver el toggle de permiso CRM?">

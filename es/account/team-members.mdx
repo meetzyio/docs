@@ -18,6 +18,10 @@ Ahora puedes promover miembros a **Admin** para que ayuden a gestionar el equipo
 2. Selecciona **Members**
 3. Visualiza todos los miembros actuales del equipo
 
+<Info>
+Junto al título de la página verás una insignia con tu propio rol: **You're the owner** o **You're the admin**. Te ayuda a identificar de un vistazo qué nivel de control tienes sobre el equipo.
+</Info>
+
 ## Lista de Miembros
 
 La lista de miembros muestra:
@@ -29,6 +33,10 @@ La lista de miembros muestra:
 | **Email** | Dirección de correo electrónico |
 | **Estado** | Badge **Invite pending** cuando el miembro todavía no ha activado su cuenta |
 | **Acciones** | Menú con Edit permissions, Change email, Change password, Resend invite, Sync permissions, Promote/Demote y Remove |
+
+<Info>
+Junto al nombre de cada miembro verás una pequeña insignia de rol (**Admin** o **Member**). Los administradores aparecen destacados en color esmeralda para que puedas identificarlos rápidamente dentro de la lista.
+</Info>
 
 <Info>
 Cuando un miembro aparece como **Invite pending**, significa que aún no ha iniciado sesión por primera vez. Puedes reenviarle el email de invitación en cualquier momento desde el menú de acciones.
@@ -48,7 +56,7 @@ Haz clic en el botón **+ Invite** para añadir un nuevo miembro del equipo.
 
 ### Selección de Rol
 
-Elige el rol de cuenta del nuevo miembro:
+Al invitar a un nuevo miembro, ahora encontrarás un **selector de rol** directamente en el formulario de invitación, justo debajo de los datos básicos. Elige el rol de cuenta que tendrá el nuevo miembro desde el primer momento:
 
 | Rol | Descripción |
 |-----|-------------|
@@ -56,8 +64,12 @@ Elige el rol de cuenta del nuevo miembro:
 | **Admin** | Acceso de administrador de cuenta: puede gestionar miembros del equipo y tokens, además de sus permisos habituales |
 
 <Warning>
-Solo el propietario de la cuenta (**owner**) y los administradores existentes pueden asignar el rol **Admin** a un nuevo miembro.
+Solo el propietario de la cuenta (**owner**) y los administradores existentes pueden asignar el rol **Admin** a un nuevo miembro. Si no cuentas con estos privilegios, el selector de rol no estará disponible y el miembro se creará automáticamente como **Member**.
 </Warning>
+
+<Info>
+No te preocupes si te equivocas al elegir el rol durante la invitación: podrás cambiarlo en cualquier momento después usando **Promote to Admin** o **Demote to Member** desde el menú de acciones del miembro.
+</Info>
 
 ### Configuración de Permisos
 
@@ -109,6 +121,35 @@ Haz clic en **Edit permissions** en el menú de acciones de cualquier miembro pa
   </Step>
 </Steps>
 
+## El Menú de Acciones del Miembro
+
+Cada miembro de la lista tiene un menú de acciones (icono de tres puntos, a la derecha de su fila) desde el que puedes gestionar todo su acceso sin salir de la pantalla principal. Haz clic en el icono para desplegarlo; el menú se cierra automáticamente al hacer clic fuera de él.
+
+<Tabs>
+  <Tab title="Edit permissions">
+    Abre el modal completo de edición para actualizar nombre, cargo, rol, permisos y agentes asignados. Disponible para todos los miembros.
+  </Tab>
+  <Tab title="Change email">
+    Permite actualizar la dirección de correo del miembro sin necesidad de eliminarlo y volver a invitarlo. Solo visible si tienes permisos para actuar sobre ese miembro.
+  </Tab>
+  <Tab title="Change password">
+    Abre un formulario para establecer una nueva contraseña manualmente. Solo visible si tienes permisos para actuar sobre ese miembro.
+  </Tab>
+  <Tab title="Resend invite">
+    Solo aparece cuando el miembro tiene el estado **Invite pending**. Reenvía el email de invitación con un solo clic; mientras se procesa, el botón muestra **Sending...**.
+  </Tab>
+  <Tab title="Sync permissions">
+    Solo aparece para miembros con **Can use advanced editor** activado. Fuerza la actualización de sus credenciales de acceso al Editor Avanzado sin que necesiten cerrar sesión.
+  </Tab>
+  <Tab title="Promote / Demote">
+    Cambia el rol del miembro entre **Admin** y **Member** con un solo clic. No disponible sobre tu propio usuario ni, en el caso de **Demote**, sobre el propietario de la cuenta.
+  </Tab>
+</Tabs>
+
+<Info>
+Las acciones **Change email**, **Change password**, **Promote/Demote** y **Remove** solo se muestran cuando tienes privilegios suficientes para actuar sobre ese miembro en particular. Si no las ves, significa que tu rol actual no te lo permite (por ejemplo, un Admin no puede actuar sobre el Owner).
+</Info>
+
 ## Promover o Degradar Administradores
 
 Desde el menú de acciones de cada miembro puedes cambiar su nivel de acceso rápidamente:
@@ -121,7 +162,7 @@ Al degradar a un administrador, perderá inmediatamente el acceso a la gestión 
 </Warning>
 
 <Note>
-Estas acciones no están disponibles sobre tu propio usuario ni, en el caso de **Demote**, sobre el propietario (**owner**) de la cuenta.
+Estas acciones no están disponibles sobre tu propio usuario ni, en el caso de **Demote**, sobre el propietario (**owner**) de la cuenta. El botón **Promote/Demote** aparece justo después de una línea divisora en el menú, separándolo visualmente del resto de acciones por su importancia.
 </Note>
 
 ## Cambiar Email de un Miembro
@@ -201,8 +242,9 @@ Usa la barra de búsqueda para encontrar miembros por nombre:
 ## Mejores Prácticas
 
 1. **Principio de mínimo privilegio**: Solo otorga permisos que los miembros realmente necesiten
-2. **Roles de administrador con cuidado**: Reserva el rol **Admin** para personas de confianza que necesiten gestionar el equipo
+2. **Roles de administrador con cuidado**: Reserva el rol **Admin** para personas de confianza que necesiten gestionar el equipo, y utiliza el selector de rol al invitar para definirlo desde el primer momento
 3. **Acceso específico a agentes**: Asigna miembros solo a agentes con los que trabajen
 4. **Revisa las rutinas personales antes de eliminar**: Antes de quitar a un miembro, decide conscientemente si sus rutinas deben pasar a un workspace, quedar en pausa en la cuenta o eliminarse
-5. **Auditorías regulares**: Revisa periódicamente el acceso de miembros, invitaciones pendientes y elimina usuarios inactivos
+5. **Auditorías regulares**: Revisa periódicamente el acceso de miembros, invitaciones pendientes y elimina usuarios inactivos usando las insignias de rol y estado como referencia visual rápida
 6. **Contraseñas seguras**: Usa contraseñas fuertes cuando crees cuentas sin invitación por email
+7. **Usa Sync permissions tras cambios importantes**: Si modificas los agentes asignados o permisos de un miembro con Editor Avanzado activo, sincroniza sus permisos para evitar inconsistencias en sesiones abiertas

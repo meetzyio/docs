@@ -14,6 +14,19 @@ The **Members** section allows account administrators to invite team members, as
 2. Select **Members**
 3. View all current team members
 
+## Your Role Badge
+
+At the top of the Members page, next to the page title, you'll see a small badge indicating **your own role** on this account:
+
+| Badge | Meaning |
+|-------|---------|
+| **You're the owner** | You created the account and have unrestricted control, including the ability to manage other admins |
+| **You're the admin** | You have full administrator access, but some actions on other admins are restricted (see [Who Can Act on Whom](#who-can-act-on-whom)) |
+
+<Info>
+This badge is purely informational — it helps you quickly understand which actions you're allowed to perform before you start managing the team.
+</Info>
+
 ## Team Members List
 
 The members list displays:
@@ -53,7 +66,7 @@ Every invitation now includes a **role selector** with two options:
 | **Admin** | Full account administrator. Can manage team members, agents, and (if enabled) API tokens, just like the account owner |
 
 <Warning>
-Only grant the **Admin** role to people you fully trust. Admins can invite, edit, promote, and remove other team members, including other admins — unless the owner-only restriction described below applies.
+Only grant the **Admin** role to people you fully trust. Admins can invite, edit, promote, and remove other team members, including other members — unless the owner-only restriction described below applies.
 </Warning>
 
 ### Permission Settings
@@ -106,7 +119,26 @@ The actions available in the **⋮** menu depend on the relationship between the
 **Only the account owner can act on another admin.** If you are an admin (not the owner), the actions menu for other admins is restricted — you won't see options like **Change email**, **Change password**, **Promote/Demote**, or **Remove** on their row. Plain members remain fully manageable by any admin.
 </Warning>
 
-This rule prevents admins from editing, demoting, or removing each other, keeping that level of control exclusive to the account owner.
+This rule prevents admins from editing, demoting, or removing each other, keeping that level of control exclusive to the account owner. Use the [role badge at the top of the page](#your-role-badge) to quickly confirm whether you're acting as the owner or as an admin.
+
+## Member Actions Menu
+
+Clicking the **⋮** icon on a member's row opens a contextual actions menu. The options shown depend on the member's current state and role, and on whether you're allowed to act on them:
+
+| Action | Available when | Description |
+|--------|-----------------|-------------|
+| **Edit permissions** | Always | Opens the full edit modal to change name, job title, role, permissions, and agent assignments |
+| **Promote to admin** | Member row, and you're allowed to act on them | Instantly grants full administrator access |
+| **Demote to member** | Admin row (not the owner), and you're allowed to act on them | Removes admin privileges and restores the member's configured permissions |
+| **Resend invite** | Member has an **Invite pending** badge | Resends the activation email |
+| **Change email** | You're allowed to act on them | Updates the member's sign-in email |
+| **Sync permissions** | Member has **Can use advanced editor** enabled | Forces a refresh of their authentication claims |
+| **Change password** | You're allowed to act on them | Sets a new password for the member |
+| **Remove** | You're allowed to act on them | Permanently removes the member from the account |
+
+<Info>
+Some options are hidden entirely rather than disabled — for example, **Promote to admin** / **Demote to member** only shows the action that is actually valid for that member's current role, and **Resend invite** only appears while the invitation is still pending.
+</Info>
 
 ## Promote or Demote an Admin
 
@@ -150,9 +182,9 @@ Administrators can update a team member's sign-in email directly from the member
 3. Enter the new email address
 4. Confirm the change
 
-<Note>
+<Info>
 This updates where the member signs in and receives notifications. The member may need to use the new address the next time they log in.
-</Note>
+</Info>
 
 ## Change Member Password
 
@@ -217,3 +249,4 @@ Use the search bar to find members by name:
 4. **Regular audits**: Periodically review member roles, permissions, and remove inactive users
 5. **Secure passwords**: Use strong passwords when creating accounts without email invitations
 6. **Plan routine ownership before removing a member**: Decide in advance whether a departing member's routines should move to the account, go to a specific workspace, or be deleted, to avoid losing important automations
+7. **Check your own badge first**: Before attempting to manage another admin, confirm whether you're the **owner** or an **admin** using the badge at the top of the page — it explains which actions will be available to you
