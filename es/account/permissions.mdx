@@ -6,7 +6,9 @@ icon: 'user-lock'
 
 ## Descripción General
 
-Meetzy utiliza un sistema basado en permisos para controlar lo que cada miembro del equipo puede hacer dentro de la plataforma. Los permisos se asignan individualmente al invitar o editar miembros, y además cada miembro tiene un **rol de cuenta** que determina su nivel general dentro de la jerarquía de la cuenta.
+Meetzy utiliza un sistema basado en permisos para controlar lo que cada miembro del equipo puede hacer dentro de la plataforma. Los permisos se asignan individualmente al invitar o editar miembros, ya sea de forma manual o aplicando un **perfil de permisos** predefinido, y además cada miembro tiene un **rol de cuenta** que determina su nivel general dentro de la jerarquía de la cuenta.
+
+La interfaz también se adapta automáticamente: los menús, botones y secciones que un miembro no puede usar simplemente no se muestran, en lugar de aparecer deshabilitados.
 
 ## Roles de Cuenta
 
@@ -16,7 +18,7 @@ Cada miembro de tu equipo pertenece a uno de estos tres roles de cuenta:
 |-----|-------------|
 | **Owner (Propietario)** | La persona que creó la cuenta. Tiene acceso total e irrestricto a todas las secciones, incluyendo Team, Token Manager y el saldo de la cuenta. No puede ser eliminado ni degradado. |
 | **Admin (Administrador)** | Un miembro promovido por el propietario. Obtiene acceso a **Team** y **Token Manager**, igual que el propietario. |
-| **Member (Miembro)** | Un miembro estándar. Su acceso depende exclusivamente de los permisos individuales configurados para él. |
+| **Member (Miembro)** | Un miembro estándar. Su acceso depende exclusivamente de los permisos individuales configurados para él (o del perfil de permisos que se le haya aplicado). |
 
 <Info>
 Verás tu propio rol reflejado en la parte superior de la página **Team**, con una etiqueta que indica si eres el *owner* o un *admin* de la cuenta.
@@ -30,15 +32,92 @@ Además de los permisos individuales, un miembro puede ser promovido a **Admin**
 Un miembro promovido a Admin puede acceder a **Team** (gestión de miembros) y a **Token Manager**, sin importar los permisos individuales que tenga activados en las secciones anteriores.
 </Info>
 
-Ten en cuenta que este rol amplía específicamente el acceso a esas dos áreas de gestión de cuenta. El resto de permisos (edición de agentes, Editor Avanzado, CRM, grabaciones, minutos facturables, saldo de la cuenta, campañas de WhatsApp y acceso a agentes) sigue funcionando de forma independiente y debe configurarse por separado según lo que ese miembro necesite hacer.
+Ten en cuenta que este rol amplía específicamente el acceso a esas dos áreas de gestión de cuenta. El resto de permisos (edición de agentes, Editor Avanzado, CRM, grabaciones, minutos facturables, saldo de la cuenta, calidad, analítica y soporte) sigue funcionando de forma independiente y debe configurarse por separado según lo que ese miembro necesite hacer.
+
+<Tip>
+Si solo quieres que un miembro gestione los tokens de la cuenta sin darle acceso a Team (invitar, editar o eliminar miembros), no es necesario promoverlo a Admin: puedes activarle únicamente el permiso **Can manage tokens** de forma individual.
+</Tip>
 
 <Warning>
 Otorga el rol de Admin con cuidado. Un Admin puede invitar, editar y eliminar a otros miembros del equipo, así como gestionar los tokens de la cuenta. Solo el propietario de la cuenta puede promover o degradar a otros miembros entre los roles Admin y Member.
 </Warning>
 
+## Perfiles de Permisos
+
+En lugar de activar y desactivar cada permiso manualmente, puedes aplicar un **perfil de permisos** al invitar o editar a un miembro. Un perfil es un conjunto de permisos predefinido y con nombre (por ejemplo, "Viewer" o "Campaign Manager") pensado para un tipo de rol habitual dentro del equipo.
+
+Cada perfil incluye:
+
+| Campo | Descripción |
+|-------|-------------|
+| **Clave (key)** | Identificador interno del perfil. |
+| **Nombre (label)** | Nombre visible en la interfaz, por ejemplo "Viewer" o "Finance / Billing". |
+| **Descripción** | Explicación breve de para quién está pensado el perfil. |
+| **Rol sugerido** | Indica si el perfil está pensado para un miembro con rol `admin` o `member`. |
+| **Permisos** | El conjunto exacto de permisos que se activan al aplicar el perfil. |
+
+<Steps>
+  <Step title="Abre el miembro">
+    En la página **Team**, haz clic en el miembro al que quieres configurar.
+  </Step>
+  <Step title="Selecciona un perfil">
+    En el panel de permisos, elige uno de los perfiles disponibles en el desplegable de perfiles en lugar de activar cada toggle manualmente.
+  </Step>
+  <Step title="Ajusta si es necesario">
+    Puedes seguir afinando permisos individuales después de aplicar un perfil.
+  </Step>
+</Steps>
+
+<Warning>
+En cuanto modificas manualmente cualquier permiso individual tras aplicar un perfil, ese miembro pasa a marcarse como **personalizado**. Esto significa que ya no seguirá automáticamente los cambios futuros que se hagan sobre la definición del perfil: sus permisos quedan fijados tal y como los dejaste.
+</Warning>
+
+### Perfiles habituales
+
+Estos son ejemplos de perfiles típicos que puedes encontrar o crear, equivalentes a las combinaciones de permisos descritas más abajo:
+
+| Perfil | Rol sugerido | Pensado para |
+|--------|--------------|--------------|
+| **Viewer** | Member | Líderes de equipo que solo necesitan escuchar grabaciones y monitorear llamadas. |
+| **Agent Operator** | Member | Miembros que gestionan la configuración básica de agentes. |
+| **Agent Developer** | Member | Miembros técnicos responsables del Editor Avanzado. |
+| **Campaign Manager** | Member | Miembros de marketing o ventas que gestionan el CRM y campañas salientes. |
+| **Finance / Billing** | Member | Miembros responsables de controlar el gasto y el saldo disponible. |
+| **Quality Analyst** | Member | Miembros de calidad que evalúan y revisan llamadas. |
+| **Support Agent** | Member | Miembros de soporte con acceso a chat y tickets. |
+| **Full Access** | Admin | Administradores de cuenta y miembros senior del equipo. |
+
+<Info>
+Los perfiles exactos disponibles en tu cuenta pueden variar. Solo los usuarios con rol **Owner** o **Admin** pueden ver y aplicar perfiles de permisos.
+</Info>
+
+## Visibilidad Condicional en la Interfaz
+
+Meetzy aplica los permisos directamente sobre la interfaz: si un miembro no tiene un permiso, el elemento correspondiente (menú, botón, sección completa) **no se renderiza**, en lugar de mostrarse deshabilitado o en gris.
+
+Esto implica que:
+
+- Un miembro sin **Can access CRM** no verá la opción de CRM en el menú lateral.
+- Un miembro sin **Can view trends** no verá la sección de Tendencias.
+- Un miembro sin **Can access tickets** no verá la opción de Tickets de soporte.
+
+<Note>
+Mientras la plataforma verifica un permiso, el elemento no se muestra. Esto evita que aparezca brevemente un botón que luego desaparece.
+</Note>
+
+<Warning>
+La visibilidad condicional en el menú es solo una capa de conveniencia. El acceso real a cada sección también se valida al navegar a la URL directamente: si un miembro intenta acceder a una sección para la que no tiene permiso, el sistema lo redirige automáticamente a **Agents** y muestra un aviso de **"Permiso denegado"**.
+</Warning>
+
+Esto significa que no necesitas preocuparte por que un miembro "descubra" una función oculta escribiendo una URL directamente: el acceso está protegido independientemente de si el elemento es visible en el menú.
+
 ## Permisos Disponibles
 
-### Can Edit Agents
+Los permisos se agrupan en categorías según la función a la que dan acceso.
+
+### Edición de Agentes
+
+#### Can Edit Agents (`can_edit`)
 
 | Estado | Nivel de Acceso |
 |--------|-----------------|
@@ -51,7 +130,7 @@ Los miembros con este permiso pueden:
 - Configurar parámetros de entrada/salida
 - Cambiar configuraciones de voz
 
-### Can Use Advanced Editor
+#### Can Use Advanced Editor (`can_use_advanced_editor`)
 
 | Estado | Nivel de Acceso |
 |--------|-----------------|
@@ -71,90 +150,175 @@ Los miembros con este permiso pueden:
 Activa "Can use advanced editor" para miembros del equipo que necesiten hacer cambios sustanciales en el comportamiento del agente.
 </Tip>
 
-### Can Access CRM
+### Llamadas
+
+#### Can Make Calls (`can_make_calls`)
 
 | Estado | Nivel de Acceso |
 |--------|-----------------|
-| ✅ Activado | Acceso completo a funciones CRM |
-| ❌ Desactivado | Sin acceso al menú CRM |
+| ✅ Activado | Puede iniciar llamadas manuales desde la plataforma |
+| ❌ Desactivado | No puede originar llamadas |
 
-Los miembros con este permiso pueden:
-- Ver y gestionar contactos
-- Importar contactos desde archivos o Google Sheets
-- Crear y gestionar segmentos
-- Programar y monitorear campañas
-- Exportar datos de contactos
+Ideal para miembros que necesitan probar un agente o realizar llamadas salientes puntuales sin pasar por una campaña.
 
-<Note>
-El acceso CRM solo es visible si tu cuenta tiene funciones CRM habilitadas. El administrador debe tener acceso CRM para otorgarlo a otros miembros.
-</Note>
-
-### Can View Billable Minutes
-
-| Estado | Nivel de Acceso |
-|--------|-----------------|
-| ✅ Activado | Puede ver información de uso y facturación |
-| ❌ Desactivado | Sin acceso a datos de facturación |
-
-Los miembros con este permiso pueden:
-- Ver estadísticas de duración de llamadas
-- Ver consumo de minutos facturables
-- Acceder a reportes de uso
-
-<Info>
-Este permiso funciona como requisito previo para **Can view account balance**. Si lo desactivas, el permiso de saldo de cuenta también se desactiva automáticamente para ese miembro.
-</Info>
-
-### Can View Account Balance
-
-| Estado | Nivel de Acceso |
-|--------|-----------------|
-| ✅ Activado | Puede ver el saldo disponible de la cuenta |
-| ❌ Desactivado | Sin acceso al saldo de la cuenta |
-
-Los miembros con este permiso pueden:
-- Ver el saldo actual disponible en la cuenta
-- Consultar el histórico de consumo relacionado con el saldo
-
-<Warning>
-**Can view account balance** depende directamente de **Can view billable minutes**. No puedes activar el saldo de cuenta para un miembro si antes no tiene activado el permiso de minutos facturables. Si desactivas "Can view billable minutes" para un miembro que ya tenía acceso al saldo, este último se desactivará automáticamente.
-</Warning>
-
-<Info>
-Estos dos permisos se suelen activar juntos, ya que el saldo de la cuenta se consume directamente a partir de los minutos facturables generados por las llamadas. Si solo quieres que un miembro vea el uso en minutos sin revelar el saldo económico disponible, puedes dejar activado únicamente "Can view billable minutes" y mantener desactivado "Can view account balance".
-</Info>
-
-### Can View Recordings
+#### Can View Recordings (`can_view_recordings`)
 
 | Estado | Nivel de Acceso |
 |--------|-----------------|
 | ✅ Activado | Puede escuchar grabaciones de llamadas |
 | ❌ Desactivado | Sin acceso a grabaciones de audio |
 
-Los miembros con este permiso pueden:
-- Reproducir grabaciones desde los detalles de llamada
-- Descargar grabaciones (si está habilitado)
-
 <Warning>
 Ten cuidado al otorgar acceso a grabaciones. Las grabaciones de llamadas pueden contener información sensible del cliente.
 </Warning>
 
-### Can Send WhatsApp Campaigns
+#### Can View Full Call History (`can_view_full_call_history`)
 
 | Estado | Nivel de Acceso |
 |--------|-----------------|
-| ✅ Activado | Puede crear y gestionar campañas de WhatsApp outbound |
-| ❌ Desactivado | Sin acceso a funciones de campañas de WhatsApp |
+| ✅ Activado | Ve el historial completo de llamadas de los agentes asignados |
+| ❌ Desactivado | Ve una vista limitada del historial de llamadas |
+
+### Calidad
+
+#### Can Review Calls (`can_review_calls`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede revisar y anotar llamadas como parte de un flujo de control de calidad |
+| ❌ Desactivado | Sin acceso a las herramientas de revisión de llamadas |
+
+#### Can View Evaluations (`can_view_evaluations`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede ver las evaluaciones generadas sobre las llamadas |
+| ❌ Desactivado | Sin acceso a las evaluaciones de calidad |
+
+<Info>
+**Can view evaluations** y **Can review calls** se suelen activar juntos para miembros con un rol de calidad (QA), pero puedes activarlos por separado si solo necesitas que alguien consulte resultados sin poder editarlos.
+</Info>
+
+### Analítica
+
+#### Can View Trends (`can_view_trends`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Acceso a la sección de Tendencias (analítica agregada de llamadas) |
+| ❌ Desactivado | Sin acceso a Tendencias |
+
+#### Can View Phone Health (`can_view_phone_health`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede ver el estado y la salud de los números de teléfono |
+| ❌ Desactivado | Sin acceso a esta información |
+
+#### Can View Voice Library (`can_view_voice_library`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede explorar el catálogo de voces disponibles |
+| ❌ Desactivado | Sin acceso a la biblioteca de voces |
+
+### CRM
+
+#### Can Access CRM (`can_access_crm`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Acceso completo a funciones CRM, incluyendo campañas salientes |
+| ❌ Desactivado | Sin acceso al menú CRM |
 
 Los miembros con este permiso pueden:
-- Enviar mensajes de WhatsApp outbound via la API
-- Crear y monitorear campañas de WhatsApp
-- Ver el estado de campañas y detalles de destinatarios
-- Cancelar campañas en progreso
+- Ver y gestionar contactos
+- Importar contactos desde archivos o Google Sheets
+- Crear y gestionar segmentos
+- Programar y monitorear campañas (incluidas campañas de WhatsApp)
+- Exportar datos de contactos
 
 <Note>
-Las campañas de WhatsApp requieren un número de teléfono de WhatsApp Business configurado en el asistente. Contacta a tu administrador para configurar la integración de WhatsApp.
+El acceso CRM solo es visible si tu cuenta tiene funciones CRM habilitadas. El administrador debe tener acceso CRM para otorgarlo a otros miembros.
 </Note>
+
+### Facturación y Cuenta
+
+#### Can View Billable Minutes (`can_view_billable_minutes`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede ver información de uso y facturación |
+| ❌ Desactivado | Sin acceso a datos de facturación |
+
+<Info>
+Este permiso funciona como requisito previo para **Can view account balance**. Si lo desactivas, el permiso de saldo de cuenta también se desactiva automáticamente para ese miembro.
+</Info>
+
+#### Can View Account Balance (`can_view_balance`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede ver el saldo disponible de la cuenta |
+| ❌ Desactivado | Sin acceso al saldo de la cuenta |
+
+<Warning>
+**Can view account balance** depende directamente de **Can view billable minutes**. No puedes activar el saldo de cuenta para un miembro si antes no tiene activado el permiso de minutos facturables. Si desactivas "Can view billable minutes" para un miembro que ya tenía acceso al saldo, este último se desactivará automáticamente.
+</Warning>
+
+#### Can Manage Tokens (`can_manage_tokens`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Acceso al Token Manager para gestionar los tokens de la cuenta |
+| ❌ Desactivado | Sin acceso al Token Manager |
+
+<Info>
+Los roles **Owner** y **Admin** ya tienen acceso automático al Token Manager. Este permiso te permite otorgar ese mismo acceso a un **Member** puntual, sin necesidad de promoverlo a Admin ni darle acceso a Team.
+</Info>
+
+### Soporte
+
+#### Can Use Chat (`can_use_chat`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede usar el chat integrado de la plataforma |
+| ❌ Desactivado | Sin acceso al chat |
+
+#### Can Access Tickets (`can_access_tickets`)
+
+| Estado | Nivel de Acceso |
+|--------|-----------------|
+| ✅ Activado | Puede ver y gestionar tickets de soporte |
+| ❌ Desactivado | Sin acceso a la sección de tickets |
+
+## Claves de Permiso Disponibles
+
+Referencia técnica con todas las claves de permiso que entiende la plataforma, agrupadas por categoría:
+
+| Categoría | Clave | Permiso |
+|-----------|-------|---------|
+| Edición de Agentes | `can_edit` | Can Edit Agents |
+| Edición de Agentes | `can_use_advanced_editor` | Can Use Advanced Editor |
+| Llamadas | `can_make_calls` | Can Make Calls |
+| Llamadas | `can_view_recordings` | Can View Recordings |
+| Llamadas | `can_view_full_call_history` | Can View Full Call History |
+| Calidad | `can_review_calls` | Can Review Calls |
+| Calidad | `can_view_evaluations` | Can View Evaluations |
+| Analítica | `can_view_trends` | Can View Trends |
+| Analítica | `can_view_phone_health` | Can View Phone Health |
+| Analítica | `can_view_voice_library` | Can View Voice Library |
+| CRM | `can_access_crm` | Can Access CRM |
+| Facturación y Cuenta | `can_view_billable_minutes` | Can View Billable Minutes |
+| Facturación y Cuenta | `can_view_balance` | Can View Account Balance |
+| Facturación y Cuenta | `can_manage_tokens` | Can Manage Tokens |
+| Soporte | `can_use_chat` | Can Use Chat |
+| Soporte | `can_access_tickets` | Can Access Tickets |
+
+<Info>
+Estas claves son las que verás reflejadas si sincronizas los permisos de un miembro o consultas su información a través del soporte técnico.
+</Info>
 
 ## Acceso a Nivel de Agente
 
@@ -174,73 +338,86 @@ Además de los permisos de funcionalidad, controlas a qué agentes puede acceder
 
 ## Combinaciones de Permisos
 
-Aquí hay combinaciones comunes de permisos para diferentes roles:
+Aquí hay combinaciones comunes de permisos para diferentes roles, equivalentes a los perfiles descritos anteriormente:
 
-### Viewer (Solo Lectura)
-- ❌ Can edit agents
-- ❌ Can use advanced editor
-- ❌ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
+<Tabs>
+  <Tab title="Viewer">
+    - ❌ Can edit agents
+    - ❌ Can use advanced editor
+    - ❌ Can access CRM
+    - ❌ Can view billable minutes
+    - ❌ Can view account balance
+    - ✅ Can view recordings
 
-Ideal para: Líderes de equipo que necesitan monitorear llamadas sin hacer cambios.
+    Ideal para: Líderes de equipo que necesitan monitorear llamadas sin hacer cambios.
+  </Tab>
+  <Tab title="Agent Operator">
+    - ✅ Can edit agents
+    - ❌ Can use advanced editor
+    - ❌ Can access CRM
+    - ❌ Can view billable minutes
+    - ❌ Can view account balance
+    - ✅ Can view recordings
 
-### Agent Operator
-- ✅ Can edit agents
-- ❌ Can use advanced editor
-- ❌ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
+    Ideal para: Miembros del equipo que manejan configuración básica de agentes.
+  </Tab>
+  <Tab title="Agent Developer">
+    - ✅ Can edit agents
+    - ✅ Can use advanced editor
+    - ❌ Can access CRM
+    - ❌ Can view billable minutes
+    - ❌ Can view account balance
+    - ✅ Can view recordings
 
-Ideal para: Miembros del equipo que manejan configuración básica de agentes.
+    Ideal para: Miembros técnicos responsables del desarrollo de agentes.
+  </Tab>
+  <Tab title="Campaign Manager">
+    - ❌ Can edit agents
+    - ❌ Can use advanced editor
+    - ✅ Can access CRM
+    - ❌ Can view billable minutes
+    - ❌ Can view account balance
+    - ✅ Can view recordings
 
-### Agent Developer
-- ✅ Can edit agents
-- ✅ Can use advanced editor
-- ❌ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
+    Ideal para: Miembros de marketing o ventas que gestionan contactos y campañas, incluidas campañas de WhatsApp (incluidas dentro del acceso CRM).
+  </Tab>
+  <Tab title="Finance / Billing">
+    - ❌ Can edit agents
+    - ❌ Can use advanced editor
+    - ❌ Can access CRM
+    - ✅ Can view billable minutes
+    - ✅ Can view account balance
+    - ❌ Can view recordings
 
-Ideal para: Miembros técnicos responsables del desarrollo de agentes.
+    Ideal para: Miembros responsables de controlar el gasto y el saldo disponible de la cuenta.
 
-### Campaign Manager
-- ❌ Can edit agents
-- ❌ Can use advanced editor
-- ✅ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
-- ✅ Can send WhatsApp campaigns
+    <Info>
+    Nota que **Can view billable minutes** debe estar activado para poder activar **Can view account balance** en este rol.
+    </Info>
+  </Tab>
+  <Tab title="Quality Analyst">
+    - ❌ Can edit agents
+    - ❌ Can use advanced editor
+    - ❌ Can access CRM
+    - ✅ Can view recordings
+    - ✅ Can view full call history
+    - ✅ Can review calls
+    - ✅ Can view evaluations
 
-Ideal para: Miembros de marketing o ventas que gestionan campañas salientes.
+    Ideal para: Miembros de calidad encargados de evaluar y revisar llamadas.
+  </Tab>
+  <Tab title="Acceso Completo">
+    - ✅ Can edit agents
+    - ✅ Can use advanced editor
+    - ✅ Can access CRM
+    - ✅ Can view billable minutes
+    - ✅ Can view account balance
+    - ✅ Can view recordings
+    - ✅ Can manage tokens
 
-### Finance / Billing
-- ❌ Can edit agents
-- ❌ Can use advanced editor
-- ❌ Can access CRM
-- ✅ Can view billable minutes
-- ✅ Can view account balance
-- ❌ Can view recordings
-
-Ideal para: Miembros responsables de controlar el gasto y el saldo disponible de la cuenta.
-
-<Info>
-Nota que **Can view billable minutes** debe estar activado para poder activar **Can view account balance** en este rol.
-</Info>
-
-### Acceso Completo
-- ✅ Can edit agents
-- ✅ Can use advanced editor
-- ✅ Can access CRM
-- ✅ Can view billable minutes
-- ✅ Can view account balance
-- ✅ Can view recordings
-- ✅ Can send WhatsApp campaigns
-
-Ideal para: Administradores de cuenta y miembros senior del equipo.
+    Ideal para: Administradores de cuenta y miembros senior del equipo.
+  </Tab>
+</Tabs>
 
 <Info>
 Recuerda que, además de estos permisos, un miembro puede tener adicionalmente el rol de cuenta **Admin**, lo cual le da acceso a Team y Token Manager sin necesidad de otro permiso específico. Solo el **Owner** puede asignar o quitar este rol.
@@ -260,15 +437,27 @@ Esto actualiza los tokens de autenticación del miembro con los permisos más re
 
 <AccordionGroup>
   <Accordion title="¿Puedo crear roles personalizados?">
-    Actualmente, Meetzy combina un rol de cuenta (owner / admin / member) con permisos individuales en lugar de roles totalmente personalizables. Puedes combinar permisos para crear casi cualquier nivel de acceso que necesites.
+    Actualmente, Meetzy combina un rol de cuenta (owner / admin / member) con permisos individuales y perfiles de permisos predefinidos, en lugar de roles totalmente personalizables. Puedes aplicar un perfil como punto de partida y luego ajustar permisos individuales para crear casi cualquier nivel de acceso que necesites.
+  </Accordion>
+
+  <Accordion title="¿Qué es un perfil de permisos y en qué se diferencia de activar permisos manualmente?">
+    Un perfil es un conjunto de permisos predefinido y con nombre que puedes aplicar a un miembro de una sola vez. Si después modificas manualmente algún permiso individual, ese miembro pasa a marcarse como "personalizado" y deja de seguir automáticamente futuros cambios en la definición del perfil.
   </Accordion>
 
   <Accordion title="¿Cuál es la diferencia entre owner, admin y member?">
-    El **owner** es quien creó la cuenta y tiene acceso total permanente. El **admin** es un miembro promovido por el owner que obtiene acceso a Team y Token Manager, pero cuyo acceso al resto de funciones sigue dependiendo de sus permisos individuales. El **member** es un rol estándar cuyo acceso depende por completo de los permisos individuales que se le asignen.
+    El **owner** es quien creó la cuenta y tiene acceso total permanente. El **admin** es un miembro promovido por el owner que obtiene acceso a Team y Token Manager, pero cuyo acceso al resto de funciones sigue dependiendo de sus permisos individuales. El **member** es un rol estándar cuyo acceso depende por completo de los permisos individuales (o del perfil) que se le asignen.
   </Accordion>
 
-  <Accordion title="¿Qué diferencia hay entre el rol de Admin y los permisos individuales?">
-    El rol de Admin es independiente de los permisos individuales (editar agentes, CRM, grabaciones, etc.). Solo determina si el miembro puede acceder a **Team** y **Token Manager** para gestionar al resto del equipo y los tokens de la cuenta. El resto de capacidades se sigue controlando con los toggles de permisos descritos arriba.
+  <Accordion title="¿Qué diferencia hay entre el rol de Admin y el permiso 'Can manage tokens'?">
+    El rol de Admin otorga acceso tanto a **Team** como a **Token Manager**. El permiso individual **Can manage tokens** otorga únicamente acceso al Token Manager, sin dar acceso a la gestión de miembros del equipo. Úsalo cuando quieras delegar la gestión de tokens sin convertir a alguien en Admin.
+  </Accordion>
+
+  <Accordion title="¿Por qué desaparece un menú o botón de mi dashboard?">
+    Meetzy oculta por completo los elementos de la interfaz para los que no tienes permiso, en lugar de mostrarlos deshabilitados. Si crees que te falta un permiso necesario, contacta con el Owner o Admin de tu cuenta.
+  </Accordion>
+
+  <Accordion title="¿Qué pasa si intento acceder directamente a una URL para la que no tengo permiso?">
+    El sistema te redirige automáticamente a la sección **Agents** y muestra un aviso de "Permiso denegado". El control de acceso se aplica a nivel de ruta, no solo ocultando el menú.
   </Accordion>
 
   <Accordion title="¿Qué diferencia hay entre 'Can view billable minutes' y 'Can view account balance'?">
@@ -282,11 +471,11 @@ Esto actualiza los tokens de autenticación del miembro con los permisos más re
   <Accordion title="¿Por qué no puedo ver el toggle de permiso CRM?">
     El toggle de permiso CRM solo es visible si tú (como administrador) tienes acceso CRM habilitado en tu propia cuenta.
   </Accordion>
-  
+
   <Accordion title="¿Los permisos aplican inmediatamente?">
     Sí, los cambios de permisos tienen efecto inmediato. Los miembros pueden necesitar refrescar su navegador para ver el acceso actualizado.
   </Accordion>
-  
+
   <Accordion title="¿Puede un miembro tener acceso a agentes de múltiples empresas?">
     Sí, para cuentas multi-empresa, puedes asignar agentes de cualquier empresa. Los agentes están organizados por compañía en la lista de selección.
   </Accordion>

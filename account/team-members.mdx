@@ -36,12 +36,41 @@ The members list displays:
 | 👤 **Avatar** | Profile picture or initial, with a status dot (green = active, gray = invite pending) |
 | **Name** | Member's full name and job title |
 | **Role badge** | **Admin** or **Member**, shown next to the name |
+| **Permission profile badge** | For **Member** accounts, shows the assigned permission profile (e.g. *Sales Rep*, *Support*). Only appears on accounts that have permission profiles configured |
 | **Invite pending badge** | Appears if the member hasn't signed in yet |
 | **Email** | Member's email address |
 | **Actions** | Edit permissions, Change email, Change password, Resend invite, Sync permissions, Promote/Demote, Remove |
 
 <Info>
 A gray status dot and an **Invite pending** badge next to a member's name mean they have not yet accepted their invitation or signed in for the first time. Once they log in, the dot turns green and the badge disappears.
+</Info>
+
+<Info>
+If a member's permissions have been manually adjusted after being assigned a profile, the badge switches to a **Custom** style to indicate their permissions no longer exactly match the original profile.
+</Info>
+
+## Permission Profiles vs. Classic Toggles
+
+Meetzy supports two ways of configuring what a **Member** can do in your account, and the invite/edit form automatically adapts to the one your account uses:
+
+<Tabs>
+  <Tab title="Permission Profiles (if configured)">
+    If your account administrator has set up **permission profiles** (reusable sets of permissions, such as *Sales Rep* or *Front Desk*), the invite and edit forms replace the individual permission toggles with a single **Profile** selector.
+
+    - Pick a profile from the dropdown to instantly apply its full set of permissions to the member
+    - The permissions granted by each profile are defined centrally, so you don't need to configure them one by one for every new teammate
+    - You can still fine-tune an individual member afterward — doing so marks that member as **Custom**, meaning their permissions have diverged from the original profile
+    - This mode only applies to the **Member** role. Admins always have full access regardless of profiles
+  </Tab>
+  <Tab title="Classic Toggles (default)">
+    If your account has **no permission profiles configured**, the form falls back to the classic behavior: a list of individual switches (Can edit agents, Can use advanced editor, Can access CRM, etc.) that you toggle on or off for each member.
+
+    This is the default experience for all accounts that haven't set up profiles, and nothing changes for you if that's your case.
+  </Tab>
+</Tabs>
+
+<Info>
+Whether you see the profile selector or the classic toggles is determined automatically based on your account's configuration — there's no manual switch to pick between the two modes.
 </Info>
 
 ## Invite a New Member
@@ -62,7 +91,7 @@ Every invitation now includes a **role selector** with two options:
 
 | Role | Description |
 |------|-------------|
-| **Member** | Standard access, limited to the permissions and agents you assign below |
+| **Member** | Standard access, limited to the permissions (or profile) you assign below |
 | **Admin** | Full account administrator. Can manage team members, agents, and (if enabled) API tokens, just like the account owner |
 
 <Warning>
@@ -71,15 +100,24 @@ Only grant the **Admin** role to people you fully trust. Admins can invite, edit
 
 ### Permission Settings
 
-Configure what the new member can do (these settings are ignored if the role is **Admin**, since admins have full access):
+How you configure a new member's access depends on whether your account uses permission profiles (these settings are ignored entirely if the role is **Admin**, since admins have full access):
 
-| Permission | Description |
-|------------|-------------|
-| **Can edit agents** | Allow modifying agent configurations |
-| **Can use advanced editor** | Access to the full Advanced Editor for agent configuration |
-| **Can access CRM** | Access to the CRM module (contacts, segments, campaigns) |
-| **Can view billable minutes** | See billing information and usage statistics |
-| **Can view recordings** | Listen to call recordings |
+<Tabs>
+  <Tab title="With profiles configured">
+    Instead of individual toggles, you'll see a **Profile** dropdown listing the permission profiles available on your account (for example *Sales Rep* or *Support Agent*). Select the profile that best matches the new member's responsibilities, and all its underlying permissions are applied automatically.
+  </Tab>
+  <Tab title="Without profiles (classic mode)">
+    Configure what the new member can do using individual switches:
+
+    | Permission | Description |
+    |------------|-------------|
+    | **Can edit agents** | Allow modifying agent configurations |
+    | **Can use advanced editor** | Access to the full Advanced Editor for agent configuration |
+    | **Can access CRM** | Access to the CRM module (contacts, segments, campaigns) |
+    | **Can view billable minutes** | See billing information and usage statistics |
+    | **Can view recordings** | Listen to call recordings |
+  </Tab>
+</Tabs>
 
 ### Agent Assignment
 
@@ -107,9 +145,15 @@ Click **Edit permissions** on any member to modify their settings:
 
 1. Update their **Name** or **Job Title**
 2. Change their **Role** (Member ↔ Admin)
-3. Adjust permission toggles
+3. Adjust their access:
+   - If your account uses permission profiles, pick a different **Profile** from the dropdown, or leave the current one selected
+   - If your account is in classic mode, adjust the individual permission toggles
 4. Change agent assignments
 5. Click **Save changes**
+
+<Info>
+When editing a member who already has a profile assigned, manually flipping an individual permission (where available) marks their profile as **Custom** in the members list, even if you don't change the selected profile.
+</Info>
 
 ## Who Can Act on Whom
 
@@ -127,9 +171,9 @@ Clicking the **⋮** icon on a member's row opens a contextual actions menu. The
 
 | Action | Available when | Description |
 |--------|-----------------|-------------|
-| **Edit permissions** | Always | Opens the full edit modal to change name, job title, role, permissions, and agent assignments |
+| **Edit permissions** | Always | Opens the full edit modal to change name, job title, role, permissions (or profile), and agent assignments |
 | **Promote to admin** | Member row, and you're allowed to act on them | Instantly grants full administrator access |
-| **Demote to member** | Admin row (not the owner), and you're allowed to act on them | Removes admin privileges and restores the member's configured permissions |
+| **Demote to member** | Admin row (not the owner), and you're allowed to act on them | Removes admin privileges and restores the member's configured permissions or profile |
 | **Resend invite** | Member has an **Invite pending** badge | Resends the activation email |
 | **Change email** | You're allowed to act on them | Updates the member's sign-in email |
 | **Sync permissions** | Member has **Can use advanced editor** enabled | Forces a refresh of their authentication claims |
@@ -150,7 +194,7 @@ You can change a member's role directly from the actions menu, without opening t
   </Step>
   <Step title="Choose the action">
     - Select **Promote to admin** to grant full account administrator access
-    - Select **Demote to member** to remove admin privileges and fall back to their configured permissions
+    - Select **Demote to member** to remove admin privileges and fall back to their configured permissions or profile
   </Step>
   <Step title="Confirm">
     The role badge next to the member's name updates immediately.
@@ -199,7 +243,7 @@ The member will need to use the new password on their next login.
 
 ## Sync Firebase Permissions
 
-If a member's permissions in Meetzy don't seem to match what they can actually do — for example, after enabling **Can use advanced editor** — you can force a resync of their Firebase authentication claims:
+If a member's permissions in Meetzy don't seem to match what they can actually do — for example, after enabling **Can use advanced editor** or changing their assigned profile — you can force a resync of their Firebase authentication claims:
 
 1. Open the **actions menu** (⋮) on the member's row
 2. Click **Sync permissions**
@@ -244,9 +288,10 @@ Use the search bar to find members by name:
 ## Best Practices
 
 1. **Principle of least privilege**: Only grant the **Admin** role or elevated permissions when a teammate truly needs them
-2. **Agent-specific access**: Assign members only to agents they work with
-3. **Watch pending invites**: Follow up or resend invitations that stay pending for too long
-4. **Regular audits**: Periodically review member roles, permissions, and remove inactive users
-5. **Secure passwords**: Use strong passwords when creating accounts without email invitations
-6. **Plan routine ownership before removing a member**: Decide in advance whether a departing member's routines should move to the account, go to a specific workspace, or be deleted, to avoid losing important automations
-7. **Check your own badge first**: Before attempting to manage another admin, confirm whether you're the **owner** or an **admin** using the badge at the top of the page — it explains which actions will be available to you
+2. **Use profiles when available**: If your account has permission profiles configured, prefer assigning a profile over customizing individual toggles — it keeps access consistent across similar roles and easier to audit
+3. **Agent-specific access**: Assign members only to agents they work with
+4. **Watch pending invites**: Follow up or resend invitations that stay pending for too long
+5. **Regular audits**: Periodically review member roles, permissions or profiles, and remove inactive users
+6. **Secure passwords**: Use strong passwords when creating accounts without email invitations
+7. **Plan routine ownership before removing a member**: Decide in advance whether a departing member's routines should move to the account, go to a specific workspace, or be deleted, to avoid losing important automations
+8. **Check your own badge first**: Before attempting to manage another admin, confirm whether you're the **owner** or an **admin** using the badge at the top of the page — it explains which actions will be available to you

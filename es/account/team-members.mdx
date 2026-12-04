@@ -29,13 +29,17 @@ La lista de miembros muestra:
 | Columna | Descripción |
 |---------|-------------|
 | 👤 **Avatar** | Foto de perfil o inicial, con un indicador de estado (punto verde = activo, punto gris = invitación pendiente) |
-| **Nombre** | Nombre completo, cargo y etiqueta de rol (**Admin** o **Member**) |
+| **Nombre** | Nombre completo, cargo, etiqueta de rol (**Admin** o **Member**) y, para miembros no administradores, la insignia del **perfil de permisos** asignado |
 | **Email** | Dirección de correo electrónico |
 | **Estado** | Badge **Invite pending** cuando el miembro todavía no ha activado su cuenta |
 | **Acciones** | Menú con Edit permissions, Change email, Change password, Resend invite, Sync permissions, Promote/Demote y Remove |
 
 <Info>
 Junto al nombre de cada miembro verás una pequeña insignia de rol (**Admin** o **Member**). Los administradores aparecen destacados en color esmeralda para que puedas identificarlos rápidamente dentro de la lista.
+</Info>
+
+<Info>
+Para los miembros con rol **Member** verás además una insignia adicional con el nombre de su **perfil de permisos** (por ejemplo, *Sales Rep* o *Support Agent*). Esta insignia aparece en color **azul cielo** cuando los permisos del miembro coinciden exactamente con el perfil asignado, y en color **violeta** cuando el perfil ha sido **personalizado** (es decir, se ajustaron permisos individuales después de elegir el perfil) o cuando el miembro no tiene un perfil asignado.
 </Info>
 
 <Info>
@@ -71,9 +75,33 @@ Solo el propietario de la cuenta (**owner**) y los administradores existentes pu
 No te preocupes si te equivocas al elegir el rol durante la invitación: podrás cambiarlo en cualquier momento después usando **Promote to Admin** o **Demote to Member** desde el menú de acciones del miembro.
 </Info>
 
+### Selector de Perfil de Permisos
+
+Cuando el nuevo miembro tendrá el rol **Member**, el formulario muestra un **selector de perfil de permisos** justo encima de la lista de permisos individuales. Un perfil es una plantilla predefinida (por ejemplo, *Sales Rep*, *Support Agent* o *Viewer*) que agrupa un conjunto coherente de permisos listos para usar.
+
+<Steps>
+  <Step title="Elige un perfil de la lista">
+    Cada perfil muestra su **nombre** y una breve **descripción** de para qué tipo de persona está pensado.
+  </Step>
+  <Step title="Los permisos se autocompletan">
+    Al seleccionar un perfil, todos los toggles de la sección **Configuración de Permisos** se ajustan automáticamente según la plantilla elegida.
+  </Step>
+  <Step title="Ajusta manualmente si lo necesitas">
+    Puedes activar o desactivar cualquier permiso individual después de elegir un perfil. En cuanto lo hagas, el miembro quedará marcado como **personalizado** respecto a ese perfil.
+  </Step>
+</Steps>
+
+<Info>
+Usar un perfil es completamente opcional: también puedes dejar el selector sin elegir perfil y configurar cada permiso manualmente, uno por uno, como se hacía antes.
+</Info>
+
+<Info>
+Los perfiles disponibles y los permisos que agrupan se gestionan a nivel de cuenta. Si no ves ningún perfil en el selector, simplemente continúa asignando los permisos de forma manual.
+</Info>
+
 ### Configuración de Permisos
 
-Configura qué puede hacer el nuevo miembro:
+Configura qué puede hacer el nuevo miembro. Si elegiste un perfil en el paso anterior, estos toggles ya vendrán preconfigurados, pero puedes revisarlos y ajustarlos libremente:
 
 | Permiso | Descripción |
 |---------|-------------|
@@ -83,6 +111,10 @@ Configura qué puede hacer el nuevo miembro:
 | **Can view billable minutes** | Ver información de facturación y estadísticas de uso |
 | **Can view recordings** | Escuchar grabaciones de llamadas |
 | **Can manage tokens** | Gestionar tokens de integración de la cuenta |
+
+<Info>
+Además de estos permisos básicos, Meetzy puede incluir permisos adicionales agrupados por categoría (por ejemplo, chat, tickets, biblioteca de voces, estado de los números de teléfono, tendencias o evaluaciones de llamadas) según las funciones habilitadas en tu cuenta. Estos se muestran organizados en grupos dentro del mismo formulario.
+</Info>
 
 ### Asignación de Agentes
 
@@ -110,8 +142,11 @@ Haz clic en **Edit permissions** en el menú de acciones de cualquier miembro pa
   <Step title="Ajusta el rol">
     Cambia entre **Member** y **Admin** según sea necesario.
   </Step>
+  <Step title="Revisa o cambia el perfil de permisos">
+    Si el miembro es **Member**, puedes seleccionar un perfil distinto para reemplazar su configuración actual de permisos, o dejar el que ya tiene si solo quieres ajustar algún toggle puntual.
+  </Step>
   <Step title="Configura permisos">
-    Activa o desactiva los toggles de permisos correspondientes.
+    Activa o desactiva los toggles de permisos correspondientes. Modificar manualmente un permiso después de aplicar un perfil marcará al miembro como **personalizado**.
   </Step>
   <Step title="Actualiza agentes asignados">
     Marca o desmarca los agentes a los que el miembro tendrá acceso.
@@ -121,13 +156,17 @@ Haz clic en **Edit permissions** en el menú de acciones de cualquier miembro pa
   </Step>
 </Steps>
 
+<Info>
+Si cambias de perfil a un miembro que ya tenía permisos personalizados, el nuevo perfil sobrescribirá esos ajustes y la insignia de personalizado desaparecerá, salvo que vuelvas a modificar algún permiso manualmente.
+</Info>
+
 ## El Menú de Acciones del Miembro
 
 Cada miembro de la lista tiene un menú de acciones (icono de tres puntos, a la derecha de su fila) desde el que puedes gestionar todo su acceso sin salir de la pantalla principal. Haz clic en el icono para desplegarlo; el menú se cierra automáticamente al hacer clic fuera de él.
 
 <Tabs>
   <Tab title="Edit permissions">
-    Abre el modal completo de edición para actualizar nombre, cargo, rol, permisos y agentes asignados. Disponible para todos los miembros.
+    Abre el modal completo de edición para actualizar nombre, cargo, rol, perfil de permisos, permisos individuales y agentes asignados. Disponible para todos los miembros.
   </Tab>
   <Tab title="Change email">
     Permite actualizar la dirección de correo del miembro sin necesidad de eliminarlo y volver a invitarlo. Solo visible si tienes permisos para actuar sobre ese miembro.
@@ -162,6 +201,10 @@ Al degradar a un administrador, perderá inmediatamente el acceso a la gestión 
 </Warning>
 
 <Note>
+Al degradar a un miembro a **Member**, es buena idea revisar y asignarle un **perfil de permisos** adecuado desde **Edit permissions**, ya que como administrador probablemente tenía acceso más amplio del necesario.
+</Note>
+
+<Note>
 Estas acciones no están disponibles sobre tu propio usuario ni, en el caso de **Demote**, sobre el propietario (**owner**) de la cuenta. El botón **Promote/Demote** aparece justo después de una línea divisora en el menú, separándolo visualmente del resto de acciones por su importancia.
 </Note>
 
@@ -191,7 +234,7 @@ Esta opción solo está disponible para miembros que aún no han activado su cue
 
 ## Sincronizar Permisos
 
-Cuando un miembro tiene acceso al **Editor Avanzado**, puede ocurrir que sus permisos no se reflejen de inmediato en todas las sesiones activas (por ejemplo, tras cambiar sus agentes asignados). En estos casos, usa **Sync permissions** en el menú de acciones para forzar la actualización de sus credenciales de acceso sin necesidad de que el miembro cierre y vuelva a iniciar sesión.
+Cuando un miembro tiene acceso al **Editor Avanzado**, puede ocurrir que sus permisos no se reflejen de inmediato en todas las sesiones activas (por ejemplo, tras cambiar sus agentes asignados o su perfil de permisos). En estos casos, usa **Sync permissions** en el menú de acciones para forzar la actualización de sus credenciales de acceso sin necesidad de que el miembro cierre y vuelva a iniciar sesión.
 
 <Info>
 Esta opción solo aparece para miembros con **Can use advanced editor** activado.
@@ -242,9 +285,10 @@ Usa la barra de búsqueda para encontrar miembros por nombre:
 ## Mejores Prácticas
 
 1. **Principio de mínimo privilegio**: Solo otorga permisos que los miembros realmente necesiten
-2. **Roles de administrador con cuidado**: Reserva el rol **Admin** para personas de confianza que necesiten gestionar el equipo, y utiliza el selector de rol al invitar para definirlo desde el primer momento
-3. **Acceso específico a agentes**: Asigna miembros solo a agentes con los que trabajen
-4. **Revisa las rutinas personales antes de eliminar**: Antes de quitar a un miembro, decide conscientemente si sus rutinas deben pasar a un workspace, quedar en pausa en la cuenta o eliminarse
-5. **Auditorías regulares**: Revisa periódicamente el acceso de miembros, invitaciones pendientes y elimina usuarios inactivos usando las insignias de rol y estado como referencia visual rápida
-6. **Contraseñas seguras**: Usa contraseñas fuertes cuando crees cuentas sin invitación por email
-7. **Usa Sync permissions tras cambios importantes**: Si modificas los agentes asignados o permisos de un miembro con Editor Avanzado activo, sincroniza sus permisos para evitar inconsistencias en sesiones abiertas
+2. **Aprovecha los perfiles de permisos**: Usa el selector de perfil al invitar o editar un miembro para aplicar configuraciones consistentes y coherentes entre personas con la misma función, en lugar de configurar cada permiso manualmente cada vez
+3. **Roles de administrador con cuidado**: Reserva el rol **Admin** para personas de confianza que necesiten gestionar el equipo, y utiliza el selector de rol al invitar para definirlo desde el primer momento
+4. **Acceso específico a agentes**: Asigna miembros solo a agentes con los que trabajen
+5. **Revisa las rutinas personales antes de eliminar**: Antes de quitar a un miembro, decide conscientemente si sus rutinas deben pasar a un workspace, quedar en pausa en la cuenta o eliminarse
+6. **Auditorías regulares**: Revisa periódicamente el acceso de miembros, invitaciones pendientes, perfiles personalizados y elimina usuarios inactivos usando las insignias de rol, perfil y estado como referencia visual rápida
+7. **Contraseñas seguras**: Usa contraseñas fuertes cuando crees cuentas sin invitación por email
+8. **Usa Sync permissions tras cambios importantes**: Si modificas los agentes asignados, el perfil o los permisos de un miembro con Editor Avanzado activo, sincroniza sus permisos para evitar inconsistencias en sesiones abiertas

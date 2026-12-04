@@ -1,16 +1,20 @@
 ---
 title: 'Permissions & Roles'
-description: 'Understanding user permissions and access control in Meetzy.'
+description: 'Understanding user permissions, permission profiles, and access control in Meetzy.'
 icon: 'user-shield'
 ---
 
 ## Overview
 
-Meetzy uses a permission-based system to control what each team member can do within the platform. Permissions are assigned individually when inviting or editing members.
+Meetzy uses a permission-based system to control what each team member can do within the platform. Permissions can be assigned individually or applied in bulk through **predefined permission profiles**, both available when inviting or editing a member.
 
 <Note>
 A member can now be promoted to **Account Admin**, a role with full access to the account equivalent to the owner's, with the only exception being billing management. This role change is managed from the **Team** screen.
 </Note>
+
+<Info>
+The dashboard automatically adapts to each member's permissions: buttons, menu items, and entire sections are hidden when the corresponding permission is not granted. See [Automatic UI Visibility](#automatic-ui-visibility) below.
+</Info>
 
 ## Account Roles
 
@@ -20,7 +24,7 @@ Every member of an account holds one of three roles. These roles determine the o
 |------|--------------|
 | **Owner** | Full access to the account, including billing and subscription management. There is only one owner per account. |
 | **Admin** | Full access to the account, equivalent to the owner, **except for billing**. Can manage the team, invite members, and promote others to Admin. |
-| **Member** | Access defined individually by the feature permissions described below. Cannot access the Team screen or manage other members. |
+| **Member** | Access defined individually by permissions or permission profiles, described below. Cannot access the Team screen or manage other members. |
 
 <Warning>
 Only the **Owner** can modify or demote another **Admin**. Admins can invite and manage regular members, but they cannot edit, demote, or remove another Admin's role — that action is reserved exclusively for the account owner. This prevents admins from removing each other's elevated access.
@@ -47,129 +51,172 @@ Only the **Owner** can modify or demote another **Admin**. Admins can invite and
 Account Admins can manage the team, invite or remove members, and access every area of the account (except billing). Only promote members you fully trust.
 </Warning>
 
-## Available Permissions
+## Permission Profiles
 
-### Can Edit Agents
-
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Can modify agent settings, prompts, and configurations |
-| ❌ Disabled | View-only access to assigned agents |
-
-Members with this permission can:
-- Edit agent names and basic settings
-- Modify greetings and prompts
-- Configure input/output parameters
-- Change voice settings
-
-### Can Use Advanced Editor
-
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Full access to the Advanced Editor |
-| ❌ Disabled | Limited to basic agent configuration |
-
-Members with this permission can:
-- Access all Advanced Editor panels
-- Configure Knowledge Base documents
-- Set up Actions & Tools (webhooks, transfers)
-- Use the Playground for testing
-- Access Copilot AI assistant
-- Manage version history and branches
-- Publish changes to production
-
-<Tip>
-Enable "Can use advanced editor" for team members who need to make substantial changes to agent behavior.
-</Tip>
-
-### Can Access CRM
-
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Full access to CRM features |
-| ❌ Disabled | No access to CRM menu |
-
-Members with this permission can:
-- View and manage contacts
-- Import contacts from files or Google Sheets
-- Create and manage segments
-- Schedule and monitor campaigns
-- Export contact data
-
-<Note>
-CRM access is only visible if your account has CRM features enabled. The administrator must have CRM access to grant it to other members.
-</Note>
-
-### Can View Billable Minutes
-
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Can see usage and billing information |
-| ❌ Disabled | No access to billing data |
-
-Members with this permission can:
-- View call duration statistics
-- See billable minutes consumption
-- Access usage reports
-
-<Note>
-This permission is automatically enabled whenever **Can view account balance** is turned on, since the account balance is calculated using billable minutes data. See below for details.
-</Note>
-
-### Can View Account Balance
-
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Can see the current account balance |
-| ❌ Disabled | No access to balance information |
-
-Members with this permission can:
-- View the account's remaining credit/balance
-- Understand how much budget is available before topping up
+Instead of toggling every permission one by one, owners and admins can assign a **predefined permission profile** to a member. A profile is a ready-made bundle of permissions designed for a common use case (for example, a support agent, a QA reviewer, or a campaign manager).
 
 <Info>
-**Can view account balance** has a direct dependency on **Can view billable minutes**:
-
-- Enabling **Can view account balance** automatically enables **Can view billable minutes** as well, since the balance calculation includes billable minutes data.
-- While **Can view account balance** remains enabled, **Can view billable minutes** cannot be disabled on its own — the two are linked for as long as balance visibility is active.
-- To disable **Can view billable minutes**, you must first disable **Can view account balance**.
+Only **owners** and **admins** can see and assign permission profiles. The list of available profiles is fetched from the account's profile catalog and may vary depending on your plan and enabled features.
 </Info>
 
-<Note>
-In short: billable minutes visibility is a prerequisite for balance visibility. Enable both together when a member needs the full financial picture, or leave both disabled to fully hide billing-related information from a member.
-</Note>
+### How to view and assign a profile
 
-### Can View Recordings
-
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Can listen to call recordings |
-| ❌ Disabled | Cannot access audio recordings |
-
-Members with this permission can:
-- Play call recordings from the call details
-- Download recordings (if enabled)
+<Steps>
+  <Step title="Go to the Team screen">
+    Navigate to **Team** from the main menu and find the member you want to update.
+  </Step>
+  <Step title="Open Edit permissions">
+    Click the actions menu (⋮) next to the member's name and select **Edit permissions**.
+  </Step>
+  <Step title="Browse available profiles">
+    In the permissions panel, open the **Profiles** selector. You'll see each profile's name, a short description, and the role it is intended for (Admin or Member).
+  </Step>
+  <Step title="Select a profile">
+    Choose the profile that best matches the member's responsibilities. All permissions included in that profile are applied automatically.
+  </Step>
+  <Step title="Fine-tune if needed">
+    You can still toggle individual permissions after applying a profile. Doing so marks the member's permission set as **customized**.
+  </Step>
+</Steps>
 
 <Warning>
-Be careful when granting recording access. Call recordings may contain sensitive customer information.
+Once a member's permissions are marked as **customized**, their access is no longer tied to the original profile. If the profile is updated later, those changes won't automatically propagate to customized members — you'll need to re-apply the profile or adjust permissions manually.
 </Warning>
 
-### Can Send WhatsApp Campaigns
+### Profile vs. individual permissions
 
-| Status | Access Level |
-|--------|--------------|
-| ✅ Enabled | Can create and manage WhatsApp outbound campaigns |
-| ❌ Disabled | No access to WhatsApp campaign features |
-
-Members with this permission can:
-- Send outbound WhatsApp messages via the API
-- Create and monitor WhatsApp campaigns
-- View campaign status and recipient details
-- Cancel in-progress campaigns
+| Approach | Best for |
+|----------|----------|
+| **Permission profile** | Quickly onboarding a member with a standard, well-understood access level |
+| **Individual permissions** | Fine-grained control for a member with unique responsibilities |
 
 <Note>
-WhatsApp campaigns require a configured WhatsApp Business phone number on the assistant. Contact your administrator to set up the WhatsApp integration.
+Applying a profile is just a convenient starting point — it sets the individual permission keys described below. You can always inspect or adjust the resulting permissions afterward.
 </Note>
+
+## Available Permissions
+
+Below is the complete list of permission keys currently supported by Meetzy. Each one can be toggled individually or granted in bulk through a profile.
+
+| Permission key | Access Level |
+|-----------------|--------------|
+| `can_edit` | Edit agent settings, prompts, and configurations |
+| `can_use_advanced_editor` | Access the Advanced Editor (Knowledge Base, Actions & Tools, Playground, Copilot, version history) |
+| `can_view_recordings` | Listen to and download call recordings |
+| `can_access_crm` | Access the CRM module (contacts, segments, campaigns) |
+| `can_view_billable_minutes` | View billable minutes and usage statistics |
+| `can_view_balance` | View the account's current credit/balance |
+| `can_manage_tokens` | Create, edit, and revoke API tokens and integrations |
+| `can_use_chat` | Use the built-in chat features |
+| `can_access_tickets` | Access the support tickets section |
+| `can_view_voice_library` | Browse and preview voices in the Voice Library |
+| `can_view_phone_health` | View phone number status and health indicators |
+| `can_make_calls` | Place outbound calls manually from the dashboard |
+| `can_view_trends` | Access the Trends analytics dashboard |
+| `can_view_evaluations` | View call evaluations and QA scores |
+| `can_view_full_call_history` | View the complete call history, beyond assigned agents' summaries |
+| `can_review_calls` | Review, annotate, and label calls for quality assurance |
+
+<Note>
+This list replaces the smaller set of permissions documented previously. If you had custom combinations configured before, they still work — the new keys simply give you more granular control.
+</Note>
+
+### Permission dependencies
+
+Some permissions depend on others to make sense functionally. For example:
+
+- `can_view_balance` requires `can_view_billable_minutes`, since the account balance is calculated using billable minutes data.
+
+<Info>
+When a permission has a dependency, enabling it automatically enables the permissions it depends on. Likewise, you must disable the dependent permission first before you can disable the one it relies on. The permissions editor will indicate these relationships when relevant.
+</Info>
+
+### Highlighted permissions
+
+<Tabs>
+  <Tab title="Can Edit">
+    Members with `can_edit` can:
+    - Edit agent names and basic settings
+    - Modify greetings and prompts
+    - Configure input/output parameters
+    - Change voice settings
+  </Tab>
+  <Tab title="Can Use Advanced Editor">
+    Members with `can_use_advanced_editor` can:
+    - Access all Advanced Editor panels
+    - Configure Knowledge Base documents
+    - Set up Actions & Tools (webhooks, transfers)
+    - Use the Playground for testing
+    - Access Copilot AI assistant
+    - Manage version history and branches
+    - Publish changes to production
+
+    <Tip>
+    Enable this permission for team members who need to make substantial changes to agent behavior.
+    </Tip>
+  </Tab>
+  <Tab title="Can Access CRM">
+    Members with `can_access_crm` can:
+    - View and manage contacts
+    - Import contacts from files or Google Sheets
+    - Create and manage segments
+    - Schedule and monitor campaigns
+    - Export contact data
+
+    <Note>
+    CRM access is only visible if your account has CRM features enabled. The administrator must have CRM access to grant it to other members.
+    </Note>
+  </Tab>
+  <Tab title="Can Review Calls">
+    Members with `can_review_calls` can:
+    - Open the call review workflow
+    - Add labels, scores, or comments to individual calls
+    - Mark calls as reviewed for QA purposes
+  </Tab>
+  <Tab title="Can View Trends">
+    Members with `can_view_trends` can:
+    - Access the Trends section of the dashboard
+    - View aggregated analytics across agents and time periods
+  </Tab>
+  <Tab title="Can View Phone Health">
+    Members with `can_view_phone_health` can:
+    - See the status and health score of connected phone numbers
+    - Identify numbers at risk of being flagged or blocked
+  </Tab>
+</Tabs>
+
+## Automatic UI Visibility
+
+The dashboard automatically shows or hides interface elements based on the permissions granted to each member. You no longer need to worry about a member seeing a button they can't use — if they lack the permission, it simply won't appear.
+
+<Info>
+This applies both to individual UI elements (like a button or a menu item) and to entire routes (like a full dashboard section). If a member navigates directly to a URL they don't have access to, they're redirected back to the main **Agents** screen with a short "Permission denied" notice.
+</Info>
+
+### What gets hidden
+
+Examples of elements that depend on the permissions above:
+
+| Element | Hidden unless the member has |
+|---------|-------------------------------|
+| **Trends** menu item and screen | `can_view_trends` |
+| **Call review** actions and screen | `can_review_calls` |
+| **Phone health** indicators | `can_view_phone_health` |
+| **Voice Library** screen | `can_view_voice_library` |
+| **Tickets** section | `can_access_tickets` |
+| **API tokens** management | `can_manage_tokens` |
+| **Call** button for manual dialing | `can_make_calls` |
+| **Account balance** widget | `can_view_balance` |
+| **CRM** menu and screens | `can_access_crm` |
+| **Recordings** player | `can_view_recordings` |
+
+<Note>
+This table is not exhaustive — as new features are added, they follow the same pattern: an element is only rendered if the current member has the required permission key.
+</Note>
+
+<Warning>
+While the UI hides elements a member can't use, the underlying API also enforces these permissions. Hiding a button is a convenience for the user experience, not the only layer of protection.
+</Warning>
 
 ## Agent-Level Access
 
@@ -191,59 +238,66 @@ In addition to feature permissions, you control which agents each member can acc
 Account Admins bypass agent-level restrictions and can see and manage every agent in the account.
 </Note>
 
-## Permission Combinations
+## Example Permission Combinations
 
-Here are common permission combinations for different roles:
+The combinations below illustrate how the permission keys can be combined — whether through a predefined profile or manually. Your account's actual profile catalog may use different names or groupings.
 
 ### Viewer (Read-Only)
-- ❌ Can edit agents
-- ❌ Can use advanced editor
-- ❌ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
+- ❌ `can_edit`
+- ❌ `can_use_advanced_editor`
+- ❌ `can_access_crm`
+- ❌ `can_view_billable_minutes`
+- ❌ `can_view_balance`
+- ✅ `can_view_recordings`
+- ✅ `can_view_full_call_history`
 
 Best for: Team leads who need to monitor calls without making changes.
 
 ### Agent Operator
-- ✅ Can edit agents
-- ❌ Can use advanced editor
-- ❌ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
+- ✅ `can_edit`
+- ❌ `can_use_advanced_editor`
+- ❌ `can_access_crm`
+- ✅ `can_view_recordings`
+- ✅ `can_make_calls`
 
-Best for: Team members who handle basic agent configuration.
+Best for: Team members who handle basic agent configuration and outbound dialing.
 
-### Agent Developer
-- ✅ Can edit agents
-- ✅ Can use advanced editor
-- ❌ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
+### QA Reviewer
+- ❌ `can_edit`
+- ❌ `can_use_advanced_editor`
+- ✅ `can_view_recordings`
+- ✅ `can_review_calls`
+- ✅ `can_view_evaluations`
+- ✅ `can_view_full_call_history`
 
-Best for: Technical team members responsible for agent development.
+Best for: Quality assurance specialists reviewing and scoring calls.
 
 ### Campaign Manager
-- ❌ Can edit agents
-- ❌ Can use advanced editor
-- ✅ Can access CRM
-- ❌ Can view billable minutes
-- ❌ Can view account balance
-- ✅ Can view recordings
-- ✅ Can send WhatsApp campaigns
+- ❌ `can_edit`
+- ❌ `can_use_advanced_editor`
+- ✅ `can_access_crm`
+- ✅ `can_view_recordings`
+- ✅ `can_view_trends`
 
 Best for: Marketing or sales team members managing outbound campaigns.
 
 ### Full Access
-- ✅ Can edit agents
-- ✅ Can use advanced editor
-- ✅ Can access CRM
-- ✅ Can view billable minutes
-- ✅ Can view account balance
-- ✅ Can view recordings
-- ✅ Can send WhatsApp campaigns
+- ✅ `can_edit`
+- ✅ `can_use_advanced_editor`
+- ✅ `can_access_crm`
+- ✅ `can_view_billable_minutes`
+- ✅ `can_view_balance`
+- ✅ `can_view_recordings`
+- ✅ `can_manage_tokens`
+- ✅ `can_view_trends`
+- ✅ `can_view_evaluations`
+- ✅ `can_view_full_call_history`
+- ✅ `can_review_calls`
+- ✅ `can_make_calls`
+- ✅ `can_view_phone_health`
+- ✅ `can_view_voice_library`
+- ✅ `can_access_tickets`
+- ✅ `can_use_chat`
 
 Best for: Account administrators and senior team members.
 
@@ -265,7 +319,27 @@ This updates the member's authentication tokens with the latest permissions from
 
 <AccordionGroup>
   <Accordion title="Can I create custom roles?">
-    Currently, Meetzy uses individual permissions rather than predefined roles, with the exception of the Owner/Admin/Member account roles. You can combine permissions to create any access level you need.
+    Currently, Meetzy uses individual permissions and predefined profiles rather than fully custom roles, with the exception of the Owner/Admin/Member account roles. You can combine permissions, or start from a profile and fine-tune it, to create any access level you need.
+  </Accordion>
+
+  <Accordion title="What's the difference between a permission profile and individual permissions?">
+    A profile is a predefined bundle of permissions designed for a common job function (e.g. QA reviewer, campaign manager). Applying a profile sets several permission keys at once. You can still adjust individual permissions afterward — doing so marks the member's access as "customized" and decouples it from future profile updates.
+  </Accordion>
+
+  <Accordion title="Who can see and assign permission profiles?">
+    Only account **owners** and **admins** can view the list of available profiles and assign them to other members.
+  </Accordion>
+
+  <Accordion title="What happens if I change a profile after assigning it to members?">
+    Members whose permissions haven't been manually customized will reflect profile updates. Members marked as "customized" (because an admin toggled individual permissions after applying the profile) will not automatically inherit the updated profile — you'll need to reapply it or adjust them manually.
+  </Accordion>
+
+  <Accordion title="Why do some buttons or menu items disappear for certain members?">
+    The dashboard automatically hides UI elements that a member doesn't have permission to use. For example, a member without `can_view_trends` won't see the Trends menu item at all, and one without `can_review_calls` won't see call review actions. This keeps the interface simple and prevents confusion.
+  </Accordion>
+
+  <Accordion title="What happens if a member tries to access a URL they don't have permission for?">
+    They're automatically redirected to the **Agents** screen and shown a brief "Permission denied" notice.
   </Accordion>
 
   <Accordion title="What's the difference between the owner and an Account Admin?">
@@ -284,18 +358,18 @@ This updates the member's authentication tokens with the latest permissions from
     The CRM permission toggle is only visible if you (as the administrator) have CRM access enabled on your own account.
   </Accordion>
 
-  <Accordion title="Why does enabling 'Can view account balance' also enable 'Can view billable minutes'?">
-    The account balance is calculated using billable minutes data, so a member can't see the balance without also being able to see billable minutes. For this reason, turning on **Can view account balance** automatically turns on **Can view billable minutes** as well.
+  <Accordion title="Why does enabling 'Can view balance' also enable 'Can view billable minutes'?">
+    The account balance is calculated using billable minutes data, so a member can't see the balance without also being able to see billable minutes. For this reason, `can_view_balance` has `can_view_billable_minutes` as a dependency and turning it on automatically enables both.
   </Accordion>
 
   <Accordion title="Why can't I disable 'Can view billable minutes' for this member?">
-    If **Can view account balance** is still enabled for that member, **Can view billable minutes** stays locked on, since the balance figure includes billable minutes data. Disable **Can view account balance** first, and you'll then be able to disable **Can view billable minutes** as well.
+    If `can_view_balance` is still enabled for that member, `can_view_billable_minutes` stays locked on, since the balance figure includes billable minutes data. Disable `can_view_balance` first, and you'll then be able to disable `can_view_billable_minutes` as well.
   </Accordion>
 
   <Accordion title="Do permissions apply immediately?">
     Yes, permission changes take effect immediately. Members may need to refresh their browser to see updated access.
   </Accordion>
-  
+
   <Accordion title="Can a member have access to agents from multiple companies?">
     Yes, for multi-company accounts, you can assign agents from any company. Agents are organized by company in the selection list.
   </Accordion>

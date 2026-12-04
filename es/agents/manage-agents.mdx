@@ -63,7 +63,7 @@ El campo de búsqueda en la parte superior del panel de filtros soporta múltipl
 ### Filtros Disponibles
 
 #### Filtrar por Compañía
-Si tienes acceso a múltiples organizaciones, el selector **Company** aparece junto al buscador:
+El selector **Company** aparece junto al buscador siempre que tu dominio sea `meetzy.io` o cuando ya existan compañías cargadas en tu cuenta:
 
 <Steps>
   <Step title="Acceder al filtro">
@@ -90,7 +90,7 @@ El interruptor **Archived agents** controla la visibilidad de los agentes archiv
 
 #### Filtrar por Salud Telefónica
 
-El interruptor **Phone health** te permite acotar la lista a los agentes cuyos números presentan problemas de reputación:
+El interruptor **Phone health** te permite acotar la lista a los agentes cuyos números presentan problemas de reputación. Este filtro, al igual que la tarjeta de salud telefónica del panel de detalle, solo está disponible si cuentas con el permiso `can_view_phone_health`; si no lo tienes, el control simplemente no se muestra:
 
 - **All** (por defecto): Muestra todos los agentes, sin filtrar por estado de salud del número
 - **Spam issues only**: Muestra únicamente los agentes cuyo número telefónico tiene alguna incidencia de spam o deliverability detectada
@@ -125,7 +125,7 @@ Justo encima de la lista de agentes, una barra superior muestra el número total
 
 ### Sparkline de Latencia
 
-Junto al nombre de cada agente se muestra un pequeño gráfico de líneas (**sparkline**) con la evolución de su latencia media de IA durante los últimos 14 días. Este histórico se calcula una sola vez tras cargar la lista completa (en peticiones agrupadas en bloques, no una por fila), por lo que aparece de forma progresiva justo después de que la lista termine de renderizarse.
+Junto al nombre de cada agente se muestra un pequeño gráfico de líneas (**sparkline**) con la evolución de su latencia media de IA durante los últimos 14 días. Este histórico se calcula una sola vez tras cargar la lista completa (en peticiones agrupadas en bloques, no una por fila), por lo que aparece de forma progresiva justo después de que la lista termine de renderizarse. La misma consulta agrupada recupera también el volumen de llamadas de esos 14 días, usado internamente para la opción de orden **Most calls**.
 
 <Note>
   Si un agente todavía no tiene suficientes llamadas registradas en ese periodo, el sparkline simplemente no se muestra para esa fila.
@@ -172,7 +172,7 @@ En la parte superior del panel de detalle encontrarás:
 | **Botón cerrar (✕)** | Cierra el panel de detalle | Vuelve a la vista de solo lista |
 
 <Note>
-  Los agentes con **Editor Avanzado** habilitado no muestran la pestaña **Settings**, ya que su configuración se gestiona íntegramente desde el Advanced Editor. En cambio, sí muestran los botones **Editor** y **Trends**, que solo están disponibles para este tipo de agentes.
+  Los agentes con **Editor Avanzado** habilitado no muestran la pestaña **Settings**, ya que su configuración se gestiona íntegramente desde el Advanced Editor. En cambio, sí muestran los botones **Editor** y **Trends**, sujetos a las condiciones de permisos descritas más abajo, en la sección "Acciones Rápidas".
 </Note>
 
 <Note>
@@ -190,7 +190,7 @@ Es la pestaña que se abre por defecto al seleccionar un agente. Ofrece un panel
 - **Avg AI latency**: Latencia media de respuesta de la IA, con un indicador de tendencia (▲/▼) que compara la primera y la segunda mitad del periodo analizado, además del percentil **P90** de latencia cuando hay datos disponibles
 
 <Info>
-  Mientras las métricas se están cargando, cada tarjeta muestra temporalmente el símbolo **"—"** en lugar del valor, y el indicador de tendencia solo aparece cuando hay suficientes días con datos de latencia como para comparar la primera mitad del periodo con la segunda.
+  Mientras las métricas se están cargando, cada tarjeta muestra temporalmente el símbolo **"—"** en lugar del valor. El indicador de tendencia solo aparece cuando hay al menos cuatro días con datos de latencia (lo mínimo para dividir el periodo en dos mitades comparables) y la variación entre ambas supera el 3%; por debajo de ese umbral se considera estable y no se muestra flecha.
 </Info>
 
 #### Gráficos Históricos
@@ -212,6 +212,10 @@ Es la pestaña que se abre por defecto al seleccionar un agente. Ofrece un panel
 
 Un bloque destacado dentro de Overview, con icono de teléfono, te permite acceder directamente al reporte de salud de los números telefónicos asociados al agente (spam y deliverability) mediante un modal, sin salir del panel de detalle. Es el mismo acceso directo que representa el chip de color visible en la lista de agentes; al seleccionar el agente, este bloque dispara además la consulta de salud telefónica bajo demanda si aún no se había cargado.
 
+<Info>
+  Esta tarjeta solo aparece si tienes el permiso `can_view_phone_health`. Sin ese permiso, Overview omite este bloque por completo, igual que el filtro **Phone health** del panel de filtros.
+</Info>
+
 #### Acciones Rápidas
 
 En la parte superior del panel, junto al encabezado, encontrarás según tus permisos y el tipo de agente:
@@ -219,9 +223,13 @@ En la parte superior del panel, junto al encabezado, encontrarás según tus per
 | Acción | Disponibilidad | Descripción |
 |--------|-----------------|-------------|
 | **Editor** | Solo agentes con Editor Avanzado | Abre el Advanced Editor en una nueva pestaña |
-| **Trends** | Solo agentes con Editor Avanzado | Abre la vista de tendencias de evaluación filtrada por este agente |
-| **Clone** | Administradores y usuarios con rol `user` o `member` | Inicia el flujo de clonación en dos pasos, en un modal dedicado |
+| **Trends** | Solo agentes con Editor Avanzado **y** permiso `can_view_evaluations` | Abre la vista de tendencias de evaluación filtrada por este agente |
+| **Clone** | Usuarios con permiso de creación/edición de agentes (`can_use_advanced_editor`) o administradores | Inicia el flujo de clonación en dos pasos, en un modal dedicado |
 | **Archive** | Usuarios con permiso de creación/edición de agentes | Abre el modal de confirmación de archivado |
+
+<Info>
+  El botón **Editor** aplica además una comprobación adicional sobre agentes demo: si el agente está marcado como **Demo**, el botón solo funciona para administradores; si no es demo, requiere el permiso de creación/edición de agentes igual que el resto de acciones de configuración.
+</Info>
 
 <Tip>
   Estos botones son visibles desde cualquiera de las tres pestañas (Overview, Calls, Settings), ya que forman parte del encabezado compartido del panel y no exclusivamente de Overview.
@@ -414,7 +422,7 @@ Meetzy ofrece una experiencia de creación guiada por IA:
 ### Requisitos de Permisos
 
 <Info>
-  La funcionalidad de clonado está disponible para usuarios administradores y usuarios con rol adecuado (`user` o `member`), independientemente de si el agente tiene o no Editor Avanzado habilitado.
+  La funcionalidad de clonado utiliza el mismo permiso que la creación y edición de agentes (`can_use_advanced_editor`), además de estar siempre disponible para administradores. Esto aplica independientemente de si el agente a clonar tiene o no Editor Avanzado habilitado.
 </Info>
 
 ### Proceso de Clonación en Dos Pasos
@@ -604,165 +612,4 @@ Cada agente incluye un **modal de llamada** con herramientas integradas para rea
     ```
     Si el agente solo usa caller IDs verificados para llamadas salientes (sin recibir entrantes), se muestra un aviso indicándolo en lugar de un número.
   </Tab>
-  <Tab title="Proceso de prueba">
-    <Steps>
-      <Step title="Obtener número">
-        Copia el número (con o sin código de país) o úsalo directamente como enlace de llamada
-      </Step>
-      <Step title="Realizar llamada">
-        Llama desde tu teléfono personal
-      </Step>
-      <Step title="Interactuar">
-        El agente responde según su configuración actual
-      </Step>
-      <Step title="Evaluar">
-        Analiza la conversación desde la pestaña Calls del panel de detalle
-      </Step>
-    </Steps>
-  </Tab>
-</Tabs>
-
-### Llamadas Salientes de Prueba
-
-El formulario de llamadas salientes, dentro del modal, se genera dinámicamente basado en los campos configurados del agente:
-
-#### Campos Comunes
-- **Número de destino**: Con selector de prefijo de país (se recuerda tu última selección)
-- **Campos personalizados**: Según la configuración del agente (nombre, empresa, propósito, etc.), editables mediante el botón **Edit Form**
-- **Selector de voz**: Opcional, para probar diferentes voces (se carga desde el catálogo de voces disponibles en tu cuenta)
-- **Selector de versión**: Solo para agentes con Editor Avanzado
-
-#### Funcionalidades Avanzadas
-- **Validación en tiempo real**: Se avisa de los campos obligatorios que falten antes de iniciar la llamada
-- **Formato internacional**: Amplio catálogo de prefijos de país disponibles en el selector
-- **Intercambio rápido de número**: Icono de swap (⇄) disponible junto a cada número entrante, si tienes permisos, que abre el modal de swap sin cerrar el modal de llamada
-
-<Warning>
-  Las llamadas de prueba consumen minutos de tu plan igual que las llamadas normales. Usa esta función con moderación durante el desarrollo.
-</Warning>
-
-### Selector de Versión para Agentes Avanzados
-
-Los agentes con Editor Avanzado pueden probar diferentes versiones:
-
-```
-Agent Version (optional):
-├─ Production version (default) ← Versión en vivo
-├─ v.1 - Initial version (Production)
-├─ v.2 - Greeting improvements  
-└─ v.3 - New conversation flow
-```
-
-Esto permite:
-- **Comparar versiones**: Evalúa mejoras antes de publicar
-- **Rollback seguro**: Regresa a versiones anteriores si hay problemas
-- **Testing progresivo**: Prueba cambios incrementales
-
-## Gestión de Agentes Demo
-
-### Organización de Demos
-
-Los agentes marcados como **Demo** aparecen en una sección **colapsable** independiente, separada de la lista principal, para mantener la organización. Por defecto esta sección aparece **contraída**, así que deberás expandirla haciendo clic sobre su cabecera para ver los agentes que contiene:
-
-- **Templates profesionales**: Casos de uso comunes preconfigurados
-- **Ejemplos por industria**: Agentes especializados por sector
-- **Casos de referencia**: Implementaciones exitosas anonimizadas
-
-<Tip>
-  Los agentes demo no se ven afectados por el filtro de compañía ni por la búsqueda principal de la lista: siempre aparecen agrupados en su propia sección, independientemente de los filtros que tengas activos.
-</Tip>
-
-<Note>
-  Para los agentes demo, funcionalidades relacionadas con llamadas —como el botón **View all** de la pestaña Calls— solo están disponibles si accedes con una cuenta de administrador. El resto de usuarios puede consultar la configuración del agente demo, pero no su historial de llamadas asociado.
-</Note>
-
-### Uso de Agentes Demo
-
-<Steps>
-  <Step title="Expandir la sección">
-    Haz clic en la cabecera **Demo agents** para desplegar la lista de agentes de ejemplo disponibles
-  </Step>
-  <Step title="Explorar templates">
-    Navega por la sección de demos para encontrar casos similares al tuyo
-  </Step>
-  <Step title="Analizar configuración">
-    Selecciona un agente demo para abrir su panel de detalle y revisar su configuración, prompts y flujos de conversación
-  </Step>
-  <Step title="Clonar y personalizar">
-    Usa el botón **Clone** para duplicar el agente demo y adáptalo a tus necesidades específicas
-  </Step>
-</Steps>
-
-<Tip>
-  Los agentes demo se actualizan regularmente con las mejores prácticas y nuevas funcionalidades.
-</Tip>
-
-## Control de Versiones Tipo Git
-
-### Sistema de Cambios
-
-El editor avanzado incluye un sistema de control de versiones inspirado en Git:
-
-<Tabs>
-  <Tab title="Estados de Trabajo">
-    - **Clean**: Sin cambios pendientes
-    - **Modified**: Cambios locales no confirmados
-    - **Conflict**: Conflictos con cambios remotos
-    - **Syncing**: Sincronizando cambios
-    - **Locked**: Bloqueado por otro usuario
-  </Tab>
-  <Tab title="Gestión de Cambios">
-    - **Commits locales**: Guarda cambios con mensajes descriptivos
-    - **Auto-sync**: Sincronización automática con el servidor
-    - **Resolución de conflictos**: Herramientas para manejar cambios concurrentes
-    - **Historial**: Seguimiento completo de modificaciones
-  </Tab>
-</Tabs>
-
-### Colaboración en Tiempo Real
-
-- **Indicadores de colaboradores**: Ve quién más está editando
-- **Bloqueos inteligentes**: Previene conflictos en secciones específicas
-- **Notificaciones de cambios**: Alertas sobre actualizaciones remotas
-
-## Acciones Rápidas y Atajos
-
-### Acciones del Panel de Agente
-
-| Acción | Método | Descripción |
-|--------|---------|-------------|
-| **Copiar ID** | Clic en el badge de ID | Copia el identificador único al portapapeles |
-| **Editor** | Botón "Editor" en el encabezado (solo agentes avanzados) | Abre el Advanced Editor en una nueva pestaña |
-| **Trends** | Botón "Trends" en el encabezado (solo agentes avanzados) | Abre la vista de tendencias de evaluación del agente |
-| **Clone** | Botón "Clone" en el encabezado | Abre el modal de clonación en dos pasos |
-| **Archive** | Botón "Archive" en el encabezado | Abre el modal de confirmación de archivado |
-| **Ver Phone Health** | Tarjeta "Phone health" en la pestaña Overview | Abre el modal con el reporte de spam/deliverability |
-| **Ver todas las llamadas** | Botón "View all" en la pestaña Calls | Abre la sección Calls filtrada por este agente en una nueva pestaña |
-| **Llamar** | Botón de llamar en la fila del agente | Abre el modal de llamada con opciones de prueba entrante y saliente |
-| **Swap número** | Icono ⇄ junto al número (dentro del modal de llamada o Settings) | Abre el modal de intercambio de número telefónico |
-| **Edit Form** | Botón "Edit Form" en el modal de llamada | Abre el editor de campos personalizados |
-| **Cambiar de agente (Editor Avanzado)** | Selector de agentes | Salta a otro agente sin perder el contexto del editor |
-| **Cerrar panel** | Clic en ✕ | Cierra la vista detallada y vuelve a la vista de solo lista |
-| **Volver a la vista clásica** | Enlace junto al subtítulo de la página | Redirige a la página `/agents-old` clásica |
-
-<Note>
-  En pantallas móviles, las acciones **Editor**, **Trends**, **Clone** y **Archive** no se muestran como botones independientes en el encabezado: se agrupan bajo un único icono de menú (⋮) para optimizar el espacio disponible.
-</Note>
-
-### Atajos de Teclado en el Editor Avanzado
-
-| Combinación | Función |
-|-------------|---------|
-| **⌘1-⌘7** | Cambiar entre paneles izquierdos |
-| **⌘J** | Abrir Meetzy AI Copilot |
-| **⇧⌘P** | Abrir Playground |
-| **⇧⌘T** | Abrir Tests |
-| **⌘G** | Ver Changes (control de versiones) |
-| **⌘K** | Búsqueda rápida de agentes |
-| **Escape** | Cerrar modales abiertos |
-
-## Preguntas Frecuentes
-
-<AccordionGroup>
-  <Accordion title="¿Por qué el sparkline de latencia no aparece en algunas filas?">
-    El sparkline requiere un volumen mínim
+  <

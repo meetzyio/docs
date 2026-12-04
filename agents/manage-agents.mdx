@@ -16,13 +16,13 @@ The **Agents** page has been fully redesigned around a **master-detail layout**:
 
 The new Agents page (internally called **Agents v2**) bundles several improvements that were previously scattered across different views or unavailable altogether:
 
-- **Latency history per agent** — every agent row shows a compact latency sparkline, and the detail panel's Overview tab includes a full 14-day latency history chart, so you can spot regressions at a glance or dive deeper without leaving the page.
+- **Latency history per agent** — every agent row shows a compact latency sparkline, and the detail panel's Overview tab includes a full 14-day latency history chart plus a 30-day call volume chart, so you can spot regressions at a glance or dive deeper without leaving the page.
 - **Lazy-loaded Phone Health chips** — a colored beacon next to each agent's number reflects its spam/deliverability status (green, red, or gray), with a direct link into the full [Phone Health](/agents/phone-numbers) report. To keep the page fast, this status is fetched on demand rather than for the whole list at once.
 - **Sortable agent list** — a dedicated sort selector lets you reorder the list by newest, most calls, or name.
-- **Richer filters** — search, company, archived visibility, and a dedicated spam-only toggle now live together in a single filters bar, with a one-click **Clear filters** action.
+- **Richer filters** — search, company, archived visibility, and a dedicated **"Phone health" (spam-only)** toggle now live together in a single filters bar, with a one-click **Clear filters** action.
 - **New "Call" modal** — placing a test call (inbound or outbound) now happens from a redesigned modal with country prefix selection, agent version selection for Advanced agents, and a shortcut to edit custom form fields, all without leaving the Agents page.
 - **Collapsible demo agents section** — sample/demo agents are grouped separately from your real agents and tucked away by default, keeping the main list focused.
-- **A brand-new detail panel** — selecting an agent now opens a tabbed **Overview / Calls / Settings** panel packed with metrics, a 90-day call log, and the full configuration form, all in one place.
+- **A brand-new detail panel** — selecting an agent now opens a tabbed **Overview / Calls / Settings** panel packed with metrics, latency charts, a 90-day call log with inline recording playback, and the full configuration form, all in one place.
 
 <Tip>
   Missing the old page already? The **"Switch back to the classic view"** link, right below the page title, is still there for you — no judgment if you, like Wolverine pining for 1980s Canada, occasionally long for the way things used to be.
@@ -30,10 +30,10 @@ The new Agents page (internally called **Agents v2**) bundles several improvemen
 
 <Tabs>
   <Tab title="Agents List (left)">
-    A scrollable list of agents with search, company filter, a sort selector, and an **Archived agents** visibility toggle. Selecting an agent loads its details on the right without a full page reload. Each row also surfaces a phone health indicator and a latency mini-chart at a glance. Demo agents appear in their own collapsible section below your real agents.
+    A scrollable list of agents with search, company filter, a sort selector, and an **Archived agents** visibility toggle. Selecting an agent loads its details on the right without a full page reload. Each row also surfaces a phone health beacon and a latency sparkline at a glance. Demo agents appear in their own collapsible section below your real agents.
   </Tab>
   <Tab title="Detail Panel (right)">
-    A tabbed panel — **Overview**, **Calls**, and **Settings** — showing everything about the selected agent: performance metrics, latency history, call log, and configuration.
+    A tabbed panel — **Overview**, **Calls**, and **Settings** (Settings only for non-Advanced agents) — showing everything about the selected agent: performance metrics, latency history, call log with recording playback, and configuration.
   </Tab>
 </Tabs>
 
@@ -45,7 +45,7 @@ The filters bar above the list lets admins and multi-company users narrow down t
 
 | Filter | Description |
 |--------|-------------|
-| **Search** | Matches agent name, company, or agent ID in real time |
+| **Search** | Matches agent name, company, or agent ID in real time, with debounced input |
 | **Company** | Dropdown with a built-in search box to filter agents by organization; defaults to **"All companies"** |
 | **Archived agents** | Toggle switch to show or hide archived agents in the list (hidden by default) |
 | **Phone health** | Toggle switch to show only agents whose numbers currently have spam/deliverability issues |
@@ -54,6 +54,10 @@ The filters bar above the list lets admins and multi-company users narrow down t
 <Tip>
   The company filter dropdown includes its own search box, making it easy to jump straight to a specific organization when you manage dozens of companies.
 </Tip>
+
+<Info>
+  The company filter and the **Phone health** toggle are only shown to users with the appropriate permissions (multi-company access and `can_view_phone_health`, respectively) — if you don't see one of these controls, your account simply doesn't need it.
+</Info>
 
 ### Sorting the List
 
@@ -67,7 +71,7 @@ A compact sort selector sits above the agent list, next to the agent count, and 
 | **Name (Z-A)** | Alphabetical, descending |
 
 <Info>
-  Your sort preference persists across visits, so you don't need to reselect it every time you open the Agents page.
+  Your sort preference, along with your search and company filter, persists across visits via local storage, so you don't need to reselect them every time you open the Agents page.
 </Info>
 
 ### Selecting an Agent
@@ -78,15 +82,15 @@ Click any row in the list to open it in the detail panel. The selected row is hi
   On smaller screens, selecting an agent replaces the list with the detail panel entirely; a **back** action returns you to the list without losing your active filters or scroll position.
 </Info>
 
-### Phone Health Indicator and Latency Mini-Chart
+### Phone Health Indicator and Latency Sparkline
 
 Every row in the agent list now includes two at-a-glance signals, so you no longer need to open an agent to spot a problem:
 
-- **Phone health beacon**: a small colored dot next to the agent's phone number reflecting the spam/deliverability status of its assigned numbers (green = healthy, red = spam issues detected, gray = status unknown or still loading). Click it to jump straight into the [Phone Health](/agents/phone-numbers) report for that agent.
-- **Latency sparkline**: a compact 14-day mini-chart of average AI response latency, rendered inline in the row. It uses the same underlying data as the Overview tab's latency history chart, letting you compare agents' recent performance without opening each one individually.
+- **Phone health beacon**: a small colored dot next to the agent's phone number reflecting the spam/deliverability status of its assigned numbers (green = healthy, red = spam issues detected, gray = status unknown, still loading, or not yet checked). Click it to jump straight into the [Phone Health](/agents/phone-numbers) report for that agent.
+- **Latency sparkline**: a compact 14-day mini-chart of average AI response latency, rendered inline in the row. It uses the same underlying daily-breakdown data as the Overview tab's latency history chart, letting you compare agents' recent performance without opening each one individually.
 
 <Info>
-  **Latency history** is fetched in bulk (in small chunks) right after the list loads, so sparklines populate for every visible row a moment after the initial render.
+  **Latency history** (and the call counts behind the "Most calls" sort) is fetched in bulk, split into small request chunks to stay under URL length limits, right after the list loads — sparklines populate for every visible row a moment after the initial render.
 
   **Phone health**, however, is loaded **lazily** and per agent — it's a slower check that isn't practical to run for hundreds of agents at once. The beacon shows a neutral "Check" state until you either select that agent (which triggers its individual health check) or turn on the **Phone health** spam-only filter, which loads the status for every currently visible agent so the filter can work correctly.
 </Info>
@@ -100,7 +104,7 @@ Sample and demo agents are grouped separately from your production agents, in a 
 Selecting an agent from the list opens the detail panel on the right, with a header showing the agent's name, ID badge, and company, followed by a set of quick action buttons and three tabs: **Overview**, **Calls**, and **Settings**.
 
 <Info>
-  On mobile and narrow screens, the header actions collapse into a single kebab (**⋮**) menu to save space, exposing the same options in a dropdown.
+  On mobile and narrow screens, the header actions collapse into a single kebab (**⋮**) menu to save space, exposing the same options in a dropdown. The panel itself can also be dismissed with the **✕** button in its top-right corner.
 </Info>
 
 ### Header Actions
@@ -110,8 +114,8 @@ A row of buttons at the top of the panel gives you one-click access to the most 
 | Action | Availability | What it does |
 |--------|--------------|---------------|
 | **Editor** | Advanced agents only | Opens the [Advanced Editor](/agents/advanced-editor) for this agent in a new tab |
-| **Trends** | Advanced agents only | Opens the evaluation trends view for this agent in a new tab |
-| **Clone** | Admins and users/members with clone permission | Launches the two-step clone assistant described below |
+| **Trends** | Advanced agents only, requires `can_view_evaluations` | Opens the evaluation trends view for this agent in a new tab |
+| **Clone** | Users with `can_use_advanced_editor` permission (including all admins) | Launches the two-step clone assistant described below |
 | **Archive** | Users with agent create/edit permission | Launches the archive confirmation flow described below |
 
 <Tabs>
@@ -119,8 +123,8 @@ A row of buttons at the top of the panel gives you one-click access to the most 
     **Performance dashboard** for the agent, including:
     - **Summary cards**: total calls, average call duration, and average AI latency (with a trend arrow comparing recent vs. previous performance, plus a P90 latency reading)
     - **Latency history chart**: a 14-day time series of average AI response latency, helping you spot regressions or improvements over time
-    - **Call volume chart**: a 30-day time series of daily call counts
-    - **Phone health**: a clickable card linking to the spam/deliverability report for the agent's assigned numbers
+    - **Call volume chart**: a 30-day time series of daily call counts, sharing the same underlying daily-breakdown data as the latency chart
+    - **Phone health**: a clickable card linking to the spam/deliverability report for the agent's assigned numbers (shown only if you have `can_view_phone_health`)
   </Tab>
   <Tab title="Calls">
     A sortable table of the agent's calls from the **last 90 days**, including date, origin number, status, duration, and latency. Click any column header to reorder the table by that field. Admin users additionally see quick links per call out to **Twilio** and **ElevenLabs** for deeper debugging. Recordings can be played directly from this tab using the same player used across the Calls section, letting you inspect a specific call without leaving the panel. A **"View all calls"** shortcut opens the main Calls section in a new tab, already filtered down to this agent, for whenever the 90-day snapshot isn't enough.
@@ -131,7 +135,7 @@ A row of buttons at the top of the panel gives you one-click access to the most 
 </Tabs>
 
 <Info>
-  The **Avg AI latency** trend arrow compares the average of the most recent half of the visible days against the earlier half — an upward red arrow means latency is increasing, a downward green arrow means it's improving. It only appears once enough daily data points are available.
+  The **Avg AI latency** trend arrow compares the average of the most recent half of the visible days against the earlier half — an upward red arrow means latency is increasing, a downward green arrow means it's improving. It only appears once at least four days of data are available, and differences under 3% are treated as flat (no arrow shown).
 </Info>
 
 ### Summary Cards
@@ -146,12 +150,12 @@ The three cards at the top of the Overview tab give you an instant read on agent
 
 ### Latency History and Call Volume Charts
 
-Below the summary cards, two charts plot the agent's daily behavior over time:
+Below the summary cards, two charts plot the agent's daily behavior over time, both rendered with the same reusable chart component:
 
 - **Latency history (14 days)**: average AI latency per day, plotted chronologically to make regressions easy to spot.
 - **Call volume (30 days)**: number of calls handled per day, useful for spotting usage spikes or drop-offs.
 
-Both charts share the same rendering component and gracefully show an empty state message when there isn't enough data yet.
+Both charts gracefully show an empty state message ("No latency data yet." / "No calls yet.") when there isn't enough data yet, instead of rendering a blank chart.
 
 ### Phone Health Shortcut
 
@@ -165,7 +169,7 @@ The Calls tab gives you a focused, agent-scoped view of call history without nee
 - **Sortable columns**: click any column header (date, status, duration, latency, etc.) to toggle its sort order.
 - **Admin-only debugging links**: admin users see extra per-call links out to the underlying **Twilio** call log and the **ElevenLabs** conversation, useful when troubleshooting a specific problem call.
 - **Inline recording playback**: click a call to open its recording in the same player component used in the main Calls section, so you can listen to (or download) the audio without leaving the agent's detail panel.
-- **View all calls**: opens the full [Calls](/calls) section in a new tab, pre-filtered to this agent's ID, for whenever you need to look further back than 90 days or apply additional filters.
+- **View all calls**: opens the full [Calls](/calls) section in a new tab, pre-filtered to this agent's ID, for whenever you need to look further back than 90 days or apply additional filters. This shortcut is hidden for demo agents unless you're an admin.
 
 <Tip>
   This shortcut mirrors an option that existed on the classic Agents page — it opens the general Calls list scoped to the agent instead of duplicating advanced filtering inside the detail panel.
@@ -274,6 +278,10 @@ The **Swap Phone Number** modal lets you replace an agent's current number with 
   A swap updates both your database and Twilio configuration immediately, and the old number is marked for release. This action cannot be undone from the modal.
 </Warning>
 
+<Info>
+  Swapping is available to admins, users with agent create/edit permission, the agent's own owner, and members — the option simply won't appear if your role doesn't qualify.
+</Info>
+
 ## Custom Call Form Fields
 
 Every agent that accepts outbound test/init calls has a configurable form. The **Configure Form Fields** editor lets you manage the custom fields shown in that form, beyond the built-in system fields.
@@ -346,8 +354,9 @@ Each agent row includes a **Call** modal — accessible directly from the list, 
   </Tab>
   <Tab title="Standard Users">
     - View assigned agents and their Overview/Calls tabs
-    - Place test calls using the Call modal
+    - Place test calls using the Call modal (requires `can_make_calls`)
     - Limited or no access to Archive, Clone, and Settings depending on role
+    - Phone health beacons and the spam-only filter are only visible with `can_view_phone_health`
   </Tab>
 </Tabs>
 
