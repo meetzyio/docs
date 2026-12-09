@@ -8,6 +8,8 @@ icon: 'user-shield'
 
 Meetzy uses a permission-based system to control what each team member can do within the platform. Permissions can be assigned individually or applied in bulk through **predefined permission profiles**, both available when inviting or editing a member.
 
+Under the hood, these permissions are now resolved through a dedicated **permissions endpoint** on the server, which evaluates access primarily based on the member's **account role** (`owner`, `admin`, or `member`). This server-side resolution complements — rather than replaces — a small set of **legacy claims** (CRM access, advanced editor, billable minutes) that have governed access since before permission profiles existed. See [How Permissions Are Resolved](#how-permissions-are-resolved) for the full picture.
+
 <Note>
 A member can now be promoted to **Account Admin**, a role with full access to the account equivalent to the owner's, with the only exception being billing management. This role change is managed from the **Team** screen.
 </Note>
@@ -25,6 +27,10 @@ Every member of an account holds one of three roles. These roles determine the o
 | **Owner** | Full access to the account, including billing and subscription management. There is only one owner per account. |
 | **Admin** | Full access to the account, equivalent to the owner, **except for billing**. Can manage the team, invite members, and promote others to Admin. |
 | **Member** | Access defined individually by permissions or permission profiles, described below. Cannot access the Team screen or manage other members. |
+
+<Info>
+**Owner** and **Admin** are treated by the server as having access to virtually every permission key, with one narrow category of exceptions: the **legacy claim-based permissions** (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`). For those specific keys, access still depends on the underlying Firebase claim being present — a safeguard inherited from before the permissions endpoint existed. In practice this only matters in edge cases where an owner or admin account was never granted one of those claims.
+</Info>
 
 <Warning>
 Only the **Owner** can modify or demote another **Admin**. Admins can invite and manage regular members, but they cannot edit, demote, or remove another Admin's role — that action is reserved exclusively for the account owner. This prevents admins from removing each other's elevated access.
@@ -50,6 +56,36 @@ Only the **Owner** can modify or demote another **Admin**. Admins can invite and
 <Warning>
 Account Admins can manage the team, invite or remove members, and access every area of the account (except billing). Only promote members you fully trust.
 </Warning>
+
+## How Permissions Are Resolved
+
+Meetzy evaluates every permission key through a single resolution path, combining three sources of truth: the member's **account role**, the server's **permissions endpoint**, and a handful of **legacy claims** kept for backward compatibility.
+
+<Steps>
+  <Step title="Account role comes first">
+    The server looks at the member's account role. **Owner** and **Admin** are granted access to essentially everything by default — these two roles are designed to behave like full administrators of the account.
+  </Step>
+  <Step title="Legacy claims are checked for a specific set of permissions">
+    Four permission keys — `can_edit`, `can_use_advanced_editor`, `can_access_crm`, and `can_view_billable_minutes` — predate the permissions endpoint and continue to rely on Firebase claims. The server can only use these claims to **remove** access from an owner or admin, never to grant more than what the role already provides. For regular members, these four keys still behave exactly as before.
+  </Step>
+  <Step title="Every other permission goes through the permissions endpoint">
+    All remaining permission keys (`can_view_recordings`, `can_access_tickets`, `can_review_calls`, `can_view_trends`, and so on) are resolved by calling the account's permissions endpoint, which returns the member's role and their explicit permission overrides.
+  </Step>
+  <Step title="Meetzy staff always have full access">
+    Regardless of account role or any permission override, Meetzy staff accounts retain complete access across the platform. This override exists purely for support and troubleshooting purposes.
+  </Step>
+  <Step title="Fallback behavior if the server can't respond">
+    If the permissions endpoint is temporarily unreachable, the system fails open for newer permission keys (so nobody gets unexpectedly locked out) while the four legacy claim-based keys keep following their original claim-based rule.
+  </Step>
+</Steps>
+
+<Info>
+In short: **Owner** and **Admin** have full access to everything except the narrow legacy-claim exceptions noted above, **Member** access is governed by the permissions endpoint (or by a permission profile applied on top of it), and **Meetzy staff** always see and can do everything, independent of role or account.
+</Info>
+
+<Note>
+Permissions resolved through the server are cached for the duration of a session, per user. If you edit your own permissions or role, you may need to refresh or trigger a sync for the change to take effect — see [Syncing Permissions](#syncing-permissions) below.
+</Note>
 
 ## Permission Profiles
 
@@ -118,7 +154,7 @@ Below is the complete list of permission keys currently supported by Meetzy. Eac
 | `can_review_calls` | Review, annotate, and label calls for quality assurance |
 
 <Note>
-This list replaces the smaller set of permissions documented previously. If you had custom combinations configured before, they still work — the new keys simply give you more granular control.
+The first four keys in this list (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`) are the **legacy claim-based permissions** described in [How Permissions Are Resolved](#how-permissions-are-resolved). Every other key is resolved through the permissions endpoint according to the member's account role.
 </Note>
 
 ### Permission dependencies
@@ -140,6 +176,10 @@ When a permission has a dependency, enabling it automatically enables the permis
     - Modify greetings and prompts
     - Configure input/output parameters
     - Change voice settings
+
+    <Note>
+    This is a legacy claim-based permission. Owners and admins are expected to have it enabled by default; if it's ever missing on one of those accounts, the claim takes precedence and access is denied for this specific permission.
+    </Note>
   </Tab>
   <Tab title="Can Use Advanced Editor">
     Members with `can_use_advanced_editor` can:
@@ -302,7 +342,7 @@ Best for: Marketing or sales team members managing outbound campaigns.
 Best for: Account administrators and senior team members.
 
 <Info>
-This combination of individual permissions is different from the **Account Admin** role described above. A member with all permissions enabled still doesn't get access to the Team screen or account-wide management unless they are also promoted to Account Admin.
+This combination of individual permissions is different from the **Account Admin** role described above. A member with all permissions enabled still doesn't get access to the Team screen or account-wide management unless they are also promoted to Account Admin. Conversely, an Owner or Admin reaches this same level of access automatically through their account role, without needing every key toggled on individually.
 </Info>
 
 ## Syncing Permissions
@@ -314,6 +354,10 @@ If a member's permissions seem incorrect, administrators can sync their Firebase
 3. Confirm the sync
 
 This updates the member's authentication tokens with the latest permissions from the database.
+
+<Info>
+Syncing claims refreshes the legacy claim-based permissions (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`). The remaining permissions, resolved through the server's permissions endpoint, are cached separately per session and are automatically refreshed the next time they're requested after an edit — typically on the member's next page load or after their own permissions are updated.
+</Info>
 
 ## FAQ
 
@@ -372,5 +416,17 @@ This updates the member's authentication tokens with the latest permissions from
 
   <Accordion title="Can a member have access to agents from multiple companies?">
     Yes, for multi-company accounts, you can assign agents from any company. Agents are organized by company in the selection list.
+  </Accordion>
+
+  <Accordion title="Do owners and admins need every permission toggled on to get full access?">
+    No. Owners and admins get full access automatically from their account role, resolved through the permissions endpoint — there's no need to toggle every individual key. The only exception is the small set of legacy claim-based permissions (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`), which still depend on the underlying claim being present on that account.
+  </Accordion>
+
+  <Accordion title="Does Meetzy staff always have full access, regardless of role or permissions?">
+    Yes. Meetzy staff accounts bypass the regular permission resolution entirely and retain complete access to every feature, independent of the account's role or any permission configuration. This exists to support troubleshooting and account assistance.
+  </Accordion>
+
+  <Accordion title="What happens if the permissions server is temporarily unavailable?">
+    The system is designed to fail safely: the legacy claim-based permissions keep working off their existing Firebase claims as always, while newer permission keys default to being visible rather than silently blocking access. Once the permissions endpoint responds again, normal resolution resumes.
   </Accordion>
 </AccordionGroup>

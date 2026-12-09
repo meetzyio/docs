@@ -10,6 +10,10 @@ Meetzy utiliza un sistema basado en permisos para controlar lo que cada miembro 
 
 La interfaz también se adapta automáticamente: los menús, botones y secciones que un miembro no puede usar simplemente no se muestran, en lugar de aparecer deshabilitados.
 
+<Info>
+Los permisos efectivos de cada miembro ya no dependen únicamente del dispositivo o de una caché local: se resuelven en el servidor a partir del **rol de cuenta** (`owner`, `admin` o `member`) y, para los members, del conjunto de permisos que tenga configurado. Esto garantiza que todos los miembros vean exactamente el mismo nivel de acceso sin importar desde dónde inicien sesión.
+</Info>
+
 ## Roles de Cuenta
 
 Cada miembro de tu equipo pertenece a uno de estos tres roles de cuenta:
@@ -23,6 +27,27 @@ Cada miembro de tu equipo pertenece a uno de estos tres roles de cuenta:
 <Info>
 Verás tu propio rol reflejado en la parte superior de la página **Team**, con una etiqueta que indica si eres el *owner* o un *admin* de la cuenta.
 </Info>
+
+### Resolución de Permisos en el Servidor
+
+El rol de cuenta y los permisos individuales de cada miembro ya no se evalúan únicamente con información local: la plataforma consulta al servidor cuál es el rol efectivo del usuario (`owner`, `admin` o `member`) y, en función de ese rol, decide qué puede ver o hacer.
+
+Así funciona en la práctica:
+
+| Rol resuelto por el servidor | Comportamiento |
+|-------------------------------|-----------------|
+| **Owner** o **Admin** | Acceso concedido para prácticamente todos los permisos de la plataforma, sin necesidad de activarlos uno por uno. |
+| **Member** | El acceso depende del valor exacto que el servidor devuelva para cada permiso individual (activado o desactivado). |
+
+<Info>
+Esta consulta se realiza una sola vez por sesión y se mantiene en caché mientras no cambies de usuario. Si editas tus propios permisos (por ejemplo, porque un Owner te los actualiza mientras tienes la sesión abierta), puede ser necesario refrescar la página para que la plataforma vuelva a consultar tu rol actualizado.
+</Info>
+
+<Warning>
+Si el servidor no puede resolver los permisos en un momento dado (por ejemplo, por un problema de conexión), la plataforma aplica un comportamiento seguro: las funciones más sensibles (edición de agentes, Editor Avanzado, acceso a CRM y a minutos facturables) mantienen la última regla de acceso conocida para ese miembro, mientras que el resto de funciones permanece visible para evitar bloquear a todo el equipo por un fallo temporal. En cuanto el servidor vuelve a responder, los permisos reales se aplican con normalidad.
+</Warning>
+
+El personal interno de Meetzy conserva siempre acceso completo a la plataforma, independientemente del rol o los permisos configurados para una cuenta, con el fin de poder dar soporte técnico cuando sea necesario.
 
 ### Rol de Administrador de Cuenta
 
@@ -317,7 +342,7 @@ Referencia técnica con todas las claves de permiso que entiende la plataforma, 
 | Soporte | `can_access_tickets` | Can Access Tickets |
 
 <Info>
-Estas claves son las que verás reflejadas si sincronizas los permisos de un miembro o consultas su información a través del soporte técnico.
+Estas claves son las que verás reflejadas si sincronizas los permisos de un miembro o consultas su información a través del soporte técnico. Para los permisos `can_edit`, `can_use_advanced_editor`, `can_access_crm` y `can_view_billable_minutes`, el servidor solo puede **restringir** el acceso de un member por debajo de lo que ya indicaban sus credenciales de sesión; nunca puede ampliarlo por encima de esa regla. El resto de permisos se resuelve por completo según lo que el servidor devuelva para ese miembro.
 </Info>
 
 ## Acceso a Nivel de Agente
@@ -433,6 +458,10 @@ Si los permisos de un miembro parecen incorrectos, los administradores pueden si
 
 Esto actualiza los tokens de autenticación del miembro con los permisos más recientes de la base de datos.
 
+<Info>
+Más allá de este token, la plataforma vuelve a consultar al servidor el rol y los permisos efectivos del miembro la primera vez que abre sesión tras la sincronización. Si el miembro ya tenía la sesión abierta en ese momento, puede que necesite refrescar la página para que el cambio se refleje de inmediato.
+</Info>
+
 ## FAQ
 
 <AccordionGroup>
@@ -446,6 +475,14 @@ Esto actualiza los tokens de autenticación del miembro con los permisos más re
 
   <Accordion title="¿Cuál es la diferencia entre owner, admin y member?">
     El **owner** es quien creó la cuenta y tiene acceso total permanente. El **admin** es un miembro promovido por el owner que obtiene acceso a Team y Token Manager, pero cuyo acceso al resto de funciones sigue dependiendo de sus permisos individuales. El **member** es un rol estándar cuyo acceso depende por completo de los permisos individuales (o del perfil) que se le asignen.
+  </Accordion>
+
+  <Accordion title="¿Quién decide realmente si tengo acceso a una función: mi navegador o el servidor?">
+    El servidor. La plataforma consulta el rol de cuenta y los permisos efectivos de cada miembro directamente al servidor al iniciar sesión, y los mantiene en caché mientras dura esa sesión. Esto evita inconsistencias entre dispositivos y asegura que, si un Owner cambia tus permisos, el cambio se aplique de forma fiable la próxima vez que la plataforma vuelva a consultar tu rol.
+  </Accordion>
+
+  <Accordion title="¿Qué pasa si el servidor no puede resolver mis permisos en un momento dado?">
+    Para los permisos más sensibles (edición de agentes, Editor Avanzado, CRM y minutos facturables), se mantiene la última regla de acceso conocida en lugar de concederla por defecto. El resto de permisos permanece visible temporalmente para no bloquear a todo el equipo por un fallo puntual. En cuanto el servidor vuelve a responder, los permisos reales se aplican con normalidad.
   </Accordion>
 
   <Accordion title="¿Qué diferencia hay entre el rol de Admin y el permiso 'Can manage tokens'?">
@@ -473,7 +510,7 @@ Esto actualiza los tokens de autenticación del miembro con los permisos más re
   </Accordion>
 
   <Accordion title="¿Los permisos aplican inmediatamente?">
-    Sí, los cambios de permisos tienen efecto inmediato. Los miembros pueden necesitar refrescar su navegador para ver el acceso actualizado.
+    Sí, los cambios de permisos tienen efecto inmediato en el servidor. Los miembros pueden necesitar refrescar su navegador para que la plataforma vuelva a consultar su rol y permisos actualizados.
   </Accordion>
 
   <Accordion title="¿Puede un miembro tener acceso a agentes de múltiples empresas?">
