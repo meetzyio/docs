@@ -448,4 +448,31 @@ Tanto el estado revisado como el veredicto y la nota se incluyen en la exportaci
 
 ### Edición de etiquetas en línea
 
-Además de usarlas como filtro, las **etiquetas** (tags) de cada llamada se p
+Además de usarlas como filtro, las **etiquetas** (tags) de cada llamada se pueden editar directamente desde la propia fila de la tabla, sin necesidad de abrir el detalle de la llamada:
+
+- Un clic sobre el área de etiquetas de la fila abre un pequeño editor emergente con las etiquetas actuales de esa llamada.
+- Puedes **añadir** una etiqueta nueva escribiendo su nombre (se crea automáticamente si no existe todavía en tu cuenta) o seleccionando una ya existente de la lista sugerida.
+- Puedes **quitar** cualquier etiqueta de la llamada con la ✕ correspondiente, sin afectar al resto de etiquetas de esa fila ni a las de otras llamadas.
+- Los cambios se guardan automáticamente en cuanto añades o quitas una etiqueta, sin necesidad de confirmar ni de recargar la tabla.
+
+<Info>
+  Las etiquetas que crees desde este editor en línea quedan disponibles de inmediato en el filtro de **Etiquetas (Tags)** del panel de filtros, por lo que puedes crear una etiqueta sobre la marcha mientras auditas una llamada y usarla después para encontrar todas las demás llamadas similares.
+</Info>
+
+---
+
+## Reproductor de grabaciones y latencia de IA
+
+Al abrir el detalle de una llamada se muestra un modal con el reproductor de la grabación, junto con gráficos de **latencia real de IA** por cada respuesta del agente y el desglose completo de la conversación.
+
+- El **mini gráfico de latencia** (sparkline) disponible como columna en la tabla te permite detectar de un vistazo llamadas con picos de latencia sin necesidad de abrir cada una individualmente.
+- Dentro del modal, un **gráfico de latencia** más detallado muestra la evolución de la latencia a lo largo de toda la llamada, junto con los valores medio y máximo.
+- La cabecera del modal incluye controles de navegación **anterior / siguiente**, que te permiten moverte entre llamadas consecutivas de la tabla filtrada sin cerrar el reproductor y volver a abrir otra fila manualmente. Esto agiliza mucho las sesiones de auditoría en las que revisas varias llamadas seguidas.
+
+<Info>
+  La navegación anterior/siguiente respeta el orden y los filtros actuales de la tabla: si navegas entre llamadas desde el modal, te mueves por el mismo conjunto de resultados que ves filtrado en ese momento, no por el listado completo sin filtrar.
+</Info>
+
+<Info>
+  Las métricas de latencia mostradas en el modal y en la columna de latencia de la tabla son datos reales medidos durante la llamada, no estimaciones, lo que las convierte en una referencia fiable para detectar problemas de rendimiento del agente o del proveedor de IA subyacente.
+</Info>
