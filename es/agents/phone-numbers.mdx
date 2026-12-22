@@ -261,8 +261,8 @@ Viewing as the Meetzy team — account: Acme Corp
   <Step title="Abrir el selector">
     Haz clic en **"Add numbers"** para desplegar la lista de números disponibles para añadir.
   </Step>
-  <Step title="Seleccionar uno o varios">
-    Marca los números que quieras añadir. Solo se muestran **caller IDs** ya verificados y disponibles; las líneas de Meetzy no aparecen aquí.
+  <Step title="Buscar y seleccionar uno o varios">
+    Usa el buscador para filtrar por cifras del número (por ejemplo "400" o "1132") o por nombre descriptivo (por ejemplo "lowi"), y marca los números que quieras añadir. Solo se muestran **caller IDs** ya verificados y disponibles; las líneas de Meetzy no aparecen aquí.
   </Step>
   <Step title="Confirmar">
     El sistema aplica el cambio de inmediato y muestra cuántos números se añadieron correctamente.
@@ -301,6 +301,26 @@ Cada caller ID de la lista en rotación tiene un botón **"Remove"** junto a él
 - Sigue verificado en tu cuenta y disponible para asignarlo a otros agentes
 - Si era el único número en rotación, el agente deja de poder realizar llamadas salientes hasta que añadas otro
 
+### Renombrar un Número
+
+Puedes asignar o cambiar el nombre descriptivo (friendly name) de cualquier caller ID directamente desde la lista, sin salir del panel:
+
+<Steps>
+  <Step title="Activar la edición">
+    Haz clic en el icono de edición (lápiz) junto al número que quieras renombrar.
+  </Step>
+  <Step title="Escribir el nuevo nombre">
+    Introduce un nombre identificativo, por ejemplo "Oficina Madrid" o "Línea de Ventas".
+  </Step>
+  <Step title="Guardar el cambio">
+    Confirma y el nuevo nombre se aplica de inmediato, sin necesidad de publicar una nueva versión del agente.
+  </Step>
+</Steps>
+
+<Info>
+  Solo puedes renombrar **caller IDs** (números verificados). Las líneas compradas a Meetzy mantienen el nombre asignado por el equipo de Meetzy y se gestionan desde la configuración de teléfono del agente.
+</Info>
+
 ### Copiar Números a Otros Agentes
 
 Puedes replicar rápidamente la configuración de números de un agente hacia otros agentes de la misma cuenta:
@@ -328,6 +348,26 @@ Puedes replicar rápidamente la configuración de números de un agente hacia ot
 
 <Info>
   La copia solo incluye caller IDs y líneas visibles en la rotación del agente de origen. Si alguno de los números copiados hace que el agente de destino pase a llamar solo desde 400 (por tener ya o recibir ahora un número 400), el resultado te lo indicará.
+</Info>
+
+### Ver el Resumen de Todos los Agentes (Account Overview)
+
+Para tener una visión global de cómo están repartidos los números de teléfono entre todos los agentes de tu cuenta, puedes abrir el resumen de cuenta desde el propio panel:
+
+<Steps>
+  <Step title="Abrir el resumen">
+    Haz clic en **"Account overview"** desde el panel Outbound numbers.
+  </Step>
+  <Step title="Consultar la lista de agentes">
+    Verás un listado con todos los agentes de la cuenta, cuántos números tiene cada uno en rotación y si cuentan con algún número 400.
+  </Step>
+  <Step title="Buscar un agente o número concreto">
+    Usa el buscador para filtrar por nombre de agente o por número de teléfono y localizar rápidamente dónde está asignado un caller ID.
+  </Step>
+</Steps>
+
+<Info>
+  Este resumen es especialmente útil antes de usar **"Copy to other agents"**, ya que te ayuda a decidir a qué agentes conviene replicar la configuración de números y a detectar duplicados que quizá no quieras mantener.
 </Info>
 
 ### Verificar tu Propio Número (Add Your Own Number)
@@ -704,6 +744,10 @@ Cada número tiene un **Friendly Name** para identificarlo:
 - "Campaña Black Friday 2024"
 - "Línea Directa CEO (verified)"
 
+<Info>
+  Recuerda que puedes editar el nombre de un caller ID en cualquier momento desde el icono de edición junto al número, dentro del panel Outbound numbers.
+</Info>
+
 ### Organización por Tipo
 
 Organiza tus números por propósito:
@@ -748,7 +792,8 @@ Si no ves números esperados:
 3. **Revisa permisos** - Confirma acceso a la subcuenta específica
 4. **Verifica Caller IDs** - Los números verificados aparecen con "(verified)"
 5. **Revisa el filtro de compartidos** - Si usas el selector de Outbound numbers, activa "Show numbers already in use" para ver también los caller IDs usados por otros agentes
-6. **Contacta soporte** si el problema persiste
+6. **Consulta el Account overview** - Te permite buscar un número concreto en toda la cuenta y ver a qué agente está asignado
+7. **Contacta soporte** si el problema persiste
 
 ### El Panel de Outbound Numbers No Carga
 
@@ -775,6 +820,14 @@ Si la copia falla para algún agente de destino:
 - **`no_permitido`**: La política de ese agente (por ejemplo, ser un agente de atención al cliente bloqueado, o tener restricciones de "solo 400" incompatibles) impide añadir ese número
 - **`sin_cambios`**: El agente de destino ya tenía ese número asignado
 - **`error`**: Hubo un problema temporal; reintenta la copia
+
+### Problemas al Renombrar un Número
+
+Si no puedes guardar un nuevo nombre:
+
+- **Solo caller IDs**: Las líneas compradas a Meetzy no admiten renombrado desde este panel
+- **Nombre vacío**: Introduce al menos un carácter antes de guardar
+- **Error temporal**: Reintenta guardar el nombre; si persiste, contacta con soporte
 
 ### Problemas de Swap
 
@@ -820,48 +873,13 @@ Si falla la asignación:
     Por defecto se ocultan los caller IDs que ya están en uso por otro agente de tu cuenta, para evitar duplicados accidentales. Puedes activar "Show numbers already in use" en el propio selector para verlos (incluyendo los nombres de los agentes que ya los usan) y añadirlos de todas formas.
   </Accordion>
   
+  <Accordion title="¿Cómo cambio el nombre de un número ya asignado?">
+    Desde el panel Outbound numbers, haz clic en el icono de edición junto al caller ID, escribe el nuevo nombre y confirma. El cambio se aplica de inmediato y no requiere publicar una nueva versión del agente. Solo funciona con caller IDs, no con líneas de Meetzy.
+  </Accordion>
+  
+  <Accordion title="¿Cómo veo todos los números de todos mis agentes a la vez?">
+    Abre el **Account overview** desde el panel Outbound numbers. Muestra un listado de todos los agentes de la cuenta con sus números en rotación, e incluye un buscador por nombre de agente o por número de teléfono.
+  </Accordion>
+  
   <Accordion title="¿Por qué no puedo hacer swap de un Caller ID verificado?">
-    Los Caller IDs verificados son números de tu propiedad. Meetzy no puede intercambiarlos automáticamente porque no los administra. Debes gestionarlos manualmente.
-  </Accordion>
-  
-  <Accordion title="¿Qué pasa si se agotan mis números Twilio?">
-    Las llamadas salientes priorizarán los Caller IDs verificados disponibles. Si no hay números disponibles, las llamadas fallarán hasta que solicites más números o liberes algunos existentes.
-  </Accordion>
-  
-  <Accordion title="¿Puedo copiar los números de un agente a varios agentes a la vez?">
-    Sí, el botón "Copy to other agents" permite seleccionar varios agentes de destino en una misma operación y verás el resultado individual de cada uno.
-  </Accordion>
-  
-  <Accordion title="¿Los Caller IDs verificados tienen límites de uso?">
-    No, una vez verificados pueden usarse ilimitadamente para llamadas salientes, igual que los números Twilio.
-  </Accordion>
-  
-  <Accordion title="¿Puedo verificar números internacionales?">
-    Sí, puedes verificar números de cualquier país soportado por Twilio. El proceso de verificación funciona globalmente.
-  </Accordion>
-  
-  <Accordion title="¿Qué significan los estados 'Call failed' y 'Call ended' durante la verificación?">
-    "Call failed" significa que la llamada no llegó a completarse (ocupado, rechazada o sin respuesta). "Call ended" significa que contestaste pero colgaste antes de introducir el código. En ambos casos puedes simplemente volver a pedir la llamada.
-  </Accordion>
-  
-  <Accordion title="¿Cómo mantengo la salud de mis números?">
-    Usa el reporte Phone Health para monitorear el rendimiento. Para números Twilio, usa la función swap cuando sea necesario. Para Caller IDs, considera rotar su uso o verificar números adicionales.
-  </Accordion>
-</AccordionGroup>
-
-## Siguientes Pasos
-
-<CardGroup cols={2}>
-  <Card title="Phone Health" icon="heart-pulse" href="/es/agents/phone-health">
-    Monitorea la salud y reputación de tus números de teléfono.
-  </Card>
-  <Card title="Hacer Llamadas de Prueba" icon="phone-arrow-up-right" href="/es/agents/manage-agents#hacer-llamadas-de-prueba">
-    Aprende a probar tu agente con llamadas reales.
-  </Card>
-  <Card title="Configuración Avanzada" icon="gear" href="/es/agents/advanced-settings">
-    Explora opciones avanzadas de configuración para agentes.
-  </Card>
-  <Card title="Gestión de Subcuentas" icon="building" href="/es/dashboard/subaccounts">
-    Administra y organiza tus subcuentas de Twilio.
-  </Card>
-</CardGroup>
+    Los Caller IDs verificados
