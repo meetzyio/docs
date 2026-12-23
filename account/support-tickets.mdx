@@ -112,6 +112,14 @@ The detail panel loads ticket data on demand — if you have a slow connection, 
 
 Unlike the resolution notes field — which gets overwritten every time a ticket is resolved and loses any trace of prior cycles — the history section is a full, ordered timeline built from the underlying audit log. If a ticket was resolved, reopened, and resolved again, you'll see both resolution events and the reopening in between, each with its own note or reason. This is the most reliable place to understand what actually happened on a ticket that went back and forth.
 
+### Inline images in the description
+
+When viewing a ticket's detail, any image referenced inline in the description text is rendered directly in place — right where it was inserted — instead of only showing up as a separate attachment further down. This makes it much easier to follow a report that mixes explanation and screenshots, since you don't have to jump back and forth between the text and the attachments list.
+
+<Info>
+Only standard web image formats (PNG, JPG, GIF, WebP) are rendered inline. Other attached files, like PDFs, spreadsheets, or less common image formats, always remain as regular attachments below the description.
+</Info>
+
 ## Reopening a resolved ticket
 
 If a resolved ticket didn't actually fix your issue, you can reopen it directly from the detail panel instead of creating a duplicate.
@@ -149,6 +157,32 @@ From the ticket detail panel you can add comments to keep the conversation going
 You can't add comments to a ticket that's already marked as resolved or discarded — reopen it first if you need to continue the conversation.
 </Warning>
 
+### Inserting images in the text
+
+Anywhere you can write a ticket's description or a comment, you can also drop images directly into the text instead of leaving them as separate attachments at the bottom. This is useful when a screenshot needs to sit right next to the sentence it illustrates — for example, showing a UI issue immediately after describing it, instead of forcing the reader to scroll down and match numbered attachments back to the text.
+
+<Steps>
+  <Step title="Place your cursor where you want the image">
+    Click inside the text field at the point where the image should appear.
+  </Step>
+  <Step title="Insert the image">
+    Use the **Insertar imagen en el texto** (Insert image in text) button to pick a file, or simply paste an image you have copied to your clipboard with **Ctrl+V**. Either method adds the image at your cursor position as part of the text flow.
+  </Step>
+  <Step title="Keep writing">
+    The rest of your description or comment continues normally around the inserted image — you can add more text, and more images, as needed.
+  </Step>
+</Steps>
+
+<Info>
+Supported formats for inline images are **PNG, JPG, GIF, and WebP**. These are the formats browsers can display safely inside the page; other image formats can still be added as regular attachments, but won't render inline.
+</Info>
+
+<Warning>
+Images inserted inline still count as attachments and follow the same limits described above: up to **10 files** per submission and **20 MB** per file. If you're already near the attachment limit, inserting more images in the text will bring you to that cap just as regular attachments would.
+</Warning>
+
+Once the ticket is saved, opening its detail panel shows these images rendered in line, exactly where they were inserted in the text — not grouped separately — so the ticket reads the same way it was written.
+
 ## Creating a new ticket
 
 <Steps>
@@ -165,7 +199,7 @@ You can't add comments to a ticket that's already marked as resolved or discarde
     You can indicate how important this issue feels to you, independent of the priority our team assigns. This is purely informational and helps give context, but it doesn't override our internal triage.
   </Step>
   <Step title="Attach files if useful">
-    Screenshots, logs, or spreadsheets can be attached directly (up to 10 files, 20 MB each). Attachments upload in the background after the ticket is created — a slow upload won't delay ticket creation itself.
+    Screenshots, logs, or spreadsheets can be attached directly (up to 10 files, 20 MB each). Attachments upload in the background after the ticket is created — a slow upload won't delay ticket creation itself. You can also insert images directly into the description text, as explained above, instead of leaving them as plain attachments.
   </Step>
   <Step title="Submit">
     Once submitted, your ticket is created and immediately visible in your list, tagged as created by you. It will also sync with our internal tracking system automatically.
@@ -197,5 +231,8 @@ If you submit a ticket while offline or the request times out, it's safe to retr
   </Tab>
   <Tab title="Why doesn't 'Mis tickets' show a ticket I know exists?">
     That filter only shows tickets created from this dashboard by you. Tickets opened directly by the Meetzy team on your behalf aren't attributed to any specific user, so they won't appear here — but they're still visible under "all tickets".
+  </Tab>
+  <Tab title="Why doesn't my pasted image show up inline?">
+    Inline rendering only works for PNG, JPG, GIF, and WebP images. If you pasted a different format, it will still be attached to the ticket, but it will appear as a regular attachment rather than rendered inside the text.
   </Tab>
 </Tabs>

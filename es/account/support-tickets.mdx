@@ -148,11 +148,34 @@ Tanto al crear un ticket como al comentar en uno existente, puedes añadir archi
   Los adjuntos se suben en segundo plano una vez el ticket ya se ha creado. Si alguno falla al subirse, el ticket se crea igualmente y podrás verlo (o reintentarlo) desde el detalle del ticket.
 </Info>
 
+### Imágenes dentro del texto
+
+Además de adjuntar imágenes como archivos sueltos, puedes insertarlas directamente en el cuerpo del texto (al crear un ticket o al añadir un comentario), igual que harías en un chat o en un editor de notas. Esto es especialmente útil cuando quieres mostrar una captura justo en el punto de la explicación al que hace referencia.
+
+<Tabs>
+  <Tab title="Con el botón de imagen">
+    Pulsa el icono de imagen de la barra del editor y selecciona el archivo desde tu equipo. La imagen se inserta en la posición donde tenías el cursor.
+  </Tab>
+  <Tab title="Pegando con Ctrl+V">
+    Copia una captura de pantalla (por ejemplo con la herramienta de recortes de tu sistema) y pégala directamente en el campo de texto con **Ctrl+V** (o **Cmd+V** en Mac). Se inserta automáticamente, sin pasos adicionales.
+  </Tab>
+</Tabs>
+
+<Info>
+  Cada imagen insertada se guarda como un adjunto normal del ticket y queda enlazada en el texto mediante un marcador interno. No necesitas gestionar ese marcador tú mismo: el editor lo añade y lo elimina por ti al insertar o borrar la imagen.
+</Info>
+
+Al ver el detalle del ticket, las imágenes insertadas se muestran **en línea**, en el mismo punto del texto donde las colocaste, en lugar de aparecer sólo en la lista de adjuntos. Esto facilita seguir la explicación tal como la escribiste.
+
+<Warning>
+  Sólo los formatos de imagen más comunes (PNG, JPEG, GIF y WebP) se muestran en línea dentro del texto. Otros formatos, como SVG o HEIC, se añaden igualmente al ticket pero se listan como adjunto normal, sin incrustarse en el cuerpo del mensaje.
+</Warning>
+
 ## Ver el detalle de un ticket
 
 Selecciona cualquier ticket del listado para abrir su panel de detalle, donde encontrarás:
 
-- Descripción completa y notas de resolución (si el ticket ya está cerrado).
+- Descripción completa y notas de resolución (si el ticket ya está cerrado), con las imágenes insertadas mostradas en línea junto al texto.
 - Quién creó el ticket: el nombre de la persona si lo abrió un miembro de tu cuenta, o su email si lo abrió la titular. Si el ticket lo registró directamente nuestro equipo, este dato no aparece.
 - Subtareas asociadas, con su propio estado.
 - Archivos adjuntos y enlaces relacionados.
