@@ -146,18 +146,47 @@ Choose from common presets (Today, Yesterday, Last 7 days, This month, etc.) or 
 Day-based presets here (such as "Today" or "Last 7 days") end at 23:59:59 of the last day, instead of rolling into 00:00 of the following day.
 </Info>
 
-### Company
+### Company (administrators only)
 
-For administrator accounts, a **Company** filter narrows the table down to calls belonging to one or more specific companies — useful when reviewing calls across several accounts at once instead of switching between them one by one.
+Meetzy administrator accounts get an extra **Company** filter, placed right next to **Date range** at the start of the filter bar. It lets you select one or several accounts at once, so you can audit calls across multiple companies from a single table instead of switching accounts one by one.
 
-- Start typing a company name to search, then click it to add it as a chip — you can select several companies at once, the same way the Agents and Tags filters work.
-- Remove a chip by clicking the **✕** on it, or clear the whole selection at once using the **✕** at the end of the field.
-- Combine it with **Agents**, **Tags**, or **Evaluations** to zero in on, for example, a single agent that belongs to a specific company.
-- This filter is only visible to administrator accounts; regular accounts already see calls scoped to their own company and don't need it.
+<Steps>
+  <Step title="Open the filter">
+    Click into the **Company** field. If no company is selected yet, it shows the placeholder **"All companies"**, meaning no company restriction is applied.
+  </Step>
+  <Step title="Search and select">
+    Start typing a company name to search. Click a result to add it as a chip inside the field — you can keep typing and selecting to add several companies to the same filter, exactly like the **Agents** and **Tags** filters.
+  </Step>
+  <Step title="Remove a company">
+    Click the **✕** on an individual chip to drop just that company, or use the **✕** at the end of the field to clear the entire selection at once and go back to seeing every company you have access to.
+  </Step>
+  <Step title="Review the scoped results">
+    With one or more companies selected, the table, the summary cards, and the Excel export are all scoped to calls belonging to those companies only.
+  </Step>
+</Steps>
+
+Selecting a company also narrows down what the rest of the filter bar can offer you:
+
+- **Agents** — the Agents filter's dropdown automatically restricts itself to agents that belong to the companies currently selected in **Company**. If an agent was already selected as a chip but belongs to a company you've since removed from the Company filter, it's cleared automatically so your Agents selection never silently includes agents outside the companies you're looking at.
+- **Evaluations** — the catalog of evaluation names and results offered by the Evaluations filter is likewise scoped to the selected companies, so you're not shown criteria that belong to agents from unrelated accounts.
+- **Calls, summary cards, and exports** — every call-level number on the page (volume, average latency, average duration, reviewed count, transfer time) and every exported row respects the Company selection the same way it respects any other filter.
+
+<Steps>
+  <Step title="Pick a company first for the fastest workflow">
+    When auditing a specific account, select it in **Company** before touching **Agents** — the agent list will already be narrowed down to that company's agents, so you don't have to scroll past agents that don't apply.
+  </Step>
+  <Step title="Combine with other filters as usual">
+    Company stacks cleanly with **Tags**, **Evaluations**, **Status**, **Suspicious calls**, and **Review verdict** — for example, selecting a company together with the **KO** verdict filter instantly surfaces every problematic call for that account.
+  </Step>
+</Steps>
 
 <Info>
-The Company filter reads from the same `playbook_company` data already shown by the optional **Company** column, so the two stay consistent with each other. Selecting a company also narrows the calls available to the **Agents** and **Evaluations** filters accordingly.
+The Company filter reads from the same `playbook_company` data already shown by the optional **Company** column, so the two stay consistent with each other.
 </Info>
+
+<Warning>
+This filter is only visible to Meetzy administrator accounts; regular accounts already see calls scoped to their own company and don't need it, so the filter bar simply doesn't show it for them.
+</Warning>
 
 ### Agents
 
@@ -167,6 +196,10 @@ The agent filter uses a chip-based multi-select:
 - Click an agent from the dropdown to add it as a chip.
 - Remove a chip by clicking the **✕** on it, or clear all selected agents at once.
 - Leaving the filter empty shows calls from all agents.
+
+<Info>
+For administrator accounts, the agents offered here are automatically filtered down to whichever companies are currently selected in the **Company** filter above. Clearing the Company selection brings back agents from every company you have access to.
+</Info>
 
 ### Tags
 
@@ -185,7 +218,7 @@ The **Evaluations** filter lets you narrow the table down using the same evaluat
 - Combining a criterion name with a result is the fastest way to answer questions like "which calls failed the identity-verification check this week", instead of opening each call individually to check its evaluations.
 
 <Info>
-Like Tags, the list of evaluation names offered in this filter is drawn from the evaluations actually recorded across your calls, so it stays in sync as agents' evaluation criteria evolve.
+Like Tags, the list of evaluation names offered in this filter is drawn from the evaluations actually recorded across your calls, so it stays in sync as agents' evaluation criteria evolve. For administrators, this catalog is also scoped to the companies currently selected in the **Company** filter.
 </Info>
 
 ### Call ID
@@ -290,7 +323,7 @@ Both pagination bars always reflect the same total-row count for your current fi
 The Advanced Calls View can be opened with filters already applied, using standard URL query parameters. This makes it easy to share a specific, filtered slice of the table with a teammate, or to link out to it from another part of the platform — a dashboard widget, an alert email, or an external report — without asking the recipient to rebuild the filters by hand.
 
 - Supported query params mirror the filter bar itself, including **date range**, **agent**, **company** (for administrators), **tag**, **evaluation** (name and/or result), **status**, **suspicious calls**, and **review verdict**.
-- Multiple values for a repeatable filter (such as agents or tags) can be passed together, and are applied as if you had added each one as a chip yourself.
+- Multiple values for a repeatable filter (such as agents, companies, or tags) can be passed together, and are applied as if you had added each one as a chip yourself.
 - Opening a deep link populates the filter bar visibly, so you can see exactly which filters were pre-applied and adjust or clear any of them afterward — a deep link is just a starting point, not a locked-down view.
 - Deep links combine cleanly with your saved views and column layout: the query-param filters are layered on top of whatever columns and pinning you already have configured, rather than replacing them.
 
@@ -299,7 +332,7 @@ Deep links are especially handy for recurring workflows — for example, bookmar
 </Info>
 
 <Warning>
-Query params that reference an agent, company, or tag you don't have access to are simply ignored rather than causing an error, so a mistyped or stale deep link degrades gracefully back to an unfiltered (or partially filtered) view instead of failing to load.
+Query params that reference an agent, company, or tag you don't have access to are simply ignored rather than causing an error, so a mistyped or stale deep link degrades gracefully back to an unfiltered (or partially filtered) view instead of failing to load. A **company** query param is also silently ignored for non-administrator accounts, since they don't have the Company filter available.
 </Warning>
 
 ## Review and audit workflow

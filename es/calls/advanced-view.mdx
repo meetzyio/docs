@@ -242,6 +242,10 @@ Al elegir una o varias compañías, la vista completa se acota a esas cuentas:
   Este filtro está pensado principalmente para soporte interno y auditorías multi-cuenta: permite a un administrador de Meetzy revisar las llamadas de una o varias compañías concretas sin tener que cambiar de sesión ni solicitar acceso independiente a cada cuenta.
 </Info>
 
+<Info>
+  Al combinarse con el resto de filtros, la **compañía** actúa siempre como la acotación más amplia: primero reduce el universo de agentes y llamadas disponibles a las cuentas seleccionadas, y después el resto de filtros (agentes, etiquetas, estado, resultado de evaluación, veredicto de auditoría, búsqueda) se aplican dentro de ese subconjunto. Si cambias la selección de compañías, Meetzy vuelve a calcular automáticamente los agentes disponibles, las llamadas de la tabla, las tarjetas de resumen y los resultados de evaluación visibles, para que no queden datos de una compañía ya no seleccionada mezclados en la vista.
+</Info>
+
 ### Agentes
 
 El filtro de agentes funciona como un selector de "chips": escribe para buscar un agente, haz clic para añadirlo, y usa la ✕ en cada chip (o el botón de limpiar) para quitarlo. Puedes combinar varios agentes en el mismo filtro.
@@ -379,6 +383,10 @@ La columna **Evaluations** muestra el resultado de las evaluaciones automáticas
   Recuerda que, además de verla como columna, puedes usar el nuevo filtro de **resultado de evaluación** del panel de filtros para acotar la tabla a llamadas con un resultado concreto (Passed, Failed o Not evaluated), en lugar de recorrer la columna manualmente.
 </Info>
 
+<Info>
+  Si eres administrador y tienes una o varias **compañías** seleccionadas en el filtro de **Company**, tanto la columna **Evaluations** como el filtro de **resultado de evaluación** reflejan únicamente las evaluaciones correspondientes a las llamadas de esas cuentas, igual que ocurre con las tarjetas de resumen.
+</Info>
+
 ### Columna Call ID
 
 La columna **Call ID** muestra el identificador único de cada llamada y, junto con **Links** para administradores, encabeza siempre la tabla como una columna de arranque, a la izquierda de todo lo demás. A diferencia de las columnas dinámicas descubiertas a partir de campos de salida (como un posible "Call Id" que devuelva el propio agente), esta columna nativa está siempre presente en cada fila, independientemente del estado o resultado de la llamada.
@@ -467,12 +475,4 @@ Al abrir el detalle de una llamada se muestra un modal con el reproductor de la 
 
 - El **mini gráfico de latencia** (sparkline) disponible como columna en la tabla te permite detectar de un vistazo llamadas con picos de latencia sin necesidad de abrir cada una individualmente.
 - Dentro del modal, un **gráfico de latencia** más detallado muestra la evolución de la latencia a lo largo de toda la llamada, junto con los valores medio y máximo.
-- La cabecera del modal incluye controles de navegación **anterior / siguiente**, que te permiten moverte entre llamadas consecutivas de la tabla filtrada sin cerrar el reproductor y volver a abrir otra fila manualmente. Esto agiliza mucho las sesiones de auditoría en las que revisas varias llamadas seguidas.
-
-<Info>
-  La navegación anterior/siguiente respeta el orden y los filtros actuales de la tabla: si navegas entre llamadas desde el modal, te mueves por el mismo conjunto de resultados que ves filtrado en ese momento, no por el listado completo sin filtrar.
-</Info>
-
-<Info>
-  Las métricas de latencia mostradas en el modal y en la columna de latencia de la tabla son datos reales medidos durante la llamada, no estimaciones, lo que las convierte en una referencia fiable para detectar problemas de rendimiento del agente o del proveedor de IA subyacente.
-</Info>
+- La cabec
