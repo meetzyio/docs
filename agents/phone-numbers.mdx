@@ -243,7 +243,7 @@ Beyond a single agent's rotation, you can open an **account-wide overview** to s
 
 <Steps>
   <Step title="Open the overview">
-    Click **View all numbers** (or the equivalent overview action) in the Outbound numbers panel.
+    Click **All agents' numbers** in the Outbound numbers panel.
   </Step>
   <Step title="Browse agents and their numbers">
     The overview lists every agent in the account together with the numbers currently in its rotation, including friendly names and type badges.
@@ -268,9 +268,9 @@ The Meetzy team has access to an account-level switch called **only 400 numbers*
 - This is reflected in the status banner and overrides the per-agent behavior.
 - It's intended for accounts that require strict compliance with landline-only outbound calling policies.
 
-<Info>
-  This toggle is managed internally by the Meetzy team and is not available for self-service in the client dashboard. If your account needs this setting, contact Meetzy support.
-</Info>
+<Warning>
+  This toggle is only available to the internal Meetzy team and cannot be changed from the client dashboard under any circumstances. If your account needs this setting applied or removed, contact Meetzy support directly.
+</Warning>
 
 <Info>
   Note the distinction: a **single agent** switches to "only 400" automatically the moment it has a 400 number in its own rotation. The **account-wide toggle** instead forces every agent in the account into "only 400" mode regardless of what each agent's individual rotation looks like, and can only be set by Meetzy.
@@ -689,7 +689,7 @@ For verified Caller IDs:
     The panel shows the call state (calling, call failed, or call ended) as it happens. If the call fails, isn't picked up, or you hang up before entering the code, simply click **Call me with the code** again to request a new call and code.
   </Accordion>
   <Accordion title="Who can enable the 'only 400 numbers' account toggle?">
-    This setting is managed exclusively by the Meetzy team at the account level. It is not available as a self-service option in the client dashboard. It's different from a single agent switching to "only 400" on its own — that happens automatically as soon as the agent has one 400 number in rotation.
+    This setting is managed exclusively by the Meetzy team at the account level. It is not available as a self-service option in the client dashboard, and there's no way for a customer to enable or disable it from their own account. It's different from a single agent switching to "only 400" on its own — that happens automatically as soon as the agent has one 400 number in rotation.
   </Accordion>
   <Accordion title="If I copy numbers to another agent, will it affect that agent's calling behavior?">
     It can. If the copied numbers include a 400 number and the target agent didn't have one before, that agent will also start calling only from 400 numbers.
@@ -710,7 +710,7 @@ For verified Caller IDs:
     Yes. A friendly name belongs to the number itself, not to a single agent's rotation, so renaming it updates the name everywhere that caller ID is used across your account.
   </Accordion>
   <Accordion title="How do I see every number used across all my agents at once?">
-    Open the account-wide numbers overview from the Outbound numbers panel. It lists every agent together with its numbers, highlights shared caller IDs, and includes a search box to quickly find a specific number or agent.
+    Click **All agents' numbers** in the Outbound numbers panel to open the account-wide overview. It lists every agent together with its numbers, highlights shared caller IDs, and includes a search box to quickly find a specific number or agent.
   </Accordion>
 </AccordionGroup>
 

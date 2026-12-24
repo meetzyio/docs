@@ -307,15 +307,19 @@ Puedes asignar o cambiar el nombre descriptivo (friendly name) de cualquier call
 
 <Steps>
   <Step title="Activar la edición">
-    Haz clic en el icono de edición (lápiz) junto al número que quieras renombrar.
+    Haz clic en el botón **"Rename"** junto al número que quieras renombrar.
   </Step>
   <Step title="Escribir el nuevo nombre">
-    Introduce un nombre identificativo, por ejemplo "Oficina Madrid" o "Línea de Ventas".
+    Introduce un nombre identificativo, por ejemplo "Oficina Madrid" o "Línea de Ventas". El formulario se abre justo debajo de la fila del número.
   </Step>
   <Step title="Guardar el cambio">
-    Confirma y el nuevo nombre se aplica de inmediato, sin necesidad de publicar una nueva versión del agente.
+    Haz clic en **"Save name"** para confirmar. El nuevo nombre se aplica de inmediato, sin necesidad de publicar una nueva versión del agente.
   </Step>
 </Steps>
+
+<Info>
+  El nombre pertenece al número en sí, no al agente: si cambias el nombre de un caller ID, el cambio se refleja en **todos los agentes** que usen ese mismo número.
+</Info>
 
 <Info>
   Solo puedes renombrar **caller IDs** (números verificados). Las líneas compradas a Meetzy mantienen el nombre asignado por el equipo de Meetzy y se gestionan desde la configuración de teléfono del agente.
@@ -356,13 +360,16 @@ Para tener una visión global de cómo están repartidos los números de teléfo
 
 <Steps>
   <Step title="Abrir el resumen">
-    Haz clic en **"Account overview"** desde el panel Outbound numbers.
+    Haz clic en **"All agents' numbers"** desde el panel Outbound numbers.
   </Step>
   <Step title="Consultar la lista de agentes">
     Verás un listado con todos los agentes de la cuenta, cuántos números tiene cada uno en rotación y si cuentan con algún número 400.
   </Step>
   <Step title="Buscar un agente o número concreto">
     Usa el buscador para filtrar por nombre de agente o por número de teléfono y localizar rápidamente dónde está asignado un caller ID.
+  </Step>
+  <Step title="Renombrar desde el resumen">
+    También puedes renombrar un caller ID directamente desde esta vista, sin tener que entrar en cada agente por separado.
   </Step>
 </Steps>
 
@@ -745,7 +752,7 @@ Cada número tiene un **Friendly Name** para identificarlo:
 - "Línea Directa CEO (verified)"
 
 <Info>
-  Recuerda que puedes editar el nombre de un caller ID en cualquier momento desde el icono de edición junto al número, dentro del panel Outbound numbers.
+  Recuerda que puedes editar el nombre de un caller ID en cualquier momento haciendo clic en **"Rename"** junto al número, dentro del panel Outbound numbers, o desde el resumen de "All agents' numbers". Como el nombre pertenece al número, el cambio se aplica en todos los agentes que lo usen.
 </Info>
 
 ### Organización por Tipo
@@ -826,7 +833,8 @@ Si la copia falla para algún agente de destino:
 Si no puedes guardar un nuevo nombre:
 
 - **Solo caller IDs**: Las líneas compradas a Meetzy no admiten renombrado desde este panel
-- **Nombre vacío**: Introduce al menos un carácter antes de guardar
+- **Nombre vacío**: Introduce al menos un carácter antes de guardar (el botón "Save name" permanece desactivado hasta entonces)
+- **Cambio compartido**: Recuerda que el nombre pertenece al número, así que el cambio también afectará a otros agentes que usen ese mismo caller ID
 - **Error temporal**: Reintenta guardar el nombre; si persiste, contacta con soporte
 
 ### Problemas de Swap
@@ -874,12 +882,14 @@ Si falla la asignación:
   </Accordion>
   
   <Accordion title="¿Cómo cambio el nombre de un número ya asignado?">
-    Desde el panel Outbound numbers, haz clic en el icono de edición junto al caller ID, escribe el nuevo nombre y confirma. El cambio se aplica de inmediato y no requiere publicar una nueva versión del agente. Solo funciona con caller IDs, no con líneas de Meetzy.
+    Desde el panel Outbound numbers, haz clic en **"Rename"** junto al caller ID: se abrirá un pequeño formulario justo debajo de la fila. Escribe el nuevo nombre y confirma con **"Save name"**. El cambio se aplica de inmediato y no requiere publicar una nueva versión del agente. También puedes renombrar un número desde el resumen de "All agents' numbers". Solo funciona con caller IDs, no con líneas de Meetzy, y ten en cuenta que el nombre pertenece al número: si lo usan varios agentes, el cambio se verá en todos ellos.
   </Accordion>
   
   <Accordion title="¿Cómo veo todos los números de todos mis agentes a la vez?">
-    Abre el **Account overview** desde el panel Outbound numbers. Muestra un listado de todos los agentes de la cuenta con sus números en rotación, e incluye un buscador por nombre de agente o por número de teléfono.
+    Haz clic en **"All agents' numbers"** desde el panel Outbound numbers. Muestra un listado de todos los agentes de la cuenta con sus números en rotación, incluye un buscador por nombre de agente o por número de teléfono, y te permite renombrar caller IDs directamente desde ahí.
   </Accordion>
   
   <Accordion title="¿Por qué no puedo hacer swap de un Caller ID verificado?">
-    Los Caller IDs verificados
+    Los Caller IDs verificados son números propios del cliente, no recursos administrados por Meetzy, por lo que no forman parte del pool disponible para intercambio automático. Si uno de estos números tiene problemas, debes eliminarlo desde el panel Outbound numbers y, si lo necesitas, verificar un número alternativo.
+  </Accordion>
+</AccordionGroup>
