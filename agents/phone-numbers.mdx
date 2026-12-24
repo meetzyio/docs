@@ -130,26 +130,26 @@ The **Add numbers** button opens a picker with the verified Caller IDs available
 
 ### Renaming Numbers
 
-Any verified caller ID in the rotation list can be given (or have changed) a friendly name directly from the panel, so it's easier to recognize later — for example "Main office" instead of a raw phone number.
+Any verified caller ID in the rotation list can be given (or have changed) a friendly name directly from the panel, so it's easier to recognize later — for example "Main office" instead of a raw phone number. Renaming a number affects **every agent** that currently has it in rotation, since the name belongs to the number itself, not to a single agent's list.
 
 <Steps>
-  <Step title="Click on the number's name or the rename action">
-    This opens an inline text field next to the number.
+  <Step title="Click Rename next to the number">
+    In the rotation list, click the **Rename** action next to the number you want to change. This opens an inline form right below that number's row.
   </Step>
   <Step title="Type the new name">
-    Enter a short, descriptive name. Leave it blank to fall back to showing the plain phone number.
+    Enter a short, descriptive name (for example "Lowi landline 1"). Leave it blank to fall back to showing the plain phone number.
   </Step>
   <Step title="Save">
-    Confirm to apply the new name. It updates immediately in the rotation list and in any other agent sharing the same caller ID.
+    Click **Save name** to confirm. The panel reminds you that the name belongs to the number, so it updates immediately in the rotation list and in every other agent sharing the same caller ID.
   </Step>
 </Steps>
 
 <Info>
-  Renaming only works for **verified Caller IDs**. Purchased Twilio lines don't support a custom friendly name from this panel.
+  Renaming only works for **verified Caller IDs**. Purchased Twilio lines don't support a custom friendly name from this panel — they show the **"Line"** tag instead and have no rename action.
 </Info>
 
 <Info>
-  Because a caller ID can be shared across several agents, renaming it updates the name everywhere it appears — it's a property of the number itself, not of a single agent's rotation.
+  Because a caller ID can be shared across several agents, renaming it updates the name everywhere it appears. If you only want a distinct label for one specific agent, consider using a dedicated caller ID for that agent instead of renaming a shared one.
 </Info>
 
 ### Shared Numbers: Visibility Across Agents
@@ -167,7 +167,7 @@ Meetzy avoids silently reusing a caller ID across agents without you knowing. Wh
 
 ### Copying Numbers to Other Agents
 
-Use **Copy to other agents** to quickly replicate this agent's numbers across your account:
+Use **Copy to other agents** to quickly replicate this agent's numbers across your account, instead of adding them one by one to each agent individually:
 
 <Steps>
   <Step title="Click Copy to other agents">
@@ -257,7 +257,37 @@ Beyond a single agent's rotation, you can open an **account-wide overview** to s
 </Steps>
 
 <Info>
-  The overview is read-only: it's designed to help you understand how numbers are distributed across your account before deciding whether to add, copy, or rename anything from the individual agent panels.
+  The overview is read-only for browsing: it's designed to help you understand how numbers are distributed across your account before deciding whether to add, copy, or rename anything from the individual agent panels. The exception is the bulk cleanup flow described below, which you can trigger directly from this same view.
+</Info>
+
+### Bulk Cleanup of Unused Numbers
+
+Over time, accounts accumulate caller IDs and lines that are no longer assigned to any active agent. Instead of removing them one at a time, you can clean them up in a single batch from the account-wide overview.
+
+<Steps>
+  <Step title="Open the overview">
+    Click **All agents' numbers** to open the account-wide view.
+  </Step>
+  <Step title="Filter by unused numbers">
+    Switch to the **Unused** filter. This shows numbers that are not currently in rotation for any agent in the account — old test numbers, leftover caller IDs from past campaigns, or lines nobody picked up again.
+  </Step>
+  <Step title="Select the numbers to remove">
+    Check each number you want to clean up, or use **Select all unused** to select every number on the list in one click.
+  </Step>
+  <Step title="Confirm the bulk removal">
+    Click **Remove selected**. Meetzy processes each number individually and reports the outcome per number, since some may fail to be released (for example, if a number was just added to an agent's rotation by someone else while you were reviewing the list).
+  </Step>
+  <Step title="Review the results">
+    A summary lists how many numbers were successfully removed and how many failed, along with the reason for each failure.
+  </Step>
+</Steps>
+
+<Warning>
+  Bulk cleanup only targets numbers that are **not in rotation for any agent** at the moment you confirm. It will never remove a number that an agent is actively using, so it's safe to run periodically without risking an agent losing its only number.
+</Warning>
+
+<Info>
+  Removing a verified Caller ID through bulk cleanup releases it from your account. If you later need the same number again, you'll have to verify it from scratch using [Verifying Your Own Number](#verifying-your-own-number). Purchased Twilio lines removed this way follow the same lifecycle as the **Return** action described in [Return Numbers](#return-numbers).
 </Info>
 
 ### Account-Wide "Only 400 Numbers" Toggle
@@ -429,6 +459,10 @@ The return function removes numbers from your account completely:
 <Warning>
   Returned numbers cannot be recovered. They may be assigned to other customers.
 </Warning>
+
+<Info>
+  If you need to clean up several old, unused numbers at once instead of returning them one by one, use [Bulk Cleanup of Unused Numbers](#bulk-cleanup-of-unused-numbers) from the account-wide overview.
+</Info>
 
 ## Assign a Number When Creating an Agent
 
@@ -612,7 +646,7 @@ For efficient number management:
     Use the new assignment states to track number utilization.
   </Step>
   <Step title="Cleanup Operations">
-    Use reset and return functions to manage unused numbers.
+    Use reset, return, and the bulk cleanup flow to manage unused numbers.
   </Step>
 </Steps>
 
@@ -634,6 +668,7 @@ For verified Caller IDs:
 3. Have backup Twilio numbers ready
 4. Keep verification status current
 5. Use the account-wide overview periodically to check for unexpected sharing between agents
+6. Run the bulk cleanup flow every few months to release old caller IDs that no agent uses anymore
 
 ### Subaccount Organization
 
@@ -711,6 +746,12 @@ For verified Caller IDs:
   </Accordion>
   <Accordion title="How do I see every number used across all my agents at once?">
     Click **All agents' numbers** in the Outbound numbers panel to open the account-wide overview. It lists every agent together with its numbers, highlights shared caller IDs, and includes a search box to quickly find a specific number or agent.
+  </Accordion>
+  <Accordion title="How can I remove several old unused numbers at once instead of one by one?">
+    Open the account-wide overview (**All agents' numbers**), switch to the **Unused** filter, select the numbers you want to clean up (or use **Select all unused**), and click **Remove selected**. The system processes the batch and reports the result for each number individually.
+  </Accordion>
+  <Accordion title="Can bulk cleanup accidentally remove a number an agent is using?">
+    No. The bulk cleanup flow only considers numbers that are not currently in rotation for any agent at the moment you confirm the removal. If a number gets added to an agent right before you confirm, it will be reported as failed instead of removed.
   </Accordion>
 </AccordionGroup>
 
