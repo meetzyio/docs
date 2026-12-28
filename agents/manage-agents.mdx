@@ -23,6 +23,7 @@ The new Agents page (internally called **Agents v2**) bundles several improvemen
 - **New "Call" modal** — placing a test call (inbound or outbound) now happens from a redesigned modal with country prefix selection, agent version selection for Advanced agents, and a shortcut to edit custom form fields, all without leaving the Agents page.
 - **Collapsible demo agents section** — sample/demo agents are grouped separately from your real agents and tucked away by default, keeping the main list focused.
 - **A brand-new detail panel** — selecting an agent now opens a tabbed **Overview / Calls / Settings** panel packed with metrics, latency charts, a 90-day call log with inline recording playback, and the full configuration form, all in one place.
+- **One-click restore for archived agents** — archived agents can be brought back directly from their detail panel, protected by a 5-second confirmation window so a stray click can't accidentally reactivate the wrong agent.
 
 <Tip>
   Missing the old page already? The **"Switch back to the classic view"** link, right below the page title, is still there for you — no judgment if you, like Wolverine pining for 1980s Canada, occasionally long for the way things used to be.
@@ -116,7 +117,8 @@ A row of buttons at the top of the panel gives you one-click access to the most 
 | **Editor** | Advanced agents only | Opens the [Advanced Editor](/agents/advanced-editor) for this agent in a new tab |
 | **Trends** | Advanced agents only, requires `can_view_evaluations` | Opens the evaluation trends view for this agent in a new tab |
 | **Clone** | Users with `can_use_advanced_editor` permission (including all admins) | Launches the two-step clone assistant described below |
-| **Archive** | Users with agent create/edit permission | Launches the archive confirmation flow described below |
+| **Archive** | Users with agent create/edit permission, shown only for active agents | Launches the archive confirmation flow described below |
+| **Restore** | Users with agent create/edit permission, shown only for **archived** agents | Reactivates the agent after a second confirming click, as described below |
 
 <Tabs>
   <Tab title="Overview">
@@ -159,7 +161,11 @@ Both charts gracefully show an empty state message ("No latency data yet." / "No
 
 ### Phone Health Shortcut
 
-The **Phone health** card sits below the charts and links directly to the spam/deliverability report for the numbers assigned to the selected agent — the same report reachable from the row-level beacon in the agent list. Selecting an agent from the list is exactly what triggers its individual phone health check, so this card should always have fresh data by the time you view it.
+The **Phone health** card sits below the charts, at the bottom of the Overview tab, and links directly to the spam/deliverability report for the numbers assigned to the selected agent — the same report reachable from the row-level beacon in the agent list. Selecting an agent from the list is exactly what triggers its individual phone health check, so this card should always have fresh data by the time you view it.
+
+<Info>
+  This card is only rendered if you have the `can_view_phone_health` permission. If you don't see it at the bottom of the Overview tab, your role simply doesn't include access to phone deliverability reporting.
+</Info>
 
 ### Calls Tab in Detail
 
@@ -197,7 +203,7 @@ For standard (non-Advanced) agents, the Settings tab reproduces the full classic
 
 ### Quick Actions
 
-The same **Editor**, **Trends**, **Clone**, and **Archive** actions available in the panel header are the primary entry points for the workflows below — use whichever one matches what you need to do with the selected agent.
+The same **Editor**, **Trends**, **Clone**, **Archive**, and **Restore** actions available in the panel header are the primary entry points for the workflows below — use whichever one matches what you need to do with the selected agent.
 
 ## Clone Agents
 
@@ -256,7 +262,27 @@ Archiving deactivates an agent without deleting its data. The **Archive Agent** 
 
 ### Restoring an Archived Agent
 
-Toggle **Archived agents** to **Shown** in the filters bar to locate an archived agent, select it, and restore it from its detail panel. If its phone number was released during archiving, assign a new one from the [Phone Numbers](/agents/phone-numbers) section before it can resume handling calls.
+Once an agent is archived, its **Archive** button in the detail panel header is replaced with a **Restore** button, giving you a direct way to bring it back into active use without reconfiguring anything.
+
+<Steps>
+  <Step title="Locate the Archived Agent">
+    Toggle **Archived agents** to **Shown** in the filters bar to make archived agents visible in the list, then select the one you want to bring back. It's marked with an **Archived** badge next to its name in both the list and the detail panel header.
+  </Step>
+  <Step title="Click Restore">
+    In the detail panel header (or the mobile kebab menu), click **Restore**. Nothing happens to the agent yet — this first click only arms the confirmation.
+  </Step>
+  <Step title="Confirm Within 5 Seconds">
+    The button immediately relabels itself to **"Confirm restore"**. Click it again within **5 seconds** to actually reactivate the agent. If you don't click again in time, the button automatically reverts to **Restore** and you'll need to start over — this safeguards against accidental taps or clicks, especially on the mobile kebab menu where actions sit close together.
+  </Step>
+</Steps>
+
+<Info>
+  The confirmation window resets automatically whenever you switch to a different agent in the list, so a pending "Confirm restore" state never carries over to the wrong agent.
+</Info>
+
+<Warning>
+  If the agent's phone number was released during archiving, it won't automatically get a new one back. Assign a replacement number from the [Phone Numbers](/agents/phone-numbers) section before the restored agent can resume handling calls.
+</Warning>
 
 ## Swap Phone Number
 
@@ -349,14 +375,14 @@ Each agent row includes a **Call** modal — accessible directly from the list, 
   </Tab>
   <Tab title="Advanced Editor Users">
     - Create and edit Advanced agents via the [Advanced Editor](/agents/advanced-editor)
-    - Clone, archive, and manage phone numbers for their own agents
+    - Clone, archive, restore, and manage phone numbers for their own agents
     - Access to the Settings tab for standard agents
   </Tab>
   <Tab title="Standard Users">
     - View assigned agents and their Overview/Calls tabs
     - Place test calls using the Call modal (requires `can_make_calls`)
-    - Limited or no access to Archive, Clone, and Settings depending on role
-    - Phone health beacons and the spam-only filter are only visible with `can_view_phone_health`
+    - Limited or no access to Archive, Restore, Clone, and Settings depending on role
+    - Phone health beacons, the spam-only filter, and the Overview phone health card are only visible with `can_view_phone_health`
   </Tab>
 </Tabs>
 

@@ -155,7 +155,7 @@ Cada fila también incluye un pequeño **chip** de color que resume el estado de
 Al seleccionar cualquier agente en la lista, el panel derecho carga su información en tres pestañas: **Overview**, **Calls** y **Settings**. Estas pestañas comparten un mismo encabezado con el nombre del agente, su ID, badge de archivado (si aplica) y las acciones rápidas del agente, de modo que puedas cambiar de pestaña sin perder ese contexto.
 
 <Note>
-  En pantallas móviles, la lista se oculta automáticamente mientras el panel de detalle está abierto, dejando toda la pantalla disponible para revisar la información del agente. Usa el botón cerrar (✕) para volver a la vista de lista. En esta misma vista móvil, las acciones del encabezado (Editor, Trends, Clone, Archive) se agrupan en un menú de tipo kebab (⋮) para ahorrar espacio.
+  En pantallas móviles, la lista se oculta automáticamente mientras el panel de detalle está abierto, dejando toda la pantalla disponible para revisar la información del agente. Usa el botón cerrar (✕) para volver a la vista de lista. En esta misma vista móvil, las acciones del encabezado (Editor, Trends, Clone, Archive/Restore) se agrupan en un menú de tipo kebab (⋮) para ahorrar espacio.
 </Note>
 
 ### Encabezado del Panel
@@ -168,7 +168,7 @@ En la parte superior del panel de detalle encontrarás:
 | **ID del Agente** | Identificador único del sistema | Clic para copiar al portapapeles |
 | **Badge Archived** | Indicador de estado archivado | Visible únicamente si el agente está archivado |
 | **Compañía** | Organización propietaria del agente | Solo visible si el agente tiene compañía asociada |
-| **Acciones rápidas** | Editor, Trends, Clone, Archive | En escritorio se muestran como botones; en móvil, agrupadas en un menú ⋮ |
+| **Acciones rápidas** | Editor, Trends, Clone, Archive/Restore | En escritorio se muestran como botones; en móvil, agrupadas en un menú ⋮ |
 | **Botón cerrar (✕)** | Cierra el panel de detalle | Vuelve a la vista de solo lista |
 
 <Note>
@@ -176,7 +176,7 @@ En la parte superior del panel de detalle encontrarás:
 </Note>
 
 <Note>
-  Al cambiar de agente en la lista, el panel de detalle vuelve siempre a abrirse en la pestaña **Overview**, sin conservar la pestaña que tenías seleccionada previamente.
+  Al cambiar de agente en la lista, el panel de detalle vuelve siempre a abrirse en la pestaña **Overview**, sin conservar la pestaña que tenías seleccionada previamente. Cualquier confirmación pendiente de **Restore** (ver más abajo) también se reinicia al cambiar de agente.
 </Note>
 
 ### Pestaña Overview
@@ -218,14 +218,15 @@ Un bloque destacado dentro de Overview, con icono de teléfono, te permite acced
 
 #### Acciones Rápidas
 
-En la parte superior del panel, junto al encabezado, encontrarás según tus permisos y el tipo de agente:
+En la parte superior del panel, junto al encabezado, encontrarás según tus permisos, el tipo de agente y su estado de archivado:
 
 | Acción | Disponibilidad | Descripción |
 |--------|-----------------|-------------|
 | **Editor** | Solo agentes con Editor Avanzado | Abre el Advanced Editor en una nueva pestaña |
 | **Trends** | Solo agentes con Editor Avanzado **y** permiso `can_view_evaluations` | Abre la vista de tendencias de evaluación filtrada por este agente |
 | **Clone** | Usuarios con permiso de creación/edición de agentes (`can_use_advanced_editor`) o administradores | Inicia el flujo de clonación en dos pasos, en un modal dedicado |
-| **Archive** | Usuarios con permiso de creación/edición de agentes | Abre el modal de confirmación de archivado |
+| **Archive** | Usuarios con permiso de creación/edición de agentes, solo si el agente **no** está archivado | Abre el modal de confirmación de archivado |
+| **Restore** | Usuarios con permiso de creación/edición de agentes, solo si el agente **ya está** archivado | Reemplaza al botón **Archive** en el encabezado; requiere un segundo clic sobre el propio botón para confirmar (ver [Restaurar un Agente Archivado](#restaurar-un-agente-archivado)) |
 
 <Info>
   El botón **Editor** aplica además una comprobación adicional sobre agentes demo: si el agente está marcado como **Demo**, el botón solo funciona para administradores; si no es demo, requiere el permiso de creación/edición de agentes igual que el resto de acciones de configuración.
@@ -522,25 +523,37 @@ Al hacer clic en **Archive** se abre un modal de confirmación diseñado para ev
 | **Historial de llamadas** | Permanece accesible para consulta y análisis |
 | **Número telefónico** | Se libera solo si seleccionaste explícitamente esa opción durante el archivado |
 | **Editor Avanzado** | Sigue siendo accesible en modo solo consulta o edición, según tus permisos |
+| **Botón del encabezado** | El botón **Archive** del panel de detalle es reemplazado por **Restore** |
 
 ### Restaurar un Agente Archivado
 
-Un agente archivado puede reactivarse en cualquier momento:
+Un agente archivado puede reactivarse en cualquier momento directamente desde el encabezado del panel de detalle, sin necesidad de pasar por un modal: basta con un segundo clic de confirmación sobre el propio botón.
 
 <Steps>
   <Step title="Mostrar agentes archivados">
     Activa el interruptor **Archived agents** en el panel de filtros para que aparezcan en la lista principal, identificados con el badge **Archived**
   </Step>
-  <Step title="Localizar el agente">
-    Usa la búsqueda o el filtro de compañía para encontrar rápidamente el agente deseado
+  <Step title="Localizar y abrir el agente">
+    Usa la búsqueda o el filtro de compañía para encontrar rápidamente el agente deseado y selecciónalo para abrir su panel de detalle
   </Step>
-  <Step title="Restaurar">
-    Selecciona la opción de restauración disponible en la lista o en el panel de detalle del agente
+  <Step title="Pulsar Restore">
+    En el encabezado del panel (en escritorio) o dentro del menú ⋮ (en móvil), el botón **Archive** es sustituido por **Restore** cuando el agente está archivado. Haz clic en él para iniciar la restauración
+  </Step>
+  <Step title="Confirmar con un segundo clic">
+    El botón cambia temporalmente su texto a **Confirm restore** durante 5 segundos. Haz clic de nuevo dentro de ese margen de tiempo para confirmar; si dejas pasar los 5 segundos sin volver a pulsar, el botón regresa automáticamente a su estado **Restore** y no se realiza ningún cambio
   </Step>
   <Step title="Reasignar número (si aplica)">
-    Si el número original fue liberado, deberás asignar un nuevo número telefónico antes de que el agente pueda volver a recibir llamadas
+    Si el número original fue liberado durante el archivado, deberás asignar un nuevo número telefónico (por ejemplo, mediante la función de intercambio o swap) antes de que el agente pueda volver a recibir llamadas
   </Step>
 </Steps>
+
+<Tip>
+  Este patrón de doble clic directo sobre el botón evita restauraciones accidentales sin necesidad de abrir un modal adicional, ya que restaurar un agente es una acción más simple que archivarlo: no implica decidir nada sobre el número telefónico en ese mismo paso.
+</Tip>
+
+<Note>
+  La confirmación pendiente de **Restore** se reinicia automáticamente si cambias de agente en la lista o si cierras y vuelves a abrir el panel de detalle, por lo que siempre deberás completar los dos clics dentro de la misma selección del agente.
+</Note>
 
 <Tip>
   Archivar en lugar de eliminar es la práctica recomendada cuando existe la posibilidad de reactivar un agente en el futuro, ya que preserva todo su historial y aprendizaje acumulado.
@@ -612,4 +625,4 @@ Cada agente incluye un **modal de llamada** con herramientas integradas para rea
     ```
     Si el agente solo usa caller IDs verificados para llamadas salientes (sin recibir entrantes), se muestra un aviso indicándolo en lugar de un número.
   </Tab>
-  <
+</Tabs>
