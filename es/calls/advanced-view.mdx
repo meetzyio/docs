@@ -18,6 +18,7 @@ La nueva vista de **Llamadas** (`/calls-v2`) reemplaza a la vista clásica con u
 - Una columna de **enlaces de administrador**, visible únicamente para usuarios con permisos de administrador
 - **Vistas predefinidas**, listas para usar, además de **vistas guardadas** propias para reutilizar tus combinaciones favoritas de columnas y orden
 - Tarjetas de resumen con las métricas clave del rango filtrado, incluyendo el **desglose de tiempo de transferencia** (entrante y saliente), siempre visibles antes de entrar al detalle de la tabla
+- Un selector de **rango de fechas** rediseñado, con atajos rápidos y un panel de rango personalizado más claro
 - Filtros avanzados de fecha, **compañía** (solo administradores), agentes, **etiquetas**, estado (incluyendo el nuevo estado **Silencio**), **resultado de evaluación**, **veredicto de auditoría (OK / KO)** y búsqueda de texto, reorganizados en un panel más claro
 - Un filtro rápido de **llamadas sospechosas** para auditar primero lo más crítico
 - Exportación a Excel, ya sea de todas las llamadas filtradas o solo de tu selección
@@ -210,6 +211,10 @@ Entre las métricas disponibles se incluye el **desglose de tiempo de transferen
   Las tarjetas de resumen se recalculan automáticamente cada vez que cambias los filtros —incluida la **compañía** cuando eres administrador—, por lo que siempre reflejan el mismo conjunto de llamadas que ves en la tabla debajo, incluido el desglose de tiempos de transferencia entrante y saliente.
 </Info>
 
+<Info>
+  La tarjeta de **tiempo de transferencia** muestra dos cifras diferenciadas, una junto a la otra: **Inbound** y **Outbound**. Si no hay ninguna llamada transferida en el rango filtrado para una de las dos direcciones, la tarjeta sigue mostrando esa cifra como cero en lugar de ocultarla, para que puedas confirmar de un vistazo que el filtro aplicado realmente no tiene transferencias de ese tipo.
+</Info>
+
 ---
 
 ## Filtros disponibles
@@ -218,10 +223,14 @@ Los filtros se agrupan en un panel único, organizado en filas regulares para fa
 
 ### Rango de fechas
 
-El selector de rango de fechas ofrece atajos predefinidos (por ejemplo, *Últimas 15 minutos*, *Hoy*, *Ayer*, *Últimos 7 días*, *Este mes*) además de un selector de **rango personalizado** con fecha y hora de inicio y fin.
+El selector de rango de fechas se ha rediseñado para ser más claro: en lugar de un calendario desplegado hacia abajo que podía tapar la cabecera de la tabla, ahora se abre como un panel horizontal, con los atajos predefinidos a la izquierda (por ejemplo, *Last 15 minutes*, *Today*, *Yesterday*, *Last 7 days*, *This month*) y el selector de **rango personalizado**, con fecha y hora de inicio y fin, a la derecha.
+
+- El botón del selector muestra siempre, en texto legible, el rango actualmente aplicado, sin necesidad de abrir el panel para comprobarlo.
+- Al elegir un atajo predefinido, el panel se mantiene abierto para que puedas comparar visualmente las distintas opciones antes de confirmar.
+- El rango personalizado se confirma con el botón **Done**, que cierra el panel y aplica el rango elegido.
 
 <Info>
-  A diferencia de la vista clásica, en esta vista los rangos basados en días (como "Hoy" o "Ayer") terminan exactamente a las 23:59:59 del último día, en lugar de a las 00:00 del día siguiente. Es una simplificación intencional de esta vista.
+  A diferencia de la vista clásica, en esta vista los rangos basados en días (como "Today" o "Yesterday") terminan exactamente a las 23:59:59 del último día, en lugar de a las 00:00 del día siguiente. Es una simplificación intencional de esta vista.
 </Info>
 
 ### Compañía (solo administradores)
@@ -460,19 +469,4 @@ Además de usarlas como filtro, las **etiquetas** (tags) de cada llamada se pued
 
 - Un clic sobre el área de etiquetas de la fila abre un pequeño editor emergente con las etiquetas actuales de esa llamada.
 - Puedes **añadir** una etiqueta nueva escribiendo su nombre (se crea automáticamente si no existe todavía en tu cuenta) o seleccionando una ya existente de la lista sugerida.
-- Puedes **quitar** cualquier etiqueta de la llamada con la ✕ correspondiente, sin afectar al resto de etiquetas de esa fila ni a las de otras llamadas.
-- Los cambios se guardan automáticamente en cuanto añades o quitas una etiqueta, sin necesidad de confirmar ni de recargar la tabla.
-
-<Info>
-  Las etiquetas que crees desde este editor en línea quedan disponibles de inmediato en el filtro de **Etiquetas (Tags)** del panel de filtros, por lo que puedes crear una etiqueta sobre la marcha mientras auditas una llamada y usarla después para encontrar todas las demás llamadas similares.
-</Info>
-
----
-
-## Reproductor de grabaciones y latencia de IA
-
-Al abrir el detalle de una llamada se muestra un modal con el reproductor de la grabación, junto con gráficos de **latencia real de IA** por cada respuesta del agente y el desglose completo de la conversación.
-
-- El **mini gráfico de latencia** (sparkline) disponible como columna en la tabla te permite detectar de un vistazo llamadas con picos de latencia sin necesidad de abrir cada una individualmente.
-- Dentro del modal, un **gráfico de latencia** más detallado muestra la evolución de la latencia a lo largo de toda la llamada, junto con los valores medio y máximo.
-- La cabec
+- Pu

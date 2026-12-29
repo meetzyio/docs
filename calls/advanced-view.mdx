@@ -1,10 +1,10 @@
 ---
 title: "Advanced Calls View"
-description: "Explore the new Calls page with a pinnable column manager, predefined and custom saved views, date/agent/company/tag/evaluation/status filters with chips, suspicious-call detection, an OK/KO review verdict filter, summary cards with inbound/outbound transfer time and real AI latency, inline tag editing, per-call audit notes, per-turn latency detail, admin links to Twilio/ElevenLabs, deep links with pre-applied filters, and Excel exports."
+description: "Explore the new Calls page with a pinnable column manager, predefined and custom saved views, a redesigned date range picker, date/agent/company/tag/evaluation/status filters with chips, suspicious-call detection, an OK/KO review verdict filter, an evaluation result filter, summary cards with inbound/outbound transfer time and real AI latency, inline tag editing, per-call audit notes, per-turn latency detail, admin links to Twilio/ElevenLabs, shareable deep links driven by query parameters, and Excel exports."
 icon: "table-list"
 ---
 
-The **Advanced Calls View** (`/calls-v2`) is the new version of the Calls page, built for teams that need deeper control over how call data is displayed, filtered, and audited. It introduces a fully configurable column manager (including dynamic input/output columns discovered per agent, right-edge pinning, and a recovered **Evaluations** column), a **Views** menu with both predefined and custom saved views, a two-row filter bar covering date range, agents, company, tags, evaluations, call ID, and status, along with a dedicated suspicious-call filter and an OK/KO verdict filter, a set of summary cards covering volume, latency, review progress, and inbound/outbound transfer time, a manual refresh control, an OK/KO review workflow with per-call audit notes, inline tag editing, per-turn latency detail, admin-only links to Twilio and ElevenLabs, shareable deep links that pre-apply filters via query parameters, full or selective Excel exports, pagination controls at both the top and bottom of the table, and a built-in recording player with a real waveform and previous/next navigation between calls.
+The **Advanced Calls View** (`/calls-v2`) is the new version of the Calls page, built for teams that need deeper control over how call data is displayed, filtered, and audited. It introduces a fully configurable column manager (including dynamic input/output columns discovered per agent, right-edge pinning, and a recovered **Evaluations** column), a **Views** menu with both predefined and custom saved views, a two-row filter bar covering a redesigned date range picker, agents, company, tags, evaluations, call ID, and status, along with a dedicated suspicious-call filter and an OK/KO verdict filter, a set of summary cards covering volume, latency, review progress, and inbound/outbound transfer time, a manual refresh control, an OK/KO review workflow with per-call audit notes, inline tag editing, per-turn latency detail, admin-only links to Twilio and ElevenLabs, shareable deep links that pre-apply filters via query parameters, full or selective Excel exports, pagination controls at both the top and bottom of the table, and a built-in recording player with a real waveform and previous/next navigation between calls.
 
 <Info>
 The Advanced Calls View is rolling out alongside the classic Calls page. You can switch between the two at any time using the banner at the top of the page.
@@ -113,7 +113,7 @@ Predefined views can be applied as many times as you like, but they can't be ren
 
 ### Custom saved views
 
-Once you've configured your columns, pins, and filters the way you like, you can save that configuration as a **named view** and switch back to it whenever you need.
+Once you've configured your columns, pins, and filters the way you like, you can save that configuration as a **named view** and switch back to it whenever you need. Saved views remember your column layout, pinning, and filter selections together, so applying one instantly restores an entire working setup instead of just a list of visible columns.
 
 <Steps>
   <Step title="Configure your table">
@@ -140,10 +140,20 @@ The filter bar is organized into two clearly separated rows: a top row holding *
 
 ### Date range
 
-Choose from common presets (Today, Yesterday, Last 7 days, This month, etc.) or define a fully custom start and end date and time.
+The date range control was redesigned to make choosing a range faster, whether you're picking a common preset or defining a fully custom window.
+
+- Clicking the **Date range** field opens a wide dropdown split into two parts side by side: a **two-column grid of presets** on the left (Today, Yesterday, Last 7 days, Last 30 days, This month, Last month, and the shorter "last N minutes/hours" options), and a dedicated **custom range** panel on the right.
+- The two-column preset layout fits every option without the dropdown growing excessively tall, so you can scan and pick a preset in a single glance instead of scrolling through a long vertical list.
+- The custom range panel includes separate **From** and **To** date-and-time inputs, plus a **Done** button to close the picker once you're happy with your selection.
+- Selecting a preset applies it immediately and highlights it in green; switching to a custom range by editing **From** or **To** automatically clears the active preset so the field always reflects exactly what's being applied.
+- The currently applied range — whether a preset's label or a custom "from → to" summary — is always shown on the closed button, so you never have to reopen the picker just to check what's active.
 
 <Info>
 Day-based presets here (such as "Today" or "Last 7 days") end at 23:59:59 of the last day, instead of rolling into 00:00 of the following day.
+</Info>
+
+<Info>
+The picker's dropdown is sized and positioned to avoid overlapping the table header below it, so opening it never hides the column titles you'd otherwise need to see while choosing a range.
 </Info>
 
 ### Company (administrators only)
@@ -214,8 +224,8 @@ Tags work the same way as agents — search, select, and manage them as chips. T
 The **Evaluations** filter lets you narrow the table down using the same evaluation criteria surfaced in the **Evaluations** column, without having to scan every row manually.
 
 - Filter **by name** to isolate calls that were checked against a specific evaluation criterion — for example, only calls evaluated for "asked for consent" or "confirmed appointment date".
-- Filter **by result** to further narrow those calls down to only the ones that **passed**, only the ones that **failed**, or the ones where that evaluation wasn't applicable to the call.
-- Combining a criterion name with a result is the fastest way to answer questions like "which calls failed the identity-verification check this week", instead of opening each call individually to check its evaluations.
+- Filter **by result** to further narrow those calls down to only the ones that **passed**, only the ones that **failed**, or the ones where that evaluation wasn't applicable to the call (**N/A**).
+- The name and result filters are fully combinable: pick a criterion name alone to see every call checked against it regardless of outcome, pick a result alone to see every call that passed (or failed) any evaluation, or combine both to answer questions like "which calls failed the identity-verification check this week", instead of opening each call individually to check its evaluations.
 
 <Info>
 Like Tags, the list of evaluation names offered in this filter is drawn from the evaluations actually recorded across your calls, so it stays in sync as agents' evaluation criteria evolve. For administrators, this catalog is also scoped to the companies currently selected in the **Company** filter.
@@ -322,13 +332,26 @@ Both pagination bars always reflect the same total-row count for your current fi
 
 The Advanced Calls View can be opened with filters already applied, using standard URL query parameters. This makes it easy to share a specific, filtered slice of the table with a teammate, or to link out to it from another part of the platform — a dashboard widget, an alert email, or an external report — without asking the recipient to rebuild the filters by hand.
 
-- Supported query params mirror the filter bar itself, including **date range**, **agent**, **company** (for administrators), **tag**, **evaluation** (name and/or result), **status**, **suspicious calls**, and **review verdict**.
-- Multiple values for a repeatable filter (such as agents, companies, or tags) can be passed together, and are applied as if you had added each one as a chip yourself.
+The following query parameters are supported:
+
+| Parameter | What it does |
+| --- | --- |
+| `agent_id` | Pre-selects one or more agents in the **Agents** filter. |
+| `call_id` | Pre-fills the **Call ID** field to jump straight to a specific call. |
+| `status` | Pre-selects one or more **Status** chips. |
+| `verdict` | Pre-applies the **Review verdict** filter (`ok` or `ko`). |
+| `startDate` / `endDate` | Pre-fills a custom **Date range** using explicit start and end timestamps. |
+| `period` | Pre-selects one of the named **Date range** presets (for example `today` or `last7days`) instead of a custom range. |
+| `fromNumber` | Narrows the table down to calls from a specific caller phone number. |
+
+- Multiple values for a repeatable filter (such as `agent_id` or `status`) can be passed together, and are applied as if you had added each one as a chip yourself.
+- `period` and `startDate`/`endDate` are mutually exclusive ways of pre-applying a date range — use `period` to link to a rolling, always-up-to-date preset (like "last 7 days"), and `startDate`/`endDate` to link to a fixed, specific window.
+- Administrator-only parameters, such as a company filter, are also supported for admin accounts; see the warning below for how they behave for everyone else.
 - Opening a deep link populates the filter bar visibly, so you can see exactly which filters were pre-applied and adjust or clear any of them afterward — a deep link is just a starting point, not a locked-down view.
 - Deep links combine cleanly with your saved views and column layout: the query-param filters are layered on top of whatever columns and pinning you already have configured, rather than replacing them.
 
 <Info>
-Deep links are especially handy for recurring workflows — for example, bookmarking a link that always opens the table filtered to **Suspicious calls** for a specific agent, or sharing a link to a company's **KO**-verdict calls from the last 7 days directly with that company's account manager.
+Deep links are especially handy for recurring workflows — for example, bookmarking a link that always opens the table filtered to **Suspicious calls** for a specific agent, or sharing a link to a company's **KO**-verdict calls from the last 7 days directly with that company's account manager using `verdict=ko&period=last7days`.
 </Info>
 
 <Warning>
