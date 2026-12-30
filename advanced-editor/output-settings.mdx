@@ -283,6 +283,83 @@ Text Mode now provides a rich editing experience with syntax highlighting, brack
 Text Mode is ideal for copying configurations between agents, bulk editing parameters, or importing from external sources.
 </Tip>
 
+## Test Output
+
+Before trusting your output configuration in production, you can validate it against a real conversation using **Test output**, available directly inside the Output Settings panel. It runs your output parameters against the stored transcript of a recent call from this agent and shows you exactly what would be extracted — without saving anything or triggering any webhook or integration.
+
+<Info>
+Test output is completely non-destructive. It never modifies your agent's saved configuration, never persists the comparison, and never fires webhooks or downstream integrations.
+</Info>
+
+### How It Works
+
+<Steps>
+  <Step title="Save Your Agent First">
+    The agent must have been saved at least once. Test output relies on the agent's persisted ID to retrieve its call history, so unsaved new agents will show a prompt to save first.
+  </Step>
+  <Step title="Choose a Call">
+    Click **Choose a call** to load the agent's recent calls. Only calls from the last 30 days that include a stored transcript are listed. Each entry in the dropdown shows the call date, duration, call type, and status so you can pick a representative example.
+  </Step>
+  <Step title="Run the Test">
+    Select a call and click **Run test**. The AI regenerates the output using that call's transcript. This can take up to a minute while the model processes the conversation.
+  </Step>
+  <Step title="Review the Comparison">
+    Once finished, a results table shows what was extracted, along with a short summary of how many fields differ between versions.
+  </Step>
+</Steps>
+
+<Warning>
+If this agent has no calls with a transcript in the last 30 days, Test Output will let you know there's nothing available yet. Make a test call to the agent first, or wait for real production calls before using this feature.
+</Warning>
+
+### Reading the Comparison Table
+
+Every test run evaluates the same call transcript against **two configurations** at once:
+
+| Version | What it represents |
+|---------|--------------------|
+| **In production** | The output parameters currently saved and live on this agent |
+| **In the editor** | The output parameters as they currently exist in your unsaved draft, including any pending or uncommitted changes |
+
+- If your draft is **identical** to the saved production configuration, the **In the editor** column is hidden and the summary simply states that the editor version matches production.
+- If your draft **differs**, both columns are shown side by side, and rows whose value changed between production and the draft are visually highlighted.
+- A summary line at the top tells you at a glance how many fields change — for example, *"3 fields change with the editor version"* — or confirms there is no difference for this particular call.
+
+<Tip>
+Use Test Output right after accepting AI Copilot suggestions for your output parameters, or after manually editing parameters in Text Mode. It's the fastest way to confirm your changes extract correctly before saving and going live.
+</Tip>
+
+### When Output Parameters Are Missing
+
+Test Output also protects you from silently comparing against an empty configuration. If either side of the comparison has no output parameters configured at all, a dedicated warning appears instead of (or alongside) the results table:
+
+<Tabs>
+  <Tab title="Production has no parameters">
+    If the currently saved, live configuration has no output parameters defined, you'll see:
+
+    > "The production configuration has no output parameters, so it generates no output."
+
+    This usually means output extraction was never configured for this agent, or the parameters were recently removed and saved.
+  </Tab>
+  <Tab title="Editor draft has no parameters">
+    If your current unsaved draft has no output parameters, you'll see:
+
+    > "The editor version has no output parameters, so it would generate no output."
+
+    This acts as a safety check — it warns you *before* saving that you are about to remove all output extraction for this agent.
+  </Tab>
+</Tabs>
+
+<Warning>
+These two warnings are independent and can appear together. If neither side has output parameters configured, you'll see both messages and the comparison table will have no rows to display.
+</Warning>
+
+### Important Notes
+
+- The test always runs against the **stored transcript** of the call you selected — it does not place a new call or re-run the conversation live.
+- Output extraction is performed by an AI model, so running the test multiple times on the same call can produce slightly different results for free-text fields, even with an unchanged configuration.
+- No data from a Test Output run is ever saved to the agent, and no webhook or external integration is called as a result of running it.
+
 ## AI-Enhanced Output Enrichment
 
 The AI Copilot now provides intelligent enrichment recommendations based on your agent's specific use case.
@@ -431,7 +508,7 @@ Write clear, specific descriptions for output parameters and success criteria. T
 5. **Be Specific in Descriptions** - "Customer's budget range in USD" vs "budget"
 6. **Choose Appropriate Types** - Boolean for yes/no, number for quantities, string for text
 7. **Optimize Enrichment** - Enable only necessary enrichment fields based on AI recommendations
-8. **Test in Playground** - Verify parameter extraction and success evaluation accuracy before deploying
+8. **Test in the Playground and with Test Output** - Verify parameter extraction and success evaluation accuracy against real calls before deploying
 9. **Secure Webhooks** - Use authentication for sensitive data transmission
 10. **Monitor Performance** - Review extraction accuracy and adjust descriptions as needed
 
@@ -448,7 +525,7 @@ Write clear, specific descriptions for output parameters and success criteria. T
     Modify AI-generated descriptions to match your exact requirements.
   </Step>
   <Step title="Test Integration">
-    Verify that suggested parameters work with your downstream systems.
+    Verify that suggested parameters work with your downstream systems, using Test Output against a real call before saving.
   </Step>
 </Steps>
 

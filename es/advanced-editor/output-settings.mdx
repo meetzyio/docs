@@ -336,6 +336,81 @@ Envía resultados de llamadas a tus sistemas externos automáticamente.
 El campo `success` en el payload refleja el resultado de evaluar los criterios que definiste en el toggle de Success. Si no configuraste criterios personalizados, se usará la evaluación genérica del objetivo del agente.
 </Info>
 
+## Prueba de Salida contra Llamadas Reales
+
+Antes de guardar cambios en tu configuración de salida, puedes comprobar cómo se comportarían usando una llamada real ya registrada por tu agente. Esta herramienta ejecuta la extracción de datos sobre el transcript guardado de esa llamada y compara dos resultados lado a lado:
+
+- **En producción**: el output que se generaría con la configuración actualmente guardada del agente.
+- **En el editor**: el output que se generaría con los cambios que tienes sin guardar en el editor.
+
+<Info>
+La prueba no guarda ningún cambio en tu agente ni dispara webhooks o integraciones. Es completamente segura de ejecutar las veces que necesites.
+</Info>
+
+<Warning>
+Esta función requiere que el agente ya esté guardado al menos una vez. Si estás creando un agente nuevo, guarda primero antes de poder probar su salida.
+</Warning>
+
+### Seleccionar una Llamada
+
+<Steps>
+  <Step title="Abrir el selector de llamadas">
+    En la sección "Test output" de Configuración de Salida, haz clic en el botón **"Choose a call"**.
+  </Step>
+  <Step title="Cargar llamadas disponibles">
+    El sistema buscará llamadas de este agente que tengan transcript disponible dentro de los últimos 30 días. Mientras se cargan, el botón mostrará "Loading calls…".
+  </Step>
+  <Step title="Elegir la llamada a probar">
+    Se mostrará un desplegable con cada llamada identificada por su fecha y hora, duración, tipo (inbound/outbound) y estado final. Selecciona la que quieras usar como base de la prueba.
+  </Step>
+</Steps>
+
+<Info>
+Si tu agente no tiene llamadas con transcript en los últimos 30 días, verás un mensaje indicando que no hay llamadas disponibles para probar.
+</Info>
+
+### Ejecutar la Prueba
+
+<Steps>
+  <Step title="Lanzar el test">
+    Con una llamada seleccionada, haz clic en **"Run test"**. El botón mostrará "Running…" mientras se procesa.
+  </Step>
+  <Step title="Esperar la generación">
+    El sistema ejecuta la extracción de datos usando el modelo de IA tanto para la configuración guardada como para la del editor (si hay cambios sin guardar). Este proceso puede tardar hasta un minuto.
+  </Step>
+  <Step title="Revisar el resultado">
+    Una vez finalizado, se mostrará una tabla comparativa con los campos extraídos y sus valores en cada versión.
+  </Step>
+</Steps>
+
+### Leer la Comparación
+
+La tabla de resultados incluye las siguientes columnas:
+
+| Columna | Descripción |
+|---------|-------------|
+| **Field** | Nombre del parámetro o campo de enriquecimiento extraído |
+| **In production** | Valor obtenido usando la configuración actualmente guardada del agente |
+| **In the editor** | Valor obtenido usando los cambios sin guardar del editor (solo aparece si hay diferencias respecto a la versión guardada) |
+
+<Info>
+Las filas donde el valor cambia entre producción y el editor se resaltan en color ámbar, para que puedas identificar rápidamente el impacto de tus modificaciones.
+</Info>
+
+Encima de la tabla verás un resumen con uno de estos mensajes:
+
+- **"The editor version gives the same output as production for this call"**: no hay diferencias entre ambas configuraciones.
+- **"X fields change with the editor version"**: indica cuántos campos tendrían un valor distinto si guardaras los cambios actuales.
+- **"The editor version matches production: this is the production output"**: se muestra cuando no tienes cambios pendientes en el editor, por lo que solo se calcula un resultado.
+
+<Warning>
+Si la configuración guardada o la del editor no tienen parámetros de salida definidos, verás un aviso indicando que esa versión no generará ningún output.
+</Warning>
+
+<Info>
+El output es generado por un modelo de IA, por lo que ejecutar la prueba varias veces sobre la misma llamada puede producir pequeñas variaciones en los valores extraídos. La prueba siempre utiliza el transcript ya guardado de la llamada seleccionada, no una llamada en vivo.
+</Info>
+
 ## Flujo de Trabajo con Copilot
 
 El Copilot ofrece asistencia inteligente mejorada para configurar parámetros de salida y enriquecimiento:
@@ -403,6 +478,11 @@ Una configuración de salida mal diseñada puede resultar en datos incompletos o
    - Refina las propuestas según tu contexto
    - Itera basándote en resultados reales
    - Revisa cuidadosamente los criterios de éxito sugeridos antes de aceptarlos
+
+4. **Validación antes de Guardar**
+   - Usa la Prueba de Salida contra una llamada real antes de confirmar cambios importantes
+   - Compara el resultado en producción contra el del editor para anticipar el impacto
+   - Repite la prueba con distintas llamadas para validar la robustez de tus descripciones y criterios
 
 ### Optimización de Descripciones
 
@@ -505,7 +585,7 @@ Siempre usa autenticación segura para webhooks que manejan datos sensibles.
     Mejora las descripciones de parámetros problemáticos y ajusta los criterios de éxito si el campo `success` no refleja la realidad.
   </Step>
   <Step title="Iterar y Mejorar">
-    Ajusta la configuración basándote en resultados reales.
+    Ajusta la configuración basándote en resultados reales, apoyándote en la Prueba de Salida para validar cada iteración antes de guardar.
   </Step>
 </Steps>
 
@@ -573,6 +653,12 @@ Siempre usa autenticación segura para webhooks que manejan datos sensibles.
 - Verifica la URL del endpoint
 - Confirma la autenticación
 - Revisa logs del servidor receptor
+
+**Problema**: La Prueba de Salida no encuentra llamadas disponibles
+**Solución**:
+- Verifica que el agente haya recibido llamadas en los últimos 30 días
+- Confirma que esas llamadas tengan un transcript guardado
+- Prueba con un agente que tenga historial de llamadas más reciente
 
 ## Siguientes Pasos
 
