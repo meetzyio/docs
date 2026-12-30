@@ -1,10 +1,10 @@
 ---
 title: "Advanced Calls View"
-description: "Explore the new Calls page with a pinnable column manager, predefined and custom saved views, a redesigned date range picker, date/agent/company/tag/evaluation/status filters with chips, suspicious-call detection, an OK/KO review verdict filter, an evaluation result filter, summary cards with inbound/outbound transfer time and real AI latency, inline tag editing, per-call audit notes, per-turn latency detail, admin links to Twilio/ElevenLabs, shareable deep links driven by query parameters, and Excel exports."
+description: "Explore the new Calls page with a pinnable column manager that can anchor columns to the right edge, predefined and custom saved views, a redesigned date range picker, date/agent/company/tag/evaluation/status filters with chips, suspicious-call detection, an OK/KO review verdict filter, an evaluation filter by name and result, summary cards with inbound/outbound transfer time and real AI latency, inline tag editing, per-call audit notes with a versioned history, per-turn latency detail, admin links to Twilio/ElevenLabs, shareable deep links driven by query parameters, and Excel exports."
 icon: "table-list"
 ---
 
-The **Advanced Calls View** (`/calls-v2`) is the new version of the Calls page, built for teams that need deeper control over how call data is displayed, filtered, and audited. It introduces a fully configurable column manager (including dynamic input/output columns discovered per agent, right-edge pinning, and a recovered **Evaluations** column), a **Views** menu with both predefined and custom saved views, a two-row filter bar covering a redesigned date range picker, agents, company, tags, evaluations, call ID, and status, along with a dedicated suspicious-call filter and an OK/KO verdict filter, a set of summary cards covering volume, latency, review progress, and inbound/outbound transfer time, a manual refresh control, an OK/KO review workflow with per-call audit notes, inline tag editing, per-turn latency detail, admin-only links to Twilio and ElevenLabs, shareable deep links that pre-apply filters via query parameters, full or selective Excel exports, pagination controls at both the top and bottom of the table, and a built-in recording player with a real waveform and previous/next navigation between calls.
+The **Advanced Calls View** (`/calls-v2`) is the new version of the Calls page, built for teams that need deeper control over how call data is displayed, filtered, and audited. It introduces a fully configurable column manager (including dynamic input/output columns discovered per agent, right-edge pinning, and a recovered **Evaluations** column), a **Views** menu with both predefined and custom saved views, a two-row filter bar covering a redesigned date range picker, agents, company, tags, evaluations (by name and result), call ID, and status, along with a dedicated suspicious-call filter and an OK/KO verdict filter, a set of summary cards covering volume, latency, review progress, and inbound/outbound transfer time, a manual refresh control, an OK/KO review workflow with per-call audit notes and a full version history of who changed each verdict and when, inline tag editing, per-turn latency detail, admin-only links to Twilio and ElevenLabs, shareable deep links that pre-apply filters via query parameters, full or selective Excel exports, pagination controls at both the top and bottom of the table, and a built-in recording player with a real waveform and previous/next navigation between calls.
 
 <Info>
 The Advanced Calls View is rolling out alongside the classic Calls page. You can switch between the two at any time using the banner at the top of the page.
@@ -58,6 +58,10 @@ Unlike the classic Calls page, the Advanced Calls View lets you fully customize 
 
 <Info>
 Both discovery panels scroll independently of the field search box and the toggle buttons above them, so you can search or switch between input and output while keeping your place in a long list of agent groups.
+</Info>
+
+<Info>
+Pinning to the right edge is especially useful for review-heavy workflows: keep **Reviewed**, **Tags**, and a key evaluation or output column permanently visible on the right while you scroll through every other field to the left, without ever losing sight of the fields you check on every single call.
 </Info>
 
 <Warning>
@@ -158,7 +162,7 @@ The picker's dropdown is sized and positioned to avoid overlapping the table hea
 
 ### Company (administrators only)
 
-Meetzy administrator accounts get an extra **Company** filter, placed right next to **Date range** at the start of the filter bar. It lets you select one or several accounts at once, so you can audit calls across multiple companies from a single table instead of switching accounts one by one.
+Meetzy administrator accounts get an extra **Company** filter, placed right next to **Date range** at the start of the filter bar. It lets you select one or several accounts at once, so you can audit calls across multiple companies — and, within them, multiple clients — from a single table instead of switching accounts one by one.
 
 <Steps>
   <Step title="Open the filter">
@@ -192,6 +196,10 @@ Selecting a company also narrows down what the rest of the filter bar can offer 
 
 <Info>
 The Company filter reads from the same `playbook_company` data already shown by the optional **Company** column, so the two stay consistent with each other.
+</Info>
+
+<Info>
+Where an admin account manages several end clients under a single Meetzy company, the client's own name — not just the parent company — is also searchable and selectable from this filter, so you can scope the table down to one specific client's calls without first narrowing by company.
 </Info>
 
 <Warning>
@@ -229,6 +237,10 @@ The **Evaluations** filter lets you narrow the table down using the same evaluat
 
 <Info>
 Like Tags, the list of evaluation names offered in this filter is drawn from the evaluations actually recorded across your calls, so it stays in sync as agents' evaluation criteria evolve. For administrators, this catalog is also scoped to the companies currently selected in the **Company** filter.
+</Info>
+
+<Info>
+Name and result are two independent controls inside the same filter, so you're never forced to pick a name just to filter by result (or vice versa) — pick either one on its own, or both together for the most specific slice of calls.
 </Info>
 
 ### Call ID
@@ -285,14 +297,14 @@ The cards include:
 - **Average latency** — the real AI response latency averaged across matching calls, computed from actual turn-by-turn response times rather than an estimate, useful for spotting whether your agents are responding promptly overall.
 - **Average duration** — how long matching calls last on average, handy for comparing campaigns or agents against each other.
 - **Reviewed** — how many of the matching calls already have a review recorded, so you can track audit progress for a given segment at a glance.
-- **Transfer time** — a dedicated card that splits total transfer time into **inbound** and **outbound** totals side by side, so you can see how much time each direction is costing you at a glance, without adding two separate cards to the row.
+- **Transfer time** — a dedicated card that splits total transfer time into **inbound** and **outbound seconds** shown side by side, so you can see at a glance how much time each direction is costing you, without adding two separate cards to the row or doing the math yourself.
 
 <Info>
 Because these cards respect your active filters, you can combine them with the **Agents**, **Company**, **Tags**, **Evaluations**, or **Status** filters to check, for example, the average latency for a single agent, or the reviewed count for only the calls tagged as escalations.
 </Info>
 
 <Info>
-The transfer time card only accounts for time spent in the transferred portion of a call, and reports inbound and outbound totals separately since the two typically have very different transfer patterns and costs. It's calculated server-side across the full filtered date range, so the numbers stay accurate even when you're only looking at a page of 50 or 100 loaded calls.
+The transfer time card only accounts for time spent in the transferred portion of a call, and reports inbound and outbound seconds separately since the two typically have very different transfer patterns and costs — a campaign heavy on outbound-to-human escalations, for example, usually looks very different from one dominated by inbound transfers. It's calculated server-side across the full filtered date range, so the numbers stay accurate even when you're only looking at a page of 50 or 100 loaded calls.
 </Info>
 
 ## Refreshing the table
@@ -343,19 +355,24 @@ The following query parameters are supported:
 | `startDate` / `endDate` | Pre-fills a custom **Date range** using explicit start and end timestamps. |
 | `period` | Pre-selects one of the named **Date range** presets (for example `today` or `last7days`) instead of a custom range. |
 | `fromNumber` | Narrows the table down to calls from a specific caller phone number. |
+| `company_id` | Pre-selects one or more companies (and, where applicable, clients) in the **Company** filter. Administrator accounts only. |
+| `tag` | Pre-selects one or more tags in the **Tags** filter. |
+| `evaluation_name` | Pre-fills the **Evaluations** filter with a specific evaluation criterion by name. |
+| `evaluation_result` | Pre-fills the **Evaluations** filter's result (`passed`, `failed`, or `na`). |
 
-- Multiple values for a repeatable filter (such as `agent_id` or `status`) can be passed together, and are applied as if you had added each one as a chip yourself.
+- Multiple values for a repeatable filter (such as `agent_id`, `status`, `tag`, or `company_id`) can be passed together, and are applied as if you had added each one as a chip yourself.
 - `period` and `startDate`/`endDate` are mutually exclusive ways of pre-applying a date range — use `period` to link to a rolling, always-up-to-date preset (like "last 7 days"), and `startDate`/`endDate` to link to a fixed, specific window.
-- Administrator-only parameters, such as a company filter, are also supported for admin accounts; see the warning below for how they behave for everyone else.
+- `evaluation_name` and `evaluation_result` can be used independently or together, exactly like their corresponding filter controls — link to every call checked against a criterion, every call with a given result, or the intersection of both.
+- `company_id` is also supported for admin accounts; see the warning below for how it behaves for everyone else.
 - Opening a deep link populates the filter bar visibly, so you can see exactly which filters were pre-applied and adjust or clear any of them afterward — a deep link is just a starting point, not a locked-down view.
 - Deep links combine cleanly with your saved views and column layout: the query-param filters are layered on top of whatever columns and pinning you already have configured, rather than replacing them.
 
 <Info>
-Deep links are especially handy for recurring workflows — for example, bookmarking a link that always opens the table filtered to **Suspicious calls** for a specific agent, or sharing a link to a company's **KO**-verdict calls from the last 7 days directly with that company's account manager using `verdict=ko&period=last7days`.
+Deep links are especially handy for recurring workflows — for example, bookmarking a link that always opens the table filtered to **Suspicious calls** for a specific agent, sharing a link to a company's **KO**-verdict calls from the last 7 days directly with that company's account manager using `verdict=ko&period=last7days`, or linking a client to the exact set of calls that failed a given evaluation using `evaluation_name=...&evaluation_result=failed`.
 </Info>
 
 <Warning>
-Query params that reference an agent, company, or tag you don't have access to are simply ignored rather than causing an error, so a mistyped or stale deep link degrades gracefully back to an unfiltered (or partially filtered) view instead of failing to load. A **company** query param is also silently ignored for non-administrator accounts, since they don't have the Company filter available.
+Query params that reference an agent, company, client, or tag you don't have access to are simply ignored rather than causing an error, so a mistyped or stale deep link degrades gracefully back to an unfiltered (or partially filtered) view instead of failing to load. The `company_id` query param is also silently ignored for non-administrator accounts, since they don't have the Company filter available.
 </Warning>
 
 ## Review and audit workflow
@@ -387,6 +404,23 @@ This review workflow is especially useful when combined with the **Suspicious ca
 
 <Info>
 This same reviewed toggle, OK/KO verdict, and note editor are also available directly inside the recording player modal, so you can record your audit verdict right after listening to a call without switching back to the table.
+</Info>
+
+### Review history
+
+Every change to a call's review note or verdict is now kept as a **versioned history**, instead of only the latest state being visible — so when several teammates audit the same account, nobody has to guess who overturned a previous verdict or why.
+
+- Open a call's review note editor and look for the **History** indicator to see the full timeline of changes recorded for that call.
+- Each entry in the history shows **who** made the change, **when** it was made, and what the note and verdict looked like **at that point in time** — not just a single "last edited by" line.
+- This covers every edit, not only the first and the latest: if a call was marked **KO** by one reviewer, then revisited and switched to **OK** by a second reviewer, then annotated again by a manager, all three steps remain visible in order.
+- The current note and verdict shown on the row and in the player modal are always simply the latest entry in this same history — there's nothing separate to keep in sync.
+
+<Info>
+Review history is particularly useful for disputed or escalated calls, where it matters whether a KO verdict was overturned after a second listen, and by whom — instead of relying on a Slack message or a separate spreadsheet to track who changed what.
+</Info>
+
+<Info>
+History is recorded automatically every time the reviewed toggle, verdict, or note is saved — there's no separate action required to start tracking changes on a call.
 </Info>
 
 ## Inline tag editing
@@ -479,7 +513,7 @@ Keyboard shortcuts for navigating between calls are disabled automatically while
 </Info>
 
 <Info>
-The player modal also includes the same **Reviewed**/**OK**/**KO** review controls, per-call audit note, and per-turn latency detail found in the table, plus inline tag management — so you can complete most of a review session, including moving on to the next call, without ever leaving the recording view.
+The player modal also includes the same **Reviewed**/**OK**/**KO** review controls, per-call audit note, its versioned history, per-turn latency detail found in the table, plus inline tag management — so you can complete most of a review session, including moving on to the next call, without ever leaving the recording view.
 </Info>
 
 ## Exporting to Excel

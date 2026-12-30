@@ -1,10 +1,10 @@
 ---
 title: "Vista avanzada de Llamadas"
-description: "Descubre la nueva vista mejorada de Llamadas con columnas configurables y fijadas, la columna Evaluations, columnas dinámicas de entrada/salida agrupadas por agente con buscador, vistas predefinidas y guardadas, modo en vivo con actualización manual, filtros avanzados (compañía, etiquetas, el estado Silencio, resultado de evaluación, llamadas sospechosas y el veredicto de auditoría OK/KO), tarjetas de resumen con desglose de transferencias entrantes/salientes, revisión con veredicto de auditoría y notas, edición de tags en línea, reproductor con navegación entre llamadas y enlaces directos (deep links) con filtros predefinidos"
+description: "Descubre la nueva vista mejorada de Llamadas con columnas configurables y fijadas, la columna Evaluations, columnas dinámicas de entrada/salida agrupadas por agente con buscador, vistas predefinidas y guardadas, modo en vivo con actualización manual, filtros avanzados (compañía, etiquetas, el estado Silencio, resultado de evaluación, llamadas sospechosas y el veredicto de auditoría OK/KO), tarjetas de resumen con desglose de transferencias entrantes/salientes, revisión con veredicto de auditoría, notas e historial de revisión, edición de tags en línea, reproductor con navegación entre llamadas y enlaces directos (deep links) con filtros predefinidos"
 icon: "table-list"
 ---
 
-La nueva vista de **Llamadas** (`/calls-v2`) reemplaza a la vista clásica con una experiencia mucho más flexible: columnas configurables, la columna **Evaluations**, **columnas dinámicas** descubiertas automáticamente y agrupadas por agente, un **buscador de campos** dentro del propio gestor de columnas, **columnas fijadas** (incluyendo una columna de enlaces solo para administradores), **vistas predefinidas y guardadas**, filtros avanzados —fecha, **compañía** (para administradores), agentes, **etiquetas**, estado (incluido el nuevo estado **Silencio**), **resultado de evaluación**, **veredicto de auditoría (OK / KO)** y un filtro rápido de llamadas sospechosas—, tarjetas de resumen con desglose de tiempos de transferencia **entrante y saliente**, revisión con veredicto y notas de auditoría, edición de etiquetas en línea, **actualización en vivo** de la tabla mediante el modo **Live** (con un botón de **refresco manual** para actualizar la tabla al instante sin activarlo), métricas reales de latencia de IA por cada llamada y soporte de **enlaces directos (deep links)** que permiten abrir la vista con filtros ya aplicados.
+La nueva vista de **Llamadas** (`/calls-v2`) reemplaza a la vista clásica con una experiencia mucho más flexible: columnas configurables, la columna **Evaluations**, **columnas dinámicas** descubiertas automáticamente y agrupadas por agente, un **buscador de campos** dentro del propio gestor de columnas, **columnas fijadas** (incluyendo una columna de enlaces solo para administradores), **vistas predefinidas y guardadas**, filtros avanzados —fecha, **compañía** (para administradores), agentes, **etiquetas**, estado (incluido el nuevo estado **Silencio**), **resultado de evaluación**, **veredicto de auditoría (OK / KO)** y un filtro rápido de llamadas sospechosas—, tarjetas de resumen con desglose de tiempos de transferencia **entrante y saliente**, revisión con veredicto y notas de auditoría junto a un **historial de revisión** por llamada, edición de etiquetas en línea, **actualización en vivo** de la tabla mediante el modo **Live** (con un botón de **refresco manual** para actualizar la tabla al instante sin activarlo), métricas reales de latencia de IA por cada llamada y soporte de **enlaces directos (deep links)** que permiten abrir la vista con filtros ya aplicados.
 
 <Info>
   Si algo no funciona como esperabas en esta nueva vista, puedes volver a la vista clásica en cualquier momento haciendo clic en **"Switch back to the classic view"** en el subtítulo superior. El enlace te lleva a `/calls-old`, donde encontrarás la experiencia anterior intacta mientras te familiarizas con la nueva.
@@ -22,7 +22,7 @@ La nueva vista de **Llamadas** (`/calls-v2`) reemplaza a la vista clásica con u
 - Filtros avanzados de fecha, **compañía** (solo administradores), agentes, **etiquetas**, estado (incluyendo el nuevo estado **Silencio**), **resultado de evaluación**, **veredicto de auditoría (OK / KO)** y búsqueda de texto, reorganizados en un panel más claro
 - Un filtro rápido de **llamadas sospechosas** para auditar primero lo más crítico
 - Exportación a Excel, ya sea de todas las llamadas filtradas o solo de tu selección
-- Estado **Revisado**, **veredicto de auditoría (OK / KO)** y notas por llamada, con guardado automático
+- Estado **Revisado**, **veredicto de auditoría (OK / KO)** y notas por llamada, con guardado automático, junto a un **historial de revisión** que registra quién cambió qué y cuándo
 - **Edición de etiquetas en línea**, para añadir o quitar tags sin salir de la vista de llamadas
 - **Actualización en vivo** de la tabla mediante el modo **Live**, con indicador visual de llamadas nuevas, más un botón de **refresco manual** para forzar una actualización puntual en cualquier momento
 - Gráficos de latencia real de IA y reproductor de grabaciones integrado, con **navegación anterior/siguiente entre llamadas consecutivas** directamente desde la cabecera del modal, y desglose detallado de cada respuesta
@@ -429,44 +429,4 @@ Puedes activar o desactivar el fijado de cualquier columna desde el icono de **c
 </Info>
 
 <Info>
-  **Call ID** y **Links** (para administradores) no forman parte de este grupo de columnas fijadas: en lugar de quedar ancladas al borde derecho, encabezan la tabla por la izquierda como columnas de arranque siempre visibles al abrir la vista. Puedes reordenarlas u ocultarlas como cualquier otra columna, pero no aparecerán agrupadas junto a Reviewed o Actions.
-</Info>
-
-### Columna de enlaces (solo administradores)
-
-<Info>
-  Si tu usuario tiene permisos de administrador, verás una columna adicional llamada **Links**, situada como la primera columna de la tabla, incluso antes de **Call ID**. Esta columna te ofrece accesos directos equivalentes a los "puntos" de acceso rápido de la vista clásica (por ejemplo, hacia Twilio o ElevenLabs), pensados para depuración interna.
-
-  Esta columna nunca aparece para usuarios que no son administradores, ni siquiera momentáneamente mientras se confirma el estado de administrador: solo se añade a la tabla una vez que Meetzy verifica que tu cuenta tiene ese permiso.
-</Info>
-
-<Info>
-  Colocar **Links** como primera columna, en lugar de fijarla al borde derecho junto a Reviewed y Actions, te da un acceso de administración inmediato nada más abrir la tabla, sin tener que desplazarte horizontalmente. Si prefieres otra posición, puedes reordenarla libremente desde el gestor de columnas como cualquier otra columna.
-</Info>
-
-### Selección múltiple
-
-Selecciona filas individuales para habilitar acciones en lote, como la exportación de selección mencionada anteriormente. El contador junto al botón **Export selection** te confirma en todo momento cuántas filas tienes seleccionadas.
-
-### Estado "Revisado", veredicto de auditoría y notas
-
-Cada fila permite marcar una llamada como **revisada**, asignarle un **veredicto de auditoría** y añadir una nota asociada mediante un pequeño editor emergente.
-
-- El checkbox **Reviewed** marca (o desmarca) la llamada como revisada.
-- Junto a él, dos botones de veredicto te permiten clasificar la llamada como **OK** o **KO**. Al asignar cualquiera de los dos, la llamada se marca automáticamente como revisada. Haz clic de nuevo sobre el mismo veredicto para quitarlo sin necesidad de desmarcar la revisión.
-- Al desmarcar el checkbox **Reviewed**, el veredicto asociado también se limpia automáticamente, para evitar que quede un veredicto "huérfano" sobre una llamada que ya no está marcada como revisada.
-- La nota de auditoría se guarda automáticamente (con un breve retraso tras dejar de escribir), en un editor emergente que solo permite tener uno abierto a la vez, para mantener la tabla ordenada mientras auditas varias llamadas seguidas.
-
-<Info>
-  El veredicto **OK / KO** está pensado como una clasificación binaria y rápida de auditoría, complementaria a la nota de texto libre: úsalo para marcar de un vistazo si una llamada cumplió (OK) o no cumplió (KO) el criterio que estás auditando, y reserva la nota para explicar el motivo o añadir contexto adicional. Recuerda que puedes usar el filtro de **veredicto de auditoría** del panel de filtros para volver a encontrar rápidamente todas las llamadas con un veredicto concreto.
-</Info>
-
-Tanto el estado revisado como el veredicto y la nota se incluyen en la exportación de selección, lo que facilita compartir el resultado de una auditoría con el resto del equipo.
-
-### Edición de etiquetas en línea
-
-Además de usarlas como filtro, las **etiquetas** (tags) de cada llamada se pueden editar directamente desde la propia fila de la tabla, sin necesidad de abrir el detalle de la llamada:
-
-- Un clic sobre el área de etiquetas de la fila abre un pequeño editor emergente con las etiquetas actuales de esa llamada.
-- Puedes **añadir** una etiqueta nueva escribiendo su nombre (se crea automáticamente si no existe todavía en tu cuenta) o seleccionando una ya existente de la lista sugerida.
-- Pu
+  **Call ID** y **Links** (para administradores) no forman parte de este grupo de columnas fijadas: en lugar de quedar ancladas al borde derecho, encabezan la tabla por la izquierda como columnas de arranque siempre visibles al abrir la vista. Puedes reordenarl
