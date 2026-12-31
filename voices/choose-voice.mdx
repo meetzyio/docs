@@ -85,6 +85,45 @@ Test voices with your own text:
 Use a sample greeting or common phrase from your use case to get an accurate preview of how the voice will sound.
 </Tip>
 
+## Using Expressive Tags (v3 Model)
+
+When you select the **v3 expressive** model in the testing bench, you can enrich your test text with expressive tags like `[laughs]`, `[whispers]`, `[sighs]`, `[excited]`, `[curious]`, `[sarcastic]`, or `[slow]`. These tags tell the voice engine to add natural emotional inflection at that point in the speech.
+
+Each tag is shown as a clickable chip above the test text field. To help you avoid accidentally inserting the same tag multiple times, every chip now displays a small **usage indicator**:
+
+| Indicator | Meaning |
+|-----------|---------|
+| ✓ | The tag already appears once in your test text |
+| ×N | The tag already appears **N** times in your test text (for example, `×2` means it's used twice) |
+| No badge | The tag is not yet present in the text |
+
+<Steps>
+  <Step title="Write Your Test Text">
+    Type the text you want to preview in the test text area.
+  </Step>
+  <Step title="Check Existing Tags">
+    Glance at the chip row — any tag already used in your text shows its usage count directly on the chip.
+  </Step>
+  <Step title="Hover for Details">
+    Hover over a chip to see a tooltip confirming how many times that tag is already present and reminding you that clicking it will insert another instance at the cursor position.
+  </Step>
+  <Step title="Click to Insert">
+    Click a chip to add that tag at your cursor position. The usage indicator updates immediately to reflect the new count.
+  </Step>
+</Steps>
+
+<Info>
+The usage indicator is purely informational — it does not prevent you from adding a tag multiple times. It's there to help you keep your test text clean and avoid unintentional repetition.
+</Info>
+
+<Tip>
+If you're aiming for a subtle, natural result, try to avoid stacking the same tag many times in a short passage. A single well-placed `[laughs]` or `[whispers]` usually sounds more realistic than several repeated instances, which the ×N indicator makes easy to spot at a glance.
+</Tip>
+
+<Warning>
+Expressive tags only work with the **v3 expressive** model. If you switch to the **Flash fast** model, the tag chips become disabled since they have no effect on that model's output.
+</Warning>
+
 ## Voice Settings
 
 Fine-tune voice characteristics using the settings panel:
@@ -204,6 +243,9 @@ Using a voice with a language it doesn't support will result in poor quality or 
   </Accordion>
   <Accordion title="Test with Real Content" icon="flask">
     Generate custom audio using actual phrases from your scripts to hear how the voice handles your specific content.
+  </Accordion>
+  <Accordion title="Use Expressive Tags Sparingly" icon="face-smile">
+    When testing with the v3 model, keep an eye on the ✓ / ×N indicators on each tag chip to avoid overusing the same emotional cue in a single passage.
   </Accordion>
   <Accordion title="Check Language Quality" icon="language">
     If using non-English languages, test pronunciation of common terms and names.

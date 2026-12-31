@@ -85,6 +85,28 @@ Prueba voces con tu propio texto:
 Usa un saludo de ejemplo o frase común de tu caso de uso para obtener una previsualización precisa de cómo sonará la voz.
 </Tip>
 
+### Etiquetas Expresivas (Modelo v3)
+
+Cuando trabajas con el modelo **v3**, el banco de pruebas te permite insertar etiquetas expresivas como `[laughs]`, `[whispers]` o `[curious]` directamente en el texto de prueba. Cada etiqueta se muestra como un chip (botón con forma de pastilla) que puedes insertar en la posición actual del cursor.
+
+Para ayudarte a no duplicar etiquetas por accidente, cada chip refleja en tiempo real cuántas veces esa etiqueta ya aparece en tu texto de prueba:
+
+- **Sin marca:** la etiqueta todavía no se ha usado en el texto.
+- **Con marca visual (✓):** la etiqueta aparece exactamente una vez en el texto.
+- **Con contador (×2, ×3, ...):** la etiqueta aparece varias veces en el texto.
+
+<Info>
+Pasa el cursor sobre un chip resaltado para ver un tooltip con el detalle, por ejemplo: *"Curious, ya está en el texto 2 veces"*. Si la etiqueta todavía no se ha usado, el tooltip simplemente muestra la etiqueta en sí.
+</Info>
+
+<Tip>
+Puedes hacer clic en un chip aunque ya esté marcado como usado: esto inserta otra copia de la etiqueta en la posición actual del cursor, útil cuando quieres repetir una expresión en distintas partes del texto.
+</Tip>
+
+<Warning>
+Las etiquetas expresivas solo funcionan con el modelo **v3**. Si cambias al modelo **Flash (fast)**, los chips se deshabilitan automáticamente ya que ese modelo prioriza la latencia mínima y no procesa estas marcas.
+</Warning>
+
 ## Configuración de Voz
 
 Ajusta las características de voz usando el panel de configuración:
@@ -210,6 +232,9 @@ Usar una voz con un idioma que no soporta resultará en baja calidad o pronuncia
   </Accordion>
   <Accordion title="Ajusta Configuración" icon="sliders">
     Ajusta velocidad y naturalidad para coincidir con tu caso de uso. Las llamadas de soporte podrían beneficiarse de habla más lenta y clara.
+  </Accordion>
+  <Accordion title="Evita Repetir Etiquetas sin Querer" icon="tags">
+    Fíjate en el contador de cada chip de etiqueta expresiva antes de insertarla de nuevo. Repetir la misma etiqueta demasiadas veces en un texto corto puede sonar poco natural.
   </Accordion>
 </AccordionGroup>
 
