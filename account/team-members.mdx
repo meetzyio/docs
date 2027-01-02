@@ -36,17 +36,17 @@ The members list displays:
 | 👤 **Avatar** | Profile picture or initial, with a status dot (green = active, gray = invite pending) |
 | **Name** | Member's full name and job title |
 | **Role badge** | **Admin** or **Member**, shown next to the name |
-| **Permission profile badge** | For **Member** accounts, shows the assigned permission profile (e.g. *Sales Rep*, *Support*). Only appears on accounts that have permission profiles configured |
+| **Permission profile badge** | For **Member** accounts, shows the assigned permission profile: **Administrator**, **Editor**, **Consultant**, **Listener**, or **Custom** |
 | **Invite pending badge** | Appears if the member hasn't signed in yet |
 | **Email** | Member's email address |
-| **Actions** | Edit permissions, Change email, Change password, Resend invite, Sync permissions, Promote/Demote, Remove |
+| **Actions** | Edit permissions, Change email, Resend access email, Sync permissions, Promote/Demote, Remove |
 
 <Info>
 A gray status dot and an **Invite pending** badge next to a member's name mean they have not yet accepted their invitation or signed in for the first time. Once they log in, the dot turns green and the badge disappears.
 </Info>
 
 <Info>
-If a member's permissions have been manually adjusted after being assigned a profile, the badge switches to a **Custom** style to indicate their permissions no longer exactly match the original profile.
+If a member's permissions have been manually adjusted after being assigned one of the standard profiles, the badge switches to **Custom** to indicate their permissions no longer exactly match that profile.
 </Info>
 
 ## Permission Profiles vs. Classic Toggles
@@ -54,18 +54,25 @@ If a member's permissions have been manually adjusted after being assigned a pro
 Meetzy supports two ways of configuring what a **Member** can do in your account, and the invite/edit form automatically adapts to the one your account uses:
 
 <Tabs>
-  <Tab title="Permission Profiles (if configured)">
-    If your account administrator has set up **permission profiles** (reusable sets of permissions, such as *Sales Rep* or *Front Desk*), the invite and edit forms replace the individual permission toggles with a single **Profile** selector.
+  <Tab title="Permission Profiles (new)">
+    If your account supports the new **permission profiles**, the invite and edit forms show a **Profile** selector with five options instead of individual permission toggles:
+
+    | Profile | Typical use case |
+    |---------|-------------------|
+    | **Administrator** | Near-full access to agents, calls, and analytics, without the account-level controls reserved for the **Admin** role itself |
+    | **Editor** | Can create, edit, and configure agents, including the Advanced Editor |
+    | **Consultant** | Read-focused access to calls, analytics, and evaluations, with limited editing rights |
+    | **Listener** | Minimal access, mainly intended to listen to recordings and review call history |
+    | **Custom** | Not selectable directly — it appears automatically once you manually adjust an individual toggle after picking one of the profiles above |
 
     - Pick a profile from the dropdown to instantly apply its full set of permissions to the member
-    - The permissions granted by each profile are defined centrally, so you don't need to configure them one by one for every new teammate
-    - You can still fine-tune an individual member afterward — doing so marks that member as **Custom**, meaning their permissions have diverged from the original profile
-    - This mode only applies to the **Member** role. Admins always have full access regardless of profiles
+    - You can still fine-tune individual toggles afterward for a member — doing so switches their badge to **Custom**, meaning their permissions have diverged from the original profile
+    - This mode only applies to the **Member** role. Admins always have full access regardless of profile
   </Tab>
-  <Tab title="Classic Toggles (default)">
-    If your account has **no permission profiles configured**, the form falls back to the classic behavior: a list of individual switches (Can edit agents, Can use advanced editor, Can access CRM, etc.) that you toggle on or off for each member.
+  <Tab title="Classic Toggles (legacy accounts)">
+    On accounts that haven't migrated to permission profiles yet, the form falls back to the classic behavior: a list of individual switches (Can edit agents, Can use advanced editor, Can access CRM, etc.) that you toggle on or off for each member.
 
-    This is the default experience for all accounts that haven't set up profiles, and nothing changes for you if that's your case.
+    Nothing changes for you if your account is still in this mode — it continues to work exactly as before.
   </Tab>
 </Tabs>
 
@@ -103,8 +110,10 @@ Only grant the **Admin** role to people you fully trust. Admins can invite, edit
 How you configure a new member's access depends on whether your account uses permission profiles (these settings are ignored entirely if the role is **Admin**, since admins have full access):
 
 <Tabs>
-  <Tab title="With profiles configured">
-    Instead of individual toggles, you'll see a **Profile** dropdown listing the permission profiles available on your account (for example *Sales Rep* or *Support Agent*). Select the profile that best matches the new member's responsibilities, and all its underlying permissions are applied automatically.
+  <Tab title="With profiles (new)">
+    Instead of individual toggles, you'll see a **Profile** dropdown with the four standard profiles: **Administrator**, **Editor**, **Consultant**, and **Listener**. Select the one that best matches the new member's responsibilities, and all its underlying permissions are applied automatically.
+
+    A fifth option, **Custom**, is not meant to be selected when inviting — it appears later on the member's badge if you manually tweak their permissions after creation.
   </Tab>
   <Tab title="Without profiles (classic mode)">
     Configure what the new member can do using individual switches:
@@ -146,13 +155,13 @@ Click **Edit permissions** on any member to modify their settings:
 1. Update their **Name** or **Job Title**
 2. Change their **Role** (Member ↔ Admin)
 3. Adjust their access:
-   - If your account uses permission profiles, pick a different **Profile** from the dropdown, or leave the current one selected
+   - If your account uses permission profiles, pick a different **Profile** — **Administrator**, **Editor**, **Consultant**, or **Listener** — or leave the current one selected
    - If your account is in classic mode, adjust the individual permission toggles
 4. Change agent assignments
 5. Click **Save changes**
 
 <Info>
-When editing a member who already has a profile assigned, manually flipping an individual permission (where available) marks their profile as **Custom** in the members list, even if you don't change the selected profile.
+When editing a member who already has a profile assigned, manually flipping an individual permission (where available) switches their profile badge to **Custom** in the members list, even if you don't change the selected profile in the dropdown.
 </Info>
 
 ## Who Can Act on Whom
@@ -160,7 +169,7 @@ When editing a member who already has a profile assigned, manually flipping an i
 The actions available in the **⋮** menu depend on the relationship between the person performing the action and the account owner:
 
 <Warning>
-**Only the account owner can act on another admin.** If you are an admin (not the owner), the actions menu for other admins is restricted — you won't see options like **Change email**, **Change password**, **Promote/Demote**, or **Remove** on their row. Plain members remain fully manageable by any admin.
+**Only the account owner can act on another admin.** If you are an admin (not the owner), the actions menu for other admins is restricted — you won't see options like **Change email**, **Promote/Demote**, or **Remove** on their row. Plain members remain fully manageable by any admin.
 </Warning>
 
 This rule prevents admins from editing, demoting, or removing each other, keeping that level of control exclusive to the account owner. Use the [role badge at the top of the page](#your-role-badge) to quickly confirm whether you're acting as the owner or as an admin.
@@ -172,16 +181,15 @@ Clicking the **⋮** icon on a member's row opens a contextual actions menu. The
 | Action | Available when | Description |
 |--------|-----------------|-------------|
 | **Edit permissions** | Always | Opens the full edit modal to change name, job title, role, permissions (or profile), and agent assignments |
-| **Promote to admin** | Member row, and you're allowed to act on them | Instantly grants full administrator access |
+| **Change email** | You're allowed to act on them | Updates the member's sign-in email — the address they use to access the account |
+| **Resend access email** | You're allowed to act on them | Resends the email the member uses to access their account, whether it's still pending activation or they simply need the link again |
+| **Sync permissions** | Member has **Can use advanced editor** enabled (or an equivalent profile) | Forces a refresh of their Firebase authentication claims, useful when recent permission or profile changes aren't yet reflected |
+| **Promote to admin** | Member row, and you're allowed to act on them | Instantly grants full account administrator access |
 | **Demote to member** | Admin row (not the owner), and you're allowed to act on them | Removes admin privileges and restores the member's configured permissions or profile |
-| **Resend invite** | Member has an **Invite pending** badge | Resends the activation email |
-| **Change email** | You're allowed to act on them | Updates the member's sign-in email |
-| **Sync permissions** | Member has **Can use advanced editor** enabled | Forces a refresh of their authentication claims |
-| **Change password** | You're allowed to act on them | Sets a new password for the member |
 | **Remove** | You're allowed to act on them | Permanently removes the member from the account |
 
 <Info>
-Some options are hidden entirely rather than disabled — for example, **Promote to admin** / **Demote to member** only shows the action that is actually valid for that member's current role, and **Resend invite** only appears while the invitation is still pending.
+Some options are hidden entirely rather than disabled — for example, **Promote to admin** / **Demote to member** only shows the action that is actually valid for that member's current role.
 </Info>
 
 ## Promote or Demote an Admin
@@ -205,18 +213,6 @@ You can change a member's role directly from the actions menu, without opening t
 You cannot demote or remove yourself, and the account owner's role cannot be changed. This prevents accidentally locking yourself — or everyone else — out of the account. Additionally, only the owner can promote or demote another admin.
 </Warning>
 
-## Resend a Pending Invitation
-
-If a teammate hasn't accepted their invite yet (indicated by the **Invite pending** badge), you can resend it:
-
-1. Open the **actions menu** (⋮) on the member's row
-2. Click **Resend invite**
-3. The button shows **Sending...** while the email is dispatched
-
-<Info>
-This option only appears for members whose account is still pending activation.
-</Info>
-
 ## Change a Teammate's Email
 
 Administrators can update a team member's sign-in email directly from the member list:
@@ -227,29 +223,30 @@ Administrators can update a team member's sign-in email directly from the member
 4. Confirm the change
 
 <Info>
-This updates where the member signs in and receives notifications. The member may need to use the new address the next time they log in.
+This updates the address the member uses to sign in and receive notifications. They'll need to use the new address the next time they log in.
 </Info>
 
-## Change Member Password
+## Resend the Access Email
 
-Administrators can reset a member's password:
+If a teammate needs the access link again — for example, their invitation is still pending, or they simply lost the original email — you can resend it:
 
 1. Open the **actions menu** (⋮) on the member's row
-2. Click **Change password**
-3. Enter the new password (minimum 6 characters)
-4. Click **Update Password**
+2. Click **Resend access email**
+3. The button shows **Sending...** while the email is dispatched
 
-The member will need to use the new password on their next login.
+<Info>
+This action is available for any member you're allowed to act on, not just those with a pending invitation.
+</Info>
 
 ## Sync Firebase Permissions
 
-If a member's permissions in Meetzy don't seem to match what they can actually do — for example, after enabling **Can use advanced editor** or changing their assigned profile — you can force a resync of their Firebase authentication claims:
+If a member's permissions in Meetzy don't seem to match what they can actually do — for example, right after changing their assigned profile or enabling **Can use advanced editor** — you can force a resync of their Firebase authentication claims:
 
 1. Open the **actions menu** (⋮) on the member's row
 2. Click **Sync permissions**
 
 <Info>
-This option only appears for members who have **Can use advanced editor** enabled. It refreshes the permission claims stored in their authentication token, which is useful if changes aren't reflected after their next login.
+This refreshes the permission claims stored in the member's authentication token, which is useful if changes aren't reflected until their next login.
 </Info>
 
 ## Remove a Member
@@ -287,11 +284,11 @@ Use the search bar to find members by name:
 
 ## Best Practices
 
-1. **Principle of least privilege**: Only grant the **Admin** role or elevated permissions when a teammate truly needs them
-2. **Use profiles when available**: If your account has permission profiles configured, prefer assigning a profile over customizing individual toggles — it keeps access consistent across similar roles and easier to audit
+1. **Principle of least privilege**: Only grant the **Admin** role or the **Administrator** profile when a teammate truly needs that level of access
+2. **Use the standard profiles**: If your account has permission profiles available, prefer assigning **Editor**, **Consultant**, or **Listener** over customizing individual toggles — it keeps access consistent across similar roles and easier to audit
 3. **Agent-specific access**: Assign members only to agents they work with
-4. **Watch pending invites**: Follow up or resend invitations that stay pending for too long
+4. **Watch pending invites**: Follow up or resend the access email for invitations that stay pending for too long
 5. **Regular audits**: Periodically review member roles, permissions or profiles, and remove inactive users
-6. **Secure passwords**: Use strong passwords when creating accounts without email invitations
-7. **Plan routine ownership before removing a member**: Decide in advance whether a departing member's routines should move to the account, go to a specific workspace, or be deleted, to avoid losing important automations
-8. **Check your own badge first**: Before attempting to manage another admin, confirm whether you're the **owner** or an **admin** using the badge at the top of the page — it explains which actions will be available to you
+6. **Plan routine ownership before removing a member**: Decide in advance whether a departing member's routines should move to the account, go to a specific workspace, or be deleted, to avoid losing important automations
+7. **Check your own badge first**: Before attempting to manage another admin, confirm whether you're the **owner** or an **admin** using the badge at the top of the page — it explains which actions will be available to you
+8. **Watch for the Custom badge**: If a member shows **Custom**, double-check their permissions during audits, since they no longer match one of the standard profiles

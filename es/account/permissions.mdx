@@ -69,51 +69,54 @@ Otorga el rol de Admin con cuidado. Un Admin puede invitar, editar y eliminar a 
 
 ## Perfiles de Permisos
 
-En lugar de activar y desactivar cada permiso manualmente, puedes aplicar un **perfil de permisos** al invitar o editar a un miembro. Un perfil es un conjunto de permisos predefinido y con nombre (por ejemplo, "Viewer" o "Campaign Manager") pensado para un tipo de rol habitual dentro del equipo.
+En lugar de activar y desactivar cada permiso manualmente, puedes aplicar un **perfil de permisos** al invitar o editar a un miembro. Un perfil activa de golpe un conjunto completo de permisos pensado para un tipo de rol habitual dentro del equipo, en lugar de tener que marcar cada interruptor uno por uno.
 
-Cada perfil incluye:
+El selector de perfiles que verás al editar o invitar a un miembro ofrece cuatro opciones estándar:
 
-| Campo | Descripción |
-|-------|-------------|
-| **Clave (key)** | Identificador interno del perfil. |
-| **Nombre (label)** | Nombre visible en la interfaz, por ejemplo "Viewer" o "Finance / Billing". |
-| **Descripción** | Explicación breve de para quién está pensado el perfil. |
-| **Rol sugerido** | Indica si el perfil está pensado para un miembro con rol `admin` o `member`. |
-| **Permisos** | El conjunto exacto de permisos que se activan al aplicar el perfil. |
+| Perfil | Pensado para |
+|--------|--------------|
+| **Administrador** | Miembros con acceso prácticamente completo a la plataforma: edición de agentes, Editor Avanzado, CRM, grabaciones, analítica y datos de facturación. Pensado como equivalente operativo al rol de cuenta Admin. |
+| **Editor** | Miembros que necesitan crear y modificar agentes: edición de agentes, Editor Avanzado y acceso a grabaciones para probar cambios, sin acceso a CRM ni a datos de facturación. |
+| **Consultor** | Miembros que necesitan revisar y analizar resultados sin poder editar nada: grabaciones, historial completo de llamadas, evaluaciones y analítica, pero sin edición de agentes ni Editor Avanzado. |
+| **Escucha** | El perfil más restringido: acceso únicamente a escuchar grabaciones y consultar el historial de llamadas, sin ninguna otra capacidad. |
 
 <Steps>
   <Step title="Abre el miembro">
     En la página **Team**, haz clic en el miembro al que quieres configurar.
   </Step>
   <Step title="Selecciona un perfil">
-    En el panel de permisos, elige uno de los perfiles disponibles en el desplegable de perfiles en lugar de activar cada toggle manualmente.
+    En el panel de permisos, elige uno de los cuatro perfiles disponibles (**Administrador**, **Editor**, **Consultor** o **Escucha**) en el desplegable de perfiles en lugar de activar cada interruptor manualmente. Al seleccionarlo, todos los permisos asociados a ese perfil se activan (o desactivan) automáticamente en conjunto.
   </Step>
   <Step title="Ajusta si es necesario">
-    Puedes seguir afinando permisos individuales después de aplicar un perfil.
+    Puedes seguir afinando permisos individuales después de aplicar un perfil. En cuanto tocas cualquier interruptor, el selector deja de mostrar el nombre del perfil original y pasa a mostrar **"Personalizado (basado en {'<perfil>'})"**.
   </Step>
 </Steps>
 
-<Warning>
-En cuanto modificas manualmente cualquier permiso individual tras aplicar un perfil, ese miembro pasa a marcarse como **personalizado**. Esto significa que ya no seguirá automáticamente los cambios futuros que se hagan sobre la definición del perfil: sus permisos quedan fijados tal y como los dejaste.
-</Warning>
+### Cómo funciona el modo "Personalizado"
 
-### Perfiles habituales
+Cuando aplicas un perfil (por ejemplo, **Editor**) y después modificas manualmente cualquier permiso individual dentro de ese mismo formulario, el miembro deja de estar "vinculado" a la definición exacta del perfil y pasa a un estado personalizado:
 
-Estos son ejemplos de perfiles típicos que puedes encontrar o crear, equivalentes a las combinaciones de permisos descritas más abajo:
-
-| Perfil | Rol sugerido | Pensado para |
-|--------|--------------|--------------|
-| **Viewer** | Member | Líderes de equipo que solo necesitan escuchar grabaciones y monitorear llamadas. |
-| **Agent Operator** | Member | Miembros que gestionan la configuración básica de agentes. |
-| **Agent Developer** | Member | Miembros técnicos responsables del Editor Avanzado. |
-| **Campaign Manager** | Member | Miembros de marketing o ventas que gestionan el CRM y campañas salientes. |
-| **Finance / Billing** | Member | Miembros responsables de controlar el gasto y el saldo disponible. |
-| **Quality Analyst** | Member | Miembros de calidad que evalúan y revisan llamadas. |
-| **Support Agent** | Member | Miembros de soporte con acceso a chat y tickets. |
-| **Full Access** | Admin | Administradores de cuenta y miembros senior del equipo. |
+- El selector muestra **"Personalizado (basado en Editor)"** en lugar de simplemente "Editor".
+- El resto de permisos que no tocaste conserva el valor que tenían al aplicar el perfil.
+- Si en el futuro se actualiza la definición del perfil **Editor** en la plataforma, ese cambio **no** se propaga automáticamente a este miembro, precisamente porque ya está marcado como personalizado.
+- El nombre del perfil de origen ("basado en Editor") se conserva únicamente como referencia visual, para que sepas de dónde partiste al construir esa configuración a medida.
 
 <Info>
-Los perfiles exactos disponibles en tu cuenta pueden variar. Solo los usuarios con rol **Owner** o **Admin** pueden ver y aplicar perfiles de permisos.
+Puedes volver a seleccionar explícitamente un perfil en el desplegable en cualquier momento para descartar la personalización y volver a aplicar el conjunto de permisos exacto de ese perfil.
+</Info>
+
+### Dependencias entre permisos, incluso en modo personalizado
+
+Algunos permisos dependen de otros para tener sentido, y esa relación se respeta **siempre**, tanto si el miembro tiene un perfil aplicado tal cual como si está en modo personalizado:
+
+<Warning>
+**Can view account balance** (saldo de la cuenta) requiere que **Can view billable minutes** (minutos facturables) esté activado. Si intentas activar el saldo sin haber activado antes los minutos facturables, la plataforma no lo permitirá. Y si desactivas los minutos facturables para un miembro que ya tenía acceso al saldo, el permiso de saldo se desactiva automáticamente junto con él, aunque ese miembro esté en modo "Personalizado".
+</Warning>
+
+Esto significa que, al tocar un permiso individual tras aplicar un perfil, la plataforma no solo cambia ese interruptor: también revisa y ajusta automáticamente cualquier otro permiso que dependa de él, para evitar dejar al miembro en una combinación inconsistente.
+
+<Info>
+Solo los usuarios con rol **Owner** o **Admin** pueden ver y aplicar perfiles de permisos a otros miembros.
 </Info>
 
 ## Visibilidad Condicional en la Interfaz
@@ -277,7 +280,7 @@ El acceso CRM solo es visible si tu cuenta tiene funciones CRM habilitadas. El a
 | ❌ Desactivado | Sin acceso a datos de facturación |
 
 <Info>
-Este permiso funciona como requisito previo para **Can view account balance**. Si lo desactivas, el permiso de saldo de cuenta también se desactiva automáticamente para ese miembro.
+Este permiso funciona como requisito previo para **Can view account balance**. Si lo desactivas, el permiso de saldo de cuenta también se desactiva automáticamente para ese miembro, incluso si su configuración es "Personalizada".
 </Info>
 
 #### Can View Account Balance (`can_view_balance`)
@@ -288,7 +291,7 @@ Este permiso funciona como requisito previo para **Can view account balance**. S
 | ❌ Desactivado | Sin acceso al saldo de la cuenta |
 
 <Warning>
-**Can view account balance** depende directamente de **Can view billable minutes**. No puedes activar el saldo de cuenta para un miembro si antes no tiene activado el permiso de minutos facturables. Si desactivas "Can view billable minutes" para un miembro que ya tenía acceso al saldo, este último se desactivará automáticamente.
+**Can view account balance** depende directamente de **Can view billable minutes**. No puedes activar el saldo de cuenta para un miembro si antes no tiene activado el permiso de minutos facturables. Si desactivas "Can view billable minutes" para un miembro que ya tenía acceso al saldo, este último se desactivará automáticamente. Esta dependencia se respeta tanto si el miembro tiene un perfil aplicado tal cual como si está en modo "Personalizado".
 </Warning>
 
 #### Can Manage Tokens (`can_manage_tokens`)
@@ -363,86 +366,59 @@ Además de los permisos de funcionalidad, controlas a qué agentes puede acceder
 
 ## Combinaciones de Permisos
 
-Aquí hay combinaciones comunes de permisos para diferentes roles, equivalentes a los perfiles descritos anteriormente:
+Aquí tienes una referencia orientativa de qué permisos suele activar cada uno de los cuatro perfiles estándar al aplicarlos por primera vez. Recuerda que, en cuanto ajustes manualmente alguno de estos interruptores, el perfil pasará a mostrarse como **"Personalizado (basado en {'<perfil>'})"**.
 
 <Tabs>
-  <Tab title="Viewer">
-    - ❌ Can edit agents
-    - ❌ Can use advanced editor
-    - ❌ Can access CRM
-    - ❌ Can view billable minutes
-    - ❌ Can view account balance
-    - ✅ Can view recordings
-
-    Ideal para: Líderes de equipo que necesitan monitorear llamadas sin hacer cambios.
-  </Tab>
-  <Tab title="Agent Operator">
-    - ✅ Can edit agents
-    - ❌ Can use advanced editor
-    - ❌ Can access CRM
-    - ❌ Can view billable minutes
-    - ❌ Can view account balance
-    - ✅ Can view recordings
-
-    Ideal para: Miembros del equipo que manejan configuración básica de agentes.
-  </Tab>
-  <Tab title="Agent Developer">
+  <Tab title="Administrador">
     - ✅ Can edit agents
     - ✅ Can use advanced editor
-    - ❌ Can access CRM
-    - ❌ Can view billable minutes
-    - ❌ Can view account balance
-    - ✅ Can view recordings
-
-    Ideal para: Miembros técnicos responsables del desarrollo de agentes.
-  </Tab>
-  <Tab title="Campaign Manager">
-    - ❌ Can edit agents
-    - ❌ Can use advanced editor
     - ✅ Can access CRM
-    - ❌ Can view billable minutes
-    - ❌ Can view account balance
-    - ✅ Can view recordings
-
-    Ideal para: Miembros de marketing o ventas que gestionan contactos y campañas, incluidas campañas de WhatsApp (incluidas dentro del acceso CRM).
-  </Tab>
-  <Tab title="Finance / Billing">
-    - ❌ Can edit agents
-    - ❌ Can use advanced editor
-    - ❌ Can access CRM
-    - ✅ Can view billable minutes
-    - ✅ Can view account balance
-    - ❌ Can view recordings
-
-    Ideal para: Miembros responsables de controlar el gasto y el saldo disponible de la cuenta.
-
-    <Info>
-    Nota que **Can view billable minutes** debe estar activado para poder activar **Can view account balance** en este rol.
-    </Info>
-  </Tab>
-  <Tab title="Quality Analyst">
-    - ❌ Can edit agents
-    - ❌ Can use advanced editor
-    - ❌ Can access CRM
     - ✅ Can view recordings
     - ✅ Can view full call history
-    - ✅ Can review calls
-    - ✅ Can view evaluations
-
-    Ideal para: Miembros de calidad encargados de evaluar y revisar llamadas.
-  </Tab>
-  <Tab title="Acceso Completo">
-    - ✅ Can edit agents
-    - ✅ Can use advanced editor
-    - ✅ Can access CRM
     - ✅ Can view billable minutes
     - ✅ Can view account balance
-    - ✅ Can view recordings
-    - ✅ Can manage tokens
+    - ✅ Can view trends / evaluations
 
-    Ideal para: Administradores de cuenta y miembros senior del equipo.
+    Ideal para: miembros con acceso prácticamente completo a la operación diaria, equivalente en permisos al rol de cuenta Admin.
+  </Tab>
+  <Tab title="Editor">
+    - ✅ Can edit agents
+    - ✅ Can use advanced editor
+    - ✅ Can view recordings
+    - ❌ Can access CRM
+    - ❌ Can view billable minutes
+    - ❌ Can view account balance
+
+    Ideal para: miembros técnicos que construyen y ajustan agentes, pero no necesitan ver datos de CRM ni de facturación.
+  </Tab>
+  <Tab title="Consultor">
+    - ❌ Can edit agents
+    - ❌ Can use advanced editor
+    - ✅ Can view recordings
+    - ✅ Can view full call history
+    - ✅ Can view evaluations
+    - ✅ Can view trends
+    - ❌ Can access CRM
+    - ❌ Can view account balance
+
+    Ideal para: miembros de análisis o calidad que revisan resultados sin poder modificar agentes.
+  </Tab>
+  <Tab title="Escucha">
+    - ❌ Can edit agents
+    - ❌ Can use advanced editor
+    - ✅ Can view recordings
+    - ✅ Can view full call history
+    - ❌ Can access CRM
+    - ❌ Can view billable minutes
+    - ❌ Can view account balance
+
+    Ideal para: líderes de equipo o supervisores que solo necesitan escuchar grabaciones y consultar el historial de llamadas.
   </Tab>
 </Tabs>
+
+<Warning>
+Si al activar **Can view account balance** dentro de cualquiera de estos perfiles el permiso **Can view billable minutes** no está activo, la plataforma lo activará automáticamente junto con él (o bloqueará la activación del saldo hasta que lo hagas), ya que uno depende del otro.
+</Warning>
 
 <Info>
 Recuerda que, además de estos permisos, un miembro puede tener adicionalmente el rol de cuenta **Admin**, lo cual le da acceso a Team y Token Manager sin necesidad de otro permiso específico. Solo el **Owner** puede asignar o quitar este rol.
@@ -466,11 +442,19 @@ Más allá de este token, la plataforma vuelve a consultar al servidor el rol y 
 
 <AccordionGroup>
   <Accordion title="¿Puedo crear roles personalizados?">
-    Actualmente, Meetzy combina un rol de cuenta (owner / admin / member) con permisos individuales y perfiles de permisos predefinidos, en lugar de roles totalmente personalizables. Puedes aplicar un perfil como punto de partida y luego ajustar permisos individuales para crear casi cualquier nivel de acceso que necesites.
+    Actualmente, Meetzy combina un rol de cuenta (owner / admin / member) con permisos individuales y cuatro perfiles de permisos predefinidos (Administrador, Editor, Consultor y Escucha). Puedes aplicar cualquiera de ellos como punto de partida y luego ajustar permisos individuales para crear casi cualquier nivel de acceso que necesites; al hacerlo, el miembro queda marcado como "Personalizado".
   </Accordion>
 
-  <Accordion title="¿Qué es un perfil de permisos y en qué se diferencia de activar permisos manualmente?">
-    Un perfil es un conjunto de permisos predefinido y con nombre que puedes aplicar a un miembro de una sola vez. Si después modificas manualmente algún permiso individual, ese miembro pasa a marcarse como "personalizado" y deja de seguir automáticamente futuros cambios en la definición del perfil.
+  <Accordion title="¿Qué perfiles de permisos existen?">
+    Hay cuatro perfiles estándar: **Administrador** (acceso prácticamente completo), **Editor** (edición de agentes y Editor Avanzado, sin CRM ni facturación), **Consultor** (solo lectura de analítica, evaluaciones e historial de llamadas) y **Escucha** (el más restringido, limitado a grabaciones e historial de llamadas). Cada uno activa de golpe el conjunto de permisos que le corresponde.
+  </Accordion>
+
+  <Accordion title="¿Qué significa que un miembro aparezca como 'Personalizado (basado en Editor)'?">
+    Significa que en algún momento se aplicó el perfil **Editor** a ese miembro, pero después se modificó manualmente al menos un permiso individual. A partir de ese momento, el miembro ya no sigue automáticamente los cambios que se hagan en la definición del perfil Editor: su combinación de permisos queda fijada tal y como la dejaste, y el nombre entre paréntesis solo indica de qué perfil partió originalmente.
+  </Accordion>
+
+  <Accordion title="Si estoy en modo Personalizado, ¿siguen aplicándose las dependencias entre permisos?">
+    Sí. Dependencias como la que existe entre **Can view account balance** y **Can view billable minutes** se respetan siempre, sin importar si el miembro tiene un perfil aplicado tal cual o está marcado como "Personalizado". No es posible activar el saldo de la cuenta sin tener antes activados los minutos facturables, y desactivar estos últimos desactiva automáticamente el saldo.
   </Accordion>
 
   <Accordion title="¿Cuál es la diferencia entre owner, admin y member?">
@@ -502,7 +486,7 @@ Más allá de este token, la plataforma vuelve a consultar al servidor el rol y 
   </Accordion>
 
   <Accordion title="¿Por qué no puedo activar 'Can view account balance' para un miembro?">
-    "Can view account balance" depende de "Can view billable minutes". Debes activar primero el permiso de minutos facturables para ese miembro antes de poder otorgarle acceso al saldo de la cuenta. Si más adelante desactivas "Can view billable minutes", el acceso al saldo también se desactivará automáticamente.
+    "Can view account balance" depende de "Can view billable minutes". Debes activar primero el permiso de minutos facturables para ese miembro antes de poder otorgarle acceso al saldo de la cuenta. Si más adelante desactivas "Can view billable minutes", el acceso al saldo también se desactivará automáticamente, incluso si el miembro está en modo "Personalizado".
   </Accordion>
 
   <Accordion title="¿Por qué no puedo ver el toggle de permiso CRM?">

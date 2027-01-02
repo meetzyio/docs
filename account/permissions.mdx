@@ -69,7 +69,7 @@ Meetzy evaluates every permission key through a single resolution path, combinin
     Four permission keys — `can_edit`, `can_use_advanced_editor`, `can_access_crm`, and `can_view_billable_minutes` — predate the permissions endpoint and continue to rely on Firebase claims. The server can only use these claims to **remove** access from an owner or admin, never to grant more than what the role already provides. For regular members, these four keys still behave exactly as before.
   </Step>
   <Step title="Every other permission goes through the permissions endpoint">
-    All remaining permission keys (`can_view_recordings`, `can_access_tickets`, `can_review_calls`, `can_view_trends`, and so on) are resolved by calling the account's permissions endpoint, which returns the member's role and their explicit permission overrides.
+    All remaining permission keys (`can_view_recordings`, `can_access_tickets`, `can_review_calls`, `can_view_trends`, and so on) are resolved by calling the account's permissions endpoint, which returns the member's role, their assigned profile (if any), and their explicit permission overrides.
   </Step>
   <Step title="Meetzy staff always have full access">
     Regardless of account role or any permission override, Meetzy staff accounts retain complete access across the platform. This override exists purely for support and troubleshooting purposes.
@@ -89,10 +89,19 @@ Permissions resolved through the server are cached for the duration of a session
 
 ## Permission Profiles
 
-Instead of toggling every permission one by one, owners and admins can assign a **predefined permission profile** to a member. A profile is a ready-made bundle of permissions designed for a common use case (for example, a support agent, a QA reviewer, or a campaign manager).
+Instead of toggling every permission one by one, owners and admins can assign a **predefined permission profile** to a member. A profile is a ready-made bundle of permissions designed for a common use case, and applying one turns on several permission toggles in a single click.
+
+Meetzy ships with four built-in profiles:
+
+| Profile | Intended for | What it typically enables |
+|---------|---------------|----------------------------|
+| **Administrator** | Members who should behave almost like an Admin | Broad access across agents, calls, analytics, CRM, and account settings |
+| **Editor** | Members who build and maintain agents | `can_edit`, `can_use_advanced_editor`, recordings, voice library, call history |
+| **Consultant** | Members who analyze performance without editing agents | Analytics (trends, evaluations), recordings, call history, CRM read access |
+| **Listener** | Members who only need to listen to and audit calls | `can_view_recordings`, `can_review_calls`, limited call history, no editing rights |
 
 <Info>
-Only **owners** and **admins** can see and assign permission profiles. The list of available profiles is fetched from the account's profile catalog and may vary depending on your plan and enabled features.
+Only **owners** and **admins** can see and assign permission profiles. The exact set of permissions behind each profile is defined server-side and may evolve over time as new features are added — the table above describes the general intent of each profile, not a frozen list of toggles.
 </Info>
 
 ### How to view and assign a profile
@@ -105,34 +114,63 @@ Only **owners** and **admins** can see and assign permission profiles. The list 
     Click the actions menu (⋮) next to the member's name and select **Edit permissions**.
   </Step>
   <Step title="Browse available profiles">
-    In the permissions panel, open the **Profiles** selector. You'll see each profile's name, a short description, and the role it is intended for (Admin or Member).
+    In the permissions panel, open the **Profiles** selector. You'll see **Administrator**, **Editor**, **Consultant**, and **Listener**, each with a short description of the role it is intended for.
   </Step>
   <Step title="Select a profile">
-    Choose the profile that best matches the member's responsibilities. All permissions included in that profile are applied automatically.
+    Choose the profile that best matches the member's responsibilities. All permissions bundled in that profile are switched on (or off) automatically, replacing whatever was set before.
   </Step>
   <Step title="Fine-tune if needed">
-    You can still toggle individual permissions after applying a profile. Doing so marks the member's permission set as **customized**.
+    You can still toggle any individual permission after applying a profile. Doing so doesn't discard the rest of the profile — it keeps every other toggle as-is, but the selection label changes, as explained below.
   </Step>
 </Steps>
 
+### Customizing a profile: "Custom (based on X)"
+
+Profiles are meant to be a fast starting point, not a rigid lock. As soon as you touch a **single permission toggle** after applying one of the four built-in profiles, the selector automatically relabels itself as:
+
+```
+Custom (based on Editor)
+```
+
+(or `Custom (based on Administrator)`, `Custom (based on Consultant)`, `Custom (based on Listener)` — whichever profile you started from).
+
+<Steps>
+  <Step title="Pick a starting profile">
+    Apply, say, **Editor** to a member. Every permission included in that profile is enabled at once.
+  </Step>
+  <Step title="Adjust one toggle">
+    Suppose this particular Editor shouldn't have access to the Voice Library. You manually turn off `can_view_voice_library`.
+  </Step>
+  <Step title="The label updates automatically">
+    The profile selector now reads **"Custom (based on Editor)"**. This tells you — and any other admin who opens this member later — that the permission set started from the Editor profile but has since been hand-adjusted.
+  </Step>
+  <Step title="Dependencies are still respected">
+    Even in a customized state, permission dependencies keep working exactly as before. For example, if the base profile had `can_view_balance` enabled, you can't turn it off without also losing `can_view_billable_minutes` staying linked to it — see [Permission dependencies](#permission-dependencies) below.
+  </Step>
+</Steps>
+
+<Info>
+"Custom (based on X)" is not a new profile you can reuse elsewhere — it's simply a label that records the profile a member's permissions originated from, so admins have context when reviewing or auditing access later. The underlying permissions are stored as an individual, explicit set for that member.
+</Info>
+
 <Warning>
-Once a member's permissions are marked as **customized**, their access is no longer tied to the original profile. If the profile is updated later, those changes won't automatically propagate to customized members — you'll need to re-apply the profile or adjust permissions manually.
+Once a member's permissions are marked as **Custom (based on X)**, their access is no longer tied to the original profile. If the **Editor** profile is updated later to include a new permission, that change won't automatically propagate to members already marked as customized — you'll need to re-apply the profile or adjust the affected permissions manually.
 </Warning>
 
 ### Profile vs. individual permissions
 
 | Approach | Best for |
 |----------|----------|
-| **Permission profile** | Quickly onboarding a member with a standard, well-understood access level |
-| **Individual permissions** | Fine-grained control for a member with unique responsibilities |
+| **Permission profile** (Administrator, Editor, Consultant, Listener) | Quickly onboarding a member with a standard, well-understood access level |
+| **Individual permissions** / **Custom (based on X)** | Fine-grained control for a member with unique responsibilities, starting from a profile or from scratch |
 
 <Note>
-Applying a profile is just a convenient starting point — it sets the individual permission keys described below. You can always inspect or adjust the resulting permissions afterward.
+Applying a profile is just a convenient starting point — it sets the individual permission keys described below. You can always inspect or adjust the resulting permissions afterward, and the selector will reflect that with the "Custom (based on X)" label.
 </Note>
 
 ## Available Permissions
 
-Below is the complete list of permission keys currently supported by Meetzy. Each one can be toggled individually or granted in bulk through a profile.
+Below is the complete list of permission keys currently supported by Meetzy. Each one can be toggled individually, or granted in bulk through one of the four profiles (**Administrator**, **Editor**, **Consultant**, **Listener**).
 
 | Permission key | Access Level |
 |-----------------|--------------|
@@ -154,7 +192,7 @@ Below is the complete list of permission keys currently supported by Meetzy. Eac
 | `can_review_calls` | Review, annotate, and label calls for quality assurance |
 
 <Note>
-The first four keys in this list (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`) are the **legacy claim-based permissions** described in [How Permissions Are Resolved](#how-permissions-are-resolved). Every other key is resolved through the permissions endpoint according to the member's account role.
+The first four keys in this list (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`) are the **legacy claim-based permissions** described in [How Permissions Are Resolved](#how-permissions-are-resolved). Every other key is resolved through the permissions endpoint according to the member's account role or assigned profile.
 </Note>
 
 ### Permission dependencies
@@ -165,6 +203,10 @@ Some permissions depend on others to make sense functionally. For example:
 
 <Info>
 When a permission has a dependency, enabling it automatically enables the permissions it depends on. Likewise, you must disable the dependent permission first before you can disable the one it relies on. The permissions editor will indicate these relationships when relevant.
+</Info>
+
+<Info>
+Dependencies are enforced **regardless of whether you're working from a plain permission set or from a profile that has been customized**. If you apply the **Administrator** profile (which includes `can_view_balance`) and later try to switch off `can_view_billable_minutes` by hand, the editor will block it until you disable `can_view_balance` first — exactly as it would for any individually-built permission set. This keeps the "Custom (based on X)" state consistent and prevents impossible combinations.
 </Info>
 
 ### Highlighted permissions
@@ -178,7 +220,7 @@ When a permission has a dependency, enabling it automatically enables the permis
     - Change voice settings
 
     <Note>
-    This is a legacy claim-based permission. Owners and admins are expected to have it enabled by default; if it's ever missing on one of those accounts, the claim takes precedence and access is denied for this specific permission.
+    This is a legacy claim-based permission. Owners and admins are expected to have it enabled by default; if it's ever missing on one of those accounts, the claim takes precedence and access is denied for this specific permission. It's also a core part of the **Editor** and **Administrator** profiles.
     </Note>
   </Tab>
   <Tab title="Can Use Advanced Editor">
@@ -192,7 +234,7 @@ When a permission has a dependency, enabling it automatically enables the permis
     - Publish changes to production
 
     <Tip>
-    Enable this permission for team members who need to make substantial changes to agent behavior.
+    Enable this permission for team members who need to make substantial changes to agent behavior, or assign them the **Editor** profile to get it along with related permissions in one step.
     </Tip>
   </Tab>
   <Tab title="Can Access CRM">
@@ -212,6 +254,10 @@ When a permission has a dependency, enabling it automatically enables the permis
     - Open the call review workflow
     - Add labels, scores, or comments to individual calls
     - Mark calls as reviewed for QA purposes
+
+    <Note>
+    This permission is central to the **Listener** profile, which is built around auditing and reviewing calls rather than editing agents.
+    </Note>
   </Tab>
   <Tab title="Can View Trends">
     Members with `can_view_trends` can:
@@ -280,9 +326,9 @@ Account Admins bypass agent-level restrictions and can see and manage every agen
 
 ## Example Permission Combinations
 
-The combinations below illustrate how the permission keys can be combined — whether through a predefined profile or manually. Your account's actual profile catalog may use different names or groupings.
+The combinations below illustrate how the permission keys can be combined — whether through one of the four built-in profiles (**Administrator**, **Editor**, **Consultant**, **Listener**) or manually. If you adjust any of these starting points by hand, remember the selector will switch to **"Custom (based on X)"**.
 
-### Viewer (Read-Only)
+### Viewer (Read-Only) — close to Consultant
 - ❌ `can_edit`
 - ❌ `can_use_advanced_editor`
 - ❌ `can_access_crm`
@@ -293,7 +339,7 @@ The combinations below illustrate how the permission keys can be combined — wh
 
 Best for: Team leads who need to monitor calls without making changes.
 
-### Agent Operator
+### Agent Operator — close to Editor
 - ✅ `can_edit`
 - ❌ `can_use_advanced_editor`
 - ❌ `can_access_crm`
@@ -302,7 +348,7 @@ Best for: Team leads who need to monitor calls without making changes.
 
 Best for: Team members who handle basic agent configuration and outbound dialing.
 
-### QA Reviewer
+### QA Reviewer — close to Listener
 - ❌ `can_edit`
 - ❌ `can_use_advanced_editor`
 - ✅ `can_view_recordings`
@@ -312,7 +358,7 @@ Best for: Team members who handle basic agent configuration and outbound dialing
 
 Best for: Quality assurance specialists reviewing and scoring calls.
 
-### Campaign Manager
+### Campaign Manager — close to Consultant
 - ❌ `can_edit`
 - ❌ `can_use_advanced_editor`
 - ✅ `can_access_crm`
@@ -321,7 +367,7 @@ Best for: Quality assurance specialists reviewing and scoring calls.
 
 Best for: Marketing or sales team members managing outbound campaigns.
 
-### Full Access
+### Full Access — close to Administrator
 - ✅ `can_edit`
 - ✅ `can_use_advanced_editor`
 - ✅ `can_access_crm`
@@ -342,7 +388,7 @@ Best for: Marketing or sales team members managing outbound campaigns.
 Best for: Account administrators and senior team members.
 
 <Info>
-This combination of individual permissions is different from the **Account Admin** role described above. A member with all permissions enabled still doesn't get access to the Team screen or account-wide management unless they are also promoted to Account Admin. Conversely, an Owner or Admin reaches this same level of access automatically through their account role, without needing every key toggled on individually.
+This combination of individual permissions is different from the **Account Admin** role described above. A member with all permissions enabled — whether reached via the **Administrator** profile or manually — still doesn't get access to the Team screen or account-wide management unless they are also promoted to Account Admin. Conversely, an Owner or Admin reaches this same level of access automatically through their account role, without needing every key toggled on individually.
 </Info>
 
 ## Syncing Permissions
@@ -356,18 +402,30 @@ If a member's permissions seem incorrect, administrators can sync their Firebase
 This updates the member's authentication tokens with the latest permissions from the database.
 
 <Info>
-Syncing claims refreshes the legacy claim-based permissions (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`). The remaining permissions, resolved through the server's permissions endpoint, are cached separately per session and are automatically refreshed the next time they're requested after an edit — typically on the member's next page load or after their own permissions are updated.
+Syncing claims refreshes the legacy claim-based permissions (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`). The remaining permissions, resolved through the server's permissions endpoint, are cached separately per session and are automatically refreshed the next time they're requested after an edit — typically on the member's next page load or after their own permissions or profile are updated.
 </Info>
 
 ## FAQ
 
 <AccordionGroup>
   <Accordion title="Can I create custom roles?">
-    Currently, Meetzy uses individual permissions and predefined profiles rather than fully custom roles, with the exception of the Owner/Admin/Member account roles. You can combine permissions, or start from a profile and fine-tune it, to create any access level you need.
+    Currently, Meetzy uses individual permissions and predefined profiles rather than fully custom roles, with the exception of the Owner/Admin/Member account roles. You can apply one of the four built-in profiles (**Administrator**, **Editor**, **Consultant**, **Listener**) and fine-tune it, to create any access level you need.
+  </Accordion>
+
+  <Accordion title="What profiles are available and what are they for?">
+    Meetzy currently offers four built-in profiles: **Administrator** (broad, near-admin access), **Editor** (agent building and configuration), **Consultant** (analytics and read access without editing rights), and **Listener** (call listening and review only). Each is designed around a common job function, so you don't have to toggle permissions one by one.
   </Accordion>
 
   <Accordion title="What's the difference between a permission profile and individual permissions?">
-    A profile is a predefined bundle of permissions designed for a common job function (e.g. QA reviewer, campaign manager). Applying a profile sets several permission keys at once. You can still adjust individual permissions afterward — doing so marks the member's access as "customized" and decouples it from future profile updates.
+    A profile is a predefined bundle of permissions designed for a common job function (e.g. **Editor**, **Consultant**). Applying a profile sets several permission keys at once. You can still adjust individual permissions afterward — doing so relabels the member's profile selector as "Custom (based on X)" and decouples it from future profile updates.
+  </Accordion>
+
+  <Accordion title="What does 'Custom (based on X)' mean?">
+    It means the member's permissions started from one of the four built-in profiles (shown as "X") but were later adjusted by toggling at least one individual permission. The label keeps track of that starting point for reference, but the member's access is now stored as its own explicit permission set, independent from future changes to the original profile.
+  </Accordion>
+
+  <Accordion title="If I customize a profile, do I lose the other permissions it granted?">
+    No. Toggling a single permission only changes that one key. Every other permission that came from the original profile stays exactly as it was — the only visible change is that the selector now reads "Custom (based on X)" instead of the plain profile name.
   </Accordion>
 
   <Accordion title="Who can see and assign permission profiles?">
@@ -375,7 +433,7 @@ Syncing claims refreshes the legacy claim-based permissions (`can_edit`, `can_us
   </Accordion>
 
   <Accordion title="What happens if I change a profile after assigning it to members?">
-    Members whose permissions haven't been manually customized will reflect profile updates. Members marked as "customized" (because an admin toggled individual permissions after applying the profile) will not automatically inherit the updated profile — you'll need to reapply it or adjust them manually.
+    Members whose permissions haven't been manually customized will reflect profile updates. Members marked as "Custom (based on X)" (because an admin toggled individual permissions after applying the profile) will not automatically inherit the updated profile — you'll need to reapply it or adjust them manually.
   </Accordion>
 
   <Accordion title="Why do some buttons or menu items disappear for certain members?">
@@ -403,11 +461,11 @@ Syncing claims refreshes the legacy claim-based permissions (`can_edit`, `can_us
   </Accordion>
 
   <Accordion title="Why does enabling 'Can view balance' also enable 'Can view billable minutes'?">
-    The account balance is calculated using billable minutes data, so a member can't see the balance without also being able to see billable minutes. For this reason, `can_view_balance` has `can_view_billable_minutes` as a dependency and turning it on automatically enables both.
+    The account balance is calculated using billable minutes data, so a member can't see the balance without also being able to see billable minutes. For this reason, `can_view_balance` has `can_view_billable_minutes` as a dependency, and turning it on automatically enables both — this holds true whether you're building a permission set from scratch or editing permissions that came from a profile.
   </Accordion>
 
   <Accordion title="Why can't I disable 'Can view billable minutes' for this member?">
-    If `can_view_balance` is still enabled for that member, `can_view_billable_minutes` stays locked on, since the balance figure includes billable minutes data. Disable `can_view_balance` first, and you'll then be able to disable `can_view_billable_minutes` as well.
+    If `can_view_balance` is still enabled for that member, `can_view_billable_minutes` stays locked on, since the balance figure includes billable minutes data. Disable `can_view_balance` first, and you'll then be able to disable `can_view_billable_minutes` as well. This applies even if the member's permissions originated from the **Administrator** profile and are now marked as "Custom (based on Administrator)".
   </Accordion>
 
   <Accordion title="Do permissions apply immediately?">
@@ -419,14 +477,14 @@ Syncing claims refreshes the legacy claim-based permissions (`can_edit`, `can_us
   </Accordion>
 
   <Accordion title="Do owners and admins need every permission toggled on to get full access?">
-    No. Owners and admins get full access automatically from their account role, resolved through the permissions endpoint — there's no need to toggle every individual key. The only exception is the small set of legacy claim-based permissions (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`), which still depend on the underlying claim being present on that account.
+    No. Owners and admins get full access automatically from their account role, resolved through the permissions endpoint — there's no need to apply the **Administrator** profile or toggle every individual key. The only exception is the small set of legacy claim-based permissions (`can_edit`, `can_use_advanced_editor`, `can_access_crm`, `can_view_billable_minutes`), which still depend on the underlying claim being present on that account.
   </Accordion>
 
   <Accordion title="Does Meetzy staff always have full access, regardless of role or permissions?">
-    Yes. Meetzy staff accounts bypass the regular permission resolution entirely and retain complete access to every feature, independent of the account's role or any permission configuration. This exists to support troubleshooting and account assistance.
+    Yes. Meetzy staff accounts bypass the regular permission resolution entirely and retain complete access to every feature, independent of the account's role, assigned profile, or any permission configuration. This exists to support troubleshooting and account assistance.
   </Accordion>
 
   <Accordion title="What happens if the permissions server is temporarily unavailable?">
-    The system is designed to fail safely: the legacy claim-based permissions keep working off their existing Firebase claims as always, while newer permission keys default to being visible rather than silently blocking access. Once the permissions endpoint responds again, normal resolution resumes.
+    The system is designed to fail safely: the legacy claim-based permissions keep working off their existing Firebase claims as always, while newer permission keys default to being visible rather than silently blocking access. Once the permissions endpoint responds again, normal resolution — including profile-based access — resumes.
   </Accordion>
 </AccordionGroup>
